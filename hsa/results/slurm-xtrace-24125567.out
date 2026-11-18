@@ -1,0 +1,25 @@
+host gpua003.delta.ncsa.illinois.edu  job 24125567  Wed Nov 18 13:38:07 CST 2026
+[ok] import + device: {'torch': '2.11.0+cu128', 'triton': '3.6.0', 'sm': (8, 0), 'tmp_gwatch_writable': True}
+[103m[97m GWATCH Warn [0m failed to obtain the elf data of .rela.debug_line section of cubin, while .debug_line section exists
+[103m[97m GWATCH Warn [0m failed to call cuptiProfilerGetCounterAvailability(&getCounterAvailabilityParams): retval(26)
+[fail] trace rmsnorm rows=512: RuntimeError('failed to get CUPTI counter availability in the second pass: device_id(0), counterAvailabilityImageSize(9184)')
+[103m[97m GWATCH Warn [0m failed to call cuptiProfilerGetCounterAvailability(&getCounterAvailabilityParams): retval(26)
+[fail] trace rmsnorm rows=1: RuntimeError('failed to get CUPTI counter availability in the second pass: device_id(0), counterAvailabilityImageSize(9184)')
+python: /root/src/dark/cuda_impl/binary/cubin.cpp:184: virtual gw_retval_t GWBinaryImage_CUDACubin::extract_kerneldef_from_byte_sequence(std::string, GWKernelDef*&): Assertion `map_kernel_def.size() == 1' failed.
+Fatal Python error: Aborted
+
+Current thread 0x00007fd04bddd000 (most recent call first):
+  File "/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py", line 81 in <lambda>
+  File "/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/triton/testing.py", line 149 in do_bench
+  File "/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py", line 90 in gemm_grids
+  File "/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py", line 31 in step
+  File "/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py", line 128 in <module>
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, cuda_utils, __triton_launcher (total: 15)
+/var/spool/slurmd/job24125567/slurm_script: line 25: 3066034 Aborted                 (core dumped) LD_PRELOAD=$GW/libgwatch_capsule_hijack.so:$GW/libgwatch_dark_cuda.so python xtrace_run.py
+total 0
+drwx------ 4 neilas3 grp_202 76 Nov 18 13:38 .
+drwx------ 3 neilas3 root    48 Nov 18 13:38 ..
+drwx------ 2 neilas3 grp_202  6 Nov 18 13:38 capsule-172.28.23.3-3066034
+drwx------ 2 neilas3 grp_202  6 Nov 18 13:38 capsule-172.28.23.3-3066050
+done Wed Nov 18 13:38:39 CST 2026

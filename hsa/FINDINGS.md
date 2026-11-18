@@ -50,6 +50,14 @@ The newer `gwatch` releases (0.0.31-0.0.35) have been removed from PyPI, and the
 
 **What it couldn't do:** trace cuBLAS. Its A40 GEMM kernels ship as sm_80 (A100) code that also runs on sm_86, and gwatch refuses to parse them: `cubin_arch_version(80), current_arch_version(86)`. Those launches aren't even recorded, so the matrix multiplies (about 90% of our GPU time) can't be traced with this release on an A40.
 
+**A100 follow-up (jobs 24125567, 24125715).** The A100 is sm_80, the same architecture cuBLAS's kernels are built for, so the arch check should pass.
+- **First try:** `CUPTI_ERROR_HARDWARE_BUSY`. Delta's GPU monitoring holds the counters on A100 nodes. Requesting `--constraint="perf&nvperf"` pauses it, but makes the job node-exclusive.
+- **Our Triton RMSNorm traced fine on the A100.**
+  - **Decode row:** load 1.6 / math 1.9 / store 2.3 us, slower than the A40's 1.0 / 1.25 / 1.9. A latency-bound kernel follows the clock, and the A100's is lower.
+  - **Prefill, 512 rows:** 432 CTAs run at once (4 x 108 SMs), then an 80-CTA tail wave.
+  - **Tracing overhead:** about 8x, vs about 20x on the A40.
+- **cuBLAS:** the arch check now passes, but gwatch aborts while parsing the cuBLAS binary (`cubin.cpp:184 Assertion map_kernel_def.size() == 1`). It expects one kernel per binary, and cuBLAS packs many. So closed-library GEMMs can't be traced with the public build on either GPU.
+
 ## 4. Other candidates from the paper triage
 - **FlashInfer-style split-KV decode attention:** partly done in APE via the cuDNN backend (O10, −5.4% at 8192 context).
 - **Megakernel (Mirage MPK):** gaps between kernels are now only ~1% of decode, so its upper bound is mostly the per-kernel tails (est. −15% at batch 1).
@@ -88,7 +96,7 @@ Scenario: 8 requests are decoding (512 context) when an 8192-token prompt arrive
 | **hybrid, tile-aligned** | **504 (+8 = 512 rows)** | **1900 ms** | **133 ms** | **3300 tok/s** |
 | hybrid, tile-aligned | 1016 | 1697 ms | 236 ms | 3259 tok/s |
 
-- **Hybrid beats interleave** at every chunk size, on both TTFT and throughput.
+- **Hybrid beats interleave** at every chunk size on worst stall and throughput, and on TTFT except at C=2048 (1658 vs 1643 ms).
 - **GEMM tile sawtooth.** Adding one row to a 256-row GEMM costs +22% (44.7 → 54.7 ms per forward), because cuBLAS tiles M in blocks. So piggybacking 8 decode rows onto a 512-row chunk cost 18.9 ms, but onto a 504-row chunk only 9.2 ms. A separate decode step costs 29.5 ms.
   - Choosing chunk = tile - decoders makes the decode tokens almost free.
   - With that, throughput gets within 4.5% of mono while the worst stall drops 10x (1320 → 133 ms).

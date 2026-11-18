@@ -1,0 +1,35 @@
+host gpua044.delta.ncsa.illinois.edu  job 24125715  Wed Nov 18 13:52:11 CST 2026
+[ok] import + device: {'torch': '2.11.0+cu128', 'triton': '3.6.0', 'sm': (8, 0), 'tmp_gwatch_writable': True}
+[103m[97m GWATCH Warn [0m failed to obtain the elf data of .rela.debug_line section of cubin, while .debug_line section exists
+[104m[97m GWATCH Log [PYTHON] [0m tracing kernel launch: kernel(rmsnorm_traced)
+[104m[97m GWATCH Log [PYTHON] [0m using PTX-level instrumentation: kernel(rmsnorm_traced)
+[104m[97m GWATCH Log [PYTHON] [0m load kernel PTX from DSL cache: kernel(rmsnorm_traced), DSL(triton)
+[103m[97m GWATCH Warn [0m failed to obtain the elf data of .rela.debug_line section of cubin, while .debug_line section exists
+[104m[97m GWATCH Log [PYTHON] [0m finished tracing, now gathering data...
+[ok] trace rmsnorm rows=512: [{'nb_trace_results': 786432, 'compile_results': "{'instrumentation_level': 'ptx', 'origin_reg_used[nv]': 48, 'origin_reg_used[gwatch]': 47, 'trace_reg_used[nv]': 54, 'trace_reg_used[gwatch]': 54, 'num_stateful_trace_vars': 3, 'stateful_trace_vars': {'global_tid': '.b64', 'record_ptr': '.b64', 'thread_limit': '.b64'}, 'num_migrated_vars': 0, 'migration_actions': 0}", 'profile_results': "{'triton_bench': 0.018943999893963337}", 'kernel_prototype': 'rmsnorm_traced', 'kernel_name_pattern': 'rmsnorm_traced', 'fn_result': '<triton.compiler.compiler.CompiledKernel object at 0x7f3d3df178c0>'}]
+[104m[97m GWATCH Log [PYTHON] [0m tracing kernel launch: kernel(rmsnorm_traced)
+[104m[97m GWATCH Log [PYTHON] [0m using PTX-level instrumentation: kernel(rmsnorm_traced)
+[104m[97m GWATCH Log [PYTHON] [0m load kernel PTX from DSL cache: kernel(rmsnorm_traced), DSL(triton)
+[103m[97m GWATCH Warn [0m failed to obtain the elf data of .rela.debug_line section of cubin, while .debug_line section exists
+[104m[97m GWATCH Log [PYTHON] [0m finished tracing, now gathering data...
+[ok] trace rmsnorm rows=1: [{'nb_trace_results': 1536, 'compile_results': "{'instrumentation_level': 'ptx', 'origin_reg_used[nv]': 48, 'origin_reg_used[gwatch]': 47, 'trace_reg_used[nv]': 54, 'trace_reg_used[gwatch]': 54, 'num_stateful_trace_vars': 3, 'stateful_trace_vars': {'global_tid': '.b64', 'record_ptr': '.b64', 'thread_limit': '.b64'}, 'num_migrated_vars': 0, 'migration_actions': 0}", 'profile_results': "{'triton_bench': 0.009186174829029342}", 'kernel_prototype': 'rmsnorm_traced', 'kernel_name_pattern': 'rmsnorm_traced', 'fn_result': '<triton.compiler.compiler.CompiledKernel object at 0x7f3d3df178c0>'}]
+python: /root/src/dark/cuda_impl/binary/cubin.cpp:184: virtual gw_retval_t GWBinaryImage_CUDACubin::extract_kerneldef_from_byte_sequence(std::string, GWKernelDef*&): Assertion `map_kernel_def.size() == 1' failed.
+Fatal Python error: Aborted
+
+Current thread 0x00007f3f1ef2a000 (most recent call first):
+  File "/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py", line 81 in <lambda>
+  File "/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/triton/testing.py", line 149 in do_bench
+  File "/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py", line 90 in gemm_grids
+  File "/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py", line 31 in step
+  File "/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py", line 128 in <module>
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, cuda_utils, __triton_launcher (total: 15)
+/var/spool/slurmd/job24125715/slurm_script: line 25: 2525237 Aborted                 (core dumped) LD_PRELOAD=$GW/libgwatch_capsule_hijack.so:$GW/libgwatch_dark_cuda.so python xtrace_run.py
+total 0
+drwx------ 6 neilas3 grp_202 150 Nov 18 13:52 .
+drwx------ 3 neilas3 root    104 Nov 18 13:52 ..
+drwx------ 2 neilas3 grp_202   6 Nov 18 13:52 capsule-172.28.23.44-2525237
+drwx------ 2 neilas3 grp_202   6 Nov 18 13:52 capsule-172.28.23.44-2525319
+drwx------ 2 neilas3 grp_202   6 Nov 18 13:52 capsule-172.28.23.44-2525330
+drwx------ 2 neilas3 grp_202   6 Nov 18 13:52 capsule-172.28.23.44-2525335
+done Wed Nov 18 13:53:01 CST 2026
