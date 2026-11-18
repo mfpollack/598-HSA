@@ -1,0 +1,8 @@
+host gpub081.delta.ncsa.illinois.edu  job 24086440  Tue Nov 17 19:31:05 CST 2026
+[ok] import + device: {'torch': '2.11.0+cu128', 'triton': '3.6.0', 'sm': (8, 6), 'tmp_gwatch_writable': True}
+[101m[97m GWATCH Error [PYTHON] [0m no kernel found matching pattern 'rmsnorm_traced', all available kernel names:
+
+total 0
+drwx------ 2 neilas3 grp_202  6 Nov 17 19:31 .
+drwx------ 3 neilas3 root    20 Nov 17 19:31 ..
+done Tue Nov 17 19:31:28 CST 2026

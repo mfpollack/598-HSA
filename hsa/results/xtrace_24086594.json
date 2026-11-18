@@ -1,0 +1,179 @@
+{
+  "gpu": "NVIDIA A40",
+  "steps": {
+    "import + device": {
+      "ok": true,
+      "result": {
+        "torch": "2.11.0+cu128",
+        "triton": "3.6.0",
+        "sm": [
+          8,
+          6
+        ],
+        "tmp_gwatch_writable": true
+      },
+      "s": 0.0
+    },
+    "trace rmsnorm rows=512": {
+      "ok": true,
+      "result": [
+        {
+          "nb_trace_results": 786432,
+          "compile_results": "{'instrumentation_level': 'ptx', 'origin_reg_used[nv]': 48, 'origin_reg_used[gwatch]': 47, 'trace_reg_used[nv]': 53, 'trace_reg_used[gwatch]': 53, 'num_stateful_trace_vars': 3, 'stateful_trace_vars': {'global_tid': '.b64', 'record_ptr': '.b64', 'thread_limit': '.b64'}, 'num_migrated_vars': 0, 'migration_actions': 0}",
+          "profile_results": "{'triton_bench': 0.026282666251063347}",
+          "kernel_prototype": "rmsnorm_traced",
+          "kernel_name_pattern": "rmsnorm_traced",
+          "fn_result": "<triton.compiler.compiler.CompiledKernel object at 0x7fc51146f9e0>"
+        }
+      ],
+      "s": 15.3
+    },
+    "trace rmsnorm rows=1": {
+      "ok": true,
+      "result": [
+        {
+          "nb_trace_results": 1536,
+          "compile_results": "{'instrumentation_level': 'ptx', 'origin_reg_used[nv]': 48, 'origin_reg_used[gwatch]': 47, 'trace_reg_used[nv]': 53, 'trace_reg_used[gwatch]': 53, 'num_stateful_trace_vars': 3, 'stateful_trace_vars': {'global_tid': '.b64', 'record_ptr': '.b64', 'thread_limit': '.b64'}, 'num_migrated_vars': 0, 'migration_actions': 0}",
+          "profile_results": "{'triton_bench': 0.0056288780803542314}",
+          "kernel_prototype": "rmsnorm_traced",
+          "kernel_name_pattern": "rmsnorm_traced",
+          "fn_result": "<triton.compiler.compiler.CompiledKernel object at 0x7fc51146f9e0>"
+        }
+      ],
+      "s": 0.6
+    },
+    "gemm launch grids": {
+      "ok": true,
+      "result": {
+        "qkv m=1": {
+          "ms": 0.1924,
+          "kernels": []
+        },
+        "o m=1": {
+          "ms": 0.0729,
+          "kernels": []
+        },
+        "gate_up m=1": {
+          "ms": 0.3315,
+          "kernels": []
+        },
+        "down m=1": {
+          "ms": 0.1708,
+          "kernels": []
+        },
+        "qkv m=2": {
+          "ms": 0.1877,
+          "kernels": []
+        },
+        "o m=2": {
+          "ms": 0.0744,
+          "kernels": []
+        },
+        "gate_up m=2": {
+          "ms": 0.3331,
+          "kernels": []
+        },
+        "down m=2": {
+          "ms": 0.1746,
+          "kernels": []
+        },
+        "qkv m=4": {
+          "ms": 0.1883,
+          "kernels": []
+        },
+        "o m=4": {
+          "ms": 0.0743,
+          "kernels": []
+        },
+        "gate_up m=4": {
+          "ms": 0.3336,
+          "kernels": []
+        },
+        "down m=4": {
+          "ms": 0.1754,
+          "kernels": []
+        },
+        "qkv m=6": {
+          "ms": 0.1884,
+          "kernels": []
+        },
+        "o m=6": {
+          "ms": 0.0745,
+          "kernels": []
+        },
+        "gate_up m=6": {
+          "ms": 0.3342,
+          "kernels": []
+        },
+        "down m=6": {
+          "ms": 0.175,
+          "kernels": []
+        },
+        "qkv m=9": {
+          "ms": 0.1947,
+          "kernels": []
+        },
+        "o m=9": {
+          "ms": 0.0755,
+          "kernels": []
+        },
+        "gate_up m=9": {
+          "ms": 0.3355,
+          "kernels": []
+        },
+        "down m=9": {
+          "ms": 0.1754,
+          "kernels": []
+        },
+        "qkv m=512": {
+          "ms": 0.4729,
+          "kernels": []
+        },
+        "o m=512": {
+          "ms": 0.1628,
+          "kernels": []
+        },
+        "gate_up m=512": {
+          "ms": 0.8394,
+          "kernels": []
+        },
+        "down m=512": {
+          "ms": 0.4217,
+          "kernels": []
+        },
+        "qkv m=2048": {
+          "ms": 1.6992,
+          "kernels": []
+        },
+        "o m=2048": {
+          "ms": 0.6345,
+          "kernels": []
+        },
+        "gate_up m=2048": {
+          "ms": 2.9673,
+          "kernels": []
+        },
+        "down m=2048": {
+          "ms": 1.5528,
+          "kernels": []
+        }
+      },
+      "s": 3.2
+    },
+    "sass trace gate_up m=512": {
+      "ok": false,
+      "error": "IndexError('list index out of range')",
+      "trace": "Traceback (most recent call last):\n  File \"/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py\", line 31, in step\n    res = fn()\n          ^^^^\n  File \"/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py\", line 129, in <lambda>\n    step(\"sass trace gate_up m=512\", lambda: trace_gemm(512, \"gate_up\"))\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py\", line 115, in trace_gemm\n    proto, points, n = sass_points(fn)\n                       ^^^^^^^^^^^^^^^\n  File \"/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py\", line 105, in sass_points\n    proto = kernels[-1].definition.mangled_prototype\n            ~~~~~~~^^^^\nIndexError: list index out of range\n"
+    },
+    "sass trace qkv m=512": {
+      "ok": false,
+      "error": "IndexError('list index out of range')",
+      "trace": "Traceback (most recent call last):\n  File \"/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py\", line 31, in step\n    res = fn()\n          ^^^^\n  File \"/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py\", line 130, in <lambda>\n    step(\"sass trace qkv m=512\", lambda: trace_gemm(512, \"qkv\"))\n                                         ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py\", line 115, in trace_gemm\n    proto, points, n = sass_points(fn)\n                       ^^^^^^^^^^^^^^^\n  File \"/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py\", line 105, in sass_points\n    proto = kernels[-1].definition.mangled_prototype\n            ~~~~~~~^^^^\nIndexError: list index out of range\n"
+    },
+    "sass trace qkv m=9": {
+      "ok": false,
+      "error": "IndexError('list index out of range')",
+      "trace": "Traceback (most recent call last):\n  File \"/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py\", line 31, in step\n    res = fn()\n          ^^^^\n  File \"/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py\", line 131, in <lambda>\n    step(\"sass trace qkv m=9\", lambda: trace_gemm(9, \"qkv\"))\n                                       ^^^^^^^^^^^^^^^^^^^^\n  File \"/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py\", line 115, in trace_gemm\n    proto, points, n = sass_points(fn)\n                       ^^^^^^^^^^^^^^^\n  File \"/u/neilas3/classes/598/598-HSA/hsa/xtrace_run.py\", line 105, in sass_points\n    proto = kernels[-1].definition.mangled_prototype\n            ~~~~~~~^^^^\nIndexError: list index out of range\n"
+    }
+  }
+}
