@@ -11,11 +11,13 @@ def round_up(n, m):
 class StaticKV:
     # Preallocated K/V per layer. Sliding layers are ring buffers of `sliding_window` slots,
     # full layers have `max_len` slots. Token at position p lives in slot p % size.
+    # extra_slots makes the sliding rings longer (speculative verify writes several tokens at once).
     def __init__(self, config, batch_size, max_len, device, dtype, additive_mask=False,
-                 cached_slots=False):
+                 cached_slots=False, extra_slots=0):
         head_dim = getattr(config, "head_dim", None) or config.hidden_size // config.num_attention_heads
-        self.layer_types = config.layer_types
-        self.sizes = [min(config.sliding_window, max_len) if t == "sliding_attention" else max_len
+        # OLMo 2 has no layer_types, every layer is full attention
+        self.layer_types = getattr(config, "layer_types", None) or ["full_attention"] * config.num_hidden_layers
+        self.sizes = [min(config.sliding_window + extra_slots, max_len) if t == "sliding_attention" else max_len
                       for t in self.layer_types]
         self.keys, self.values = [], []
         for n in self.sizes:
