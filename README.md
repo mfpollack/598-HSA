@@ -1,11 +1,11 @@
-# 598-APE
+# 598-HSA
 
 Profiling non-GEMM ops (RMSNorm, QK-Norm, RoPE, residual adds, activations) in OLMo 3 7B inference on NCSA Delta.
 
 ## File structure
 
 ```
-598-APE/
+598-HSA/
 ├── README.md
 ├── requirements.txt
 ├── olmo_bench/

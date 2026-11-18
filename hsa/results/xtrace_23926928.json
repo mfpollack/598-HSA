@@ -1,0 +1,37 @@
+{
+  "gpu": "NVIDIA A40",
+  "steps": {
+    "import + device": {
+      "ok": true,
+      "result": {
+        "torch": "2.11.0+cu128",
+        "triton": "3.6.0",
+        "sm": [
+          8,
+          6
+        ]
+      },
+      "s": 0.0
+    },
+    "gemm launch grids m=512": {
+      "ok": false,
+      "error": "RuntimeError('filesystem error: cannot create directories: Permission denied [/var/gwatch]')",
+      "trace": "Traceback (most recent call last):\n  File \"/u/neilas3/classes/598/hsa-work/xtrace_try.py\", line 20, in step\n    res = fn()\n          ^^^^\n  File \"/u/neilas3/classes/598/hsa-work/xtrace_try.py\", line 79, in <lambda>\n    step(\"gemm launch grids m=512\", lambda: gemm_launches(512))\n                                            ^^^^^^^^^^^^^^^^^^\n  File \"/u/neilas3/classes/598/hsa-work/xtrace_try.py\", line 70, in gemm_launches\n    ks = gwt.do_trace_kernel_launch_sequence(lambda: torch.nn.functional.linear(x, w))\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/gwatch/cuda/trace/_runner.py\", line 1113, in do_trace_kernel_launch_sequence\n    pcontext = gw_profile.ProfileContext()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/gwatch/cuda/profile/context.py\", line 11, in __init__\n    self._gw_instance = pygwatch.ProfileContext(interactive)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: filesystem error: cannot create directories: Permission denied [/var/gwatch]\n"
+    },
+    "gemm launch grids m=1": {
+      "ok": false,
+      "error": "RuntimeError('filesystem error: cannot create directories: Permission denied [/var/gwatch]')",
+      "trace": "Traceback (most recent call last):\n  File \"/u/neilas3/classes/598/hsa-work/xtrace_try.py\", line 20, in step\n    res = fn()\n          ^^^^\n  File \"/u/neilas3/classes/598/hsa-work/xtrace_try.py\", line 80, in <lambda>\n    step(\"gemm launch grids m=1\", lambda: gemm_launches(1))\n                                          ^^^^^^^^^^^^^^^^\n  File \"/u/neilas3/classes/598/hsa-work/xtrace_try.py\", line 70, in gemm_launches\n    ks = gwt.do_trace_kernel_launch_sequence(lambda: torch.nn.functional.linear(x, w))\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/gwatch/cuda/trace/_runner.py\", line 1113, in do_trace_kernel_launch_sequence\n    pcontext = gw_profile.ProfileContext()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/gwatch/cuda/profile/context.py\", line 11, in __init__\n    self._gw_instance = pygwatch.ProfileContext(interactive)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: filesystem error: cannot create directories: Permission denied [/var/gwatch]\n"
+    },
+    "trace rmsnorm rows=512": {
+      "ok": false,
+      "error": "RuntimeError('filesystem error: cannot create directories: Permission denied [/var/gwatch]')",
+      "trace": "Traceback (most recent call last):\n  File \"/u/neilas3/classes/598/hsa-work/xtrace_try.py\", line 20, in step\n    res = fn()\n          ^^^^\n  File \"/u/neilas3/classes/598/hsa-work/xtrace_try.py\", line 81, in <lambda>\n    step(\"trace rmsnorm rows=512\", lambda: trace_rmsnorm(512))\n                                           ^^^^^^^^^^^^^^^^^^\n  File \"/u/neilas3/classes/598/hsa-work/xtrace_try.py\", line 56, in trace_rmsnorm\n    res = gwt.do_trace(run_rmsnorm(rows), warmup=5, rep=20, kernel_name_pattern=\"rmsnorm_traced\",\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/gwatch/cuda/trace/_runner.py\", line 842, in do_trace\n    pcontext = gw_profile.ProfileContext()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/gwatch/cuda/profile/context.py\", line 11, in __init__\n    self._gw_instance = pygwatch.ProfileContext(interactive)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: filesystem error: cannot create directories: Permission denied [/var/gwatch]\n"
+    },
+    "trace rmsnorm rows=1": {
+      "ok": false,
+      "error": "RuntimeError('filesystem error: cannot create directories: Permission denied [/var/gwatch]')",
+      "trace": "Traceback (most recent call last):\n  File \"/u/neilas3/classes/598/hsa-work/xtrace_try.py\", line 20, in step\n    res = fn()\n          ^^^^\n  File \"/u/neilas3/classes/598/hsa-work/xtrace_try.py\", line 82, in <lambda>\n    step(\"trace rmsnorm rows=1\", lambda: trace_rmsnorm(1))\n                                         ^^^^^^^^^^^^^^^^\n  File \"/u/neilas3/classes/598/hsa-work/xtrace_try.py\", line 56, in trace_rmsnorm\n    res = gwt.do_trace(run_rmsnorm(rows), warmup=5, rep=20, kernel_name_pattern=\"rmsnorm_traced\",\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/gwatch/cuda/trace/_runner.py\", line 842, in do_trace\n    pcontext = gw_profile.ProfileContext()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/gwatch/cuda/profile/context.py\", line 11, in __init__\n    self._gw_instance = pygwatch.ProfileContext(interactive)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: filesystem error: cannot create directories: Permission denied [/var/gwatch]\n"
+    }
+  }
+}

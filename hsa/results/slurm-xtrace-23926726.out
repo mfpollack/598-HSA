@@ -1,0 +1,10 @@
+host gpub084.delta.ncsa.illinois.edu  job 23926726  Fri Nov 13 19:23:54 CST 2026
+[ok] import + device: {'torch': '2.11.0+cu128', 'triton': '3.6.0', 'sm': (8, 6)}
+[103m[97m GWATCH Warn [0m failed to call cuInit(0): retval(803)
+[fail] gemm launch grids m=512: RuntimeError('failed to initialize CUDA driver')
+[103m[97m GWATCH Warn [0m failed to call cuInit(0): retval(803)
+[fail] gemm launch grids m=1: RuntimeError('failed to initialize CUDA driver')
+[fail] trace rmsnorm rows=512: RuntimeError('Triton Error [CUDA]: initialization error')
+[fail] trace rmsnorm rows=1: RuntimeError('Triton Error [CUDA]: initialization error')
+wrote results/xtrace_23926726.json
+done Fri Nov 13 19:24:17 CST 2026

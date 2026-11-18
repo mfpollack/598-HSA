@@ -1,0 +1,219 @@
+{
+ "meta": {
+  "model": "allenai/Olmo-3-1025-7B",
+  "job": "23929429",
+  "idle_w": 76.2660000026226,
+  "fake_energy": false,
+  "trials": 3,
+  "min_seconds": 5.0,
+  "configs": [
+   [
+    "prefill",
+    1,
+    2048,
+    1
+   ],
+   [
+    "decode",
+    1,
+    512,
+    128
+   ],
+   [
+    "decode",
+    8,
+    512,
+    128
+   ]
+  ],
+  "gpu": "NVIDIA A40",
+  "sm_mhz": 1740,
+  "mem_mhz": 7251,
+  "temp_c": 37,
+  "power_limit_w": 300.0
+ },
+ "results": [
+  {
+   "variant": "fused,static,graph,mask,slots,qkv,gateup,band,tunable,cudnn",
+   "mode": "prefill",
+   "batch": 1,
+   "seq_len": 2048,
+   "new_tokens": 1,
+   "trials": [
+    {
+     "runs": 19,
+     "time_s": 5.1700222820509225,
+     "energy_j": 1553.8920000195503,
+     "tokens": 38912,
+     "j_per_token": 0.03993349095444979,
+     "avg_w": 300.5580856806538,
+     "tok_s": 7526.466594755912,
+     "reasons": 4,
+     "sm_mhz": 1500,
+     "mem_mhz": 7251,
+     "temp_c": 52,
+     "power_limit_w": 300.0
+    },
+    {
+     "runs": 19,
+     "time_s": 5.156538220006041,
+     "energy_j": 1554.5119999945164,
+     "tokens": 38912,
+     "j_per_token": 0.039949424341964336,
+     "avg_w": 301.464264138179,
+     "tok_s": 7546.147888331643,
+     "reasons": 4,
+     "sm_mhz": 1515,
+     "mem_mhz": 7251,
+     "temp_c": 55,
+     "power_limit_w": 300.0
+    },
+    {
+     "runs": 19,
+     "time_s": 5.154490949003957,
+     "energy_j": 1551.8109999895096,
+     "tokens": 38912,
+     "j_per_token": 0.039880011307296195,
+     "avg_w": 301.05999124692966,
+     "tok_s": 7549.145082409985,
+     "reasons": 4,
+     "sm_mhz": 1500,
+     "mem_mhz": 7251,
+     "temp_c": 57,
+     "power_limit_w": 300.0
+    }
+   ],
+   "median": {
+    "time_s": 5.156538220006041,
+    "energy_j": 1553.8920000195503,
+    "j_per_token": 0.03993349095444979,
+    "avg_w": 301.05999124692966,
+    "tok_s": 7546.147888331643,
+    "dyn_j_per_token": 0.029800449235276926
+   },
+   "reasons": [
+    "SwPowerCap"
+   ]
+  },
+  {
+   "variant": "fused,static,graph,mask,slots,qkv,gateup,band,tunable,cudnn",
+   "mode": "decode",
+   "batch": 1,
+   "seq_len": 512,
+   "new_tokens": 128,
+   "trials": [
+    {
+     "runs": 2,
+     "time_s": 6.690376946004108,
+     "energy_j": 1779.7240000069141,
+     "tokens": 256,
+     "j_per_token": 6.952046875027008,
+     "avg_w": 266.01251534412745,
+     "tok_s": 38.26391279087772,
+     "reasons": 0,
+     "sm_mhz": 1740,
+     "mem_mhz": 7251,
+     "temp_c": 57,
+     "power_limit_w": 300.0
+    },
+    {
+     "runs": 2,
+     "time_s": 6.69001198199112,
+     "energy_j": 1786.216000020504,
+     "tokens": 256,
+     "j_per_token": 6.977406250080094,
+     "avg_w": 266.99742912700736,
+     "tok_s": 38.26600022378552,
+     "reasons": 0,
+     "sm_mhz": 1740,
+     "mem_mhz": 7251,
+     "temp_c": 58,
+     "power_limit_w": 300.0
+    },
+    {
+     "runs": 2,
+     "time_s": 6.6896863230504096,
+     "energy_j": 1800.4149999916553,
+     "tokens": 256,
+     "j_per_token": 7.032871093717404,
+     "avg_w": 269.13294780175727,
+     "tok_s": 38.26786304133724,
+     "reasons": 0,
+     "sm_mhz": 1740,
+     "mem_mhz": 7251,
+     "temp_c": 59,
+     "power_limit_w": 300.0
+    }
+   ],
+   "median": {
+    "time_s": 6.69001198199112,
+    "energy_j": 1786.216000020504,
+    "j_per_token": 6.977406250080094,
+    "avg_w": 266.99742912700736,
+    "tok_s": 38.26600022378552,
+    "dyn_j_per_token": 4.984357602282906
+   },
+   "reasons": []
+  },
+  {
+   "variant": "fused,static,graph,mask,slots,qkv,gateup,band,tunable,cudnn",
+   "mode": "decode",
+   "batch": 8,
+   "seq_len": 512,
+   "new_tokens": 128,
+   "trials": [
+    {
+     "runs": 2,
+     "time_s": 8.646187128964812,
+     "energy_j": 2303.0620000064373,
+     "tokens": 2048,
+     "j_per_token": 1.1245419921906432,
+     "avg_w": 266.36735541972683,
+     "tok_s": 236.86741559631295,
+     "reasons": 0,
+     "sm_mhz": 1740,
+     "mem_mhz": 7251,
+     "temp_c": 60,
+     "power_limit_w": 300.0
+    },
+    {
+     "runs": 2,
+     "time_s": 8.647843098966405,
+     "energy_j": 2290.314999997616,
+     "tokens": 2048,
+     "j_per_token": 1.1183178710925858,
+     "avg_w": 264.84233973571463,
+     "tok_s": 236.8220580048195,
+     "reasons": 0,
+     "sm_mhz": 1740,
+     "mem_mhz": 7251,
+     "temp_c": 61,
+     "power_limit_w": 300.0
+    },
+    {
+     "runs": 2,
+     "time_s": 8.650614687008783,
+     "energy_j": 2319.4280000030994,
+     "tokens": 2048,
+     "j_per_token": 1.1325332031265134,
+     "avg_w": 268.12291194593865,
+     "tok_s": 236.74618210375513,
+     "reasons": 0,
+     "sm_mhz": 1740,
+     "mem_mhz": 7251,
+     "temp_c": 62,
+     "power_limit_w": 300.0
+    }
+   ],
+   "median": {
+    "time_s": 8.647843098966405,
+    "energy_j": 2303.0620000064373,
+    "j_per_token": 1.1245419921906432,
+    "avg_w": 266.36735541972683,
+    "tok_s": 236.8220580048195,
+    "dyn_j_per_token": 0.8025644005889314
+   },
+   "reasons": []
+  }
+ ]
+}

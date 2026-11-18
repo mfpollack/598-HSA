@@ -1,0 +1,14 @@
+host gpub085.delta.ncsa.illinois.edu  job 23924117  Fri Nov 13 19:03:06 CST 2026
+/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:307: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+Traceback (most recent call last):
+  File "/u/neilas3/classes/598/hsa-work/xtrace_try.py", line 11, in <module>
+    from gwatch.cuda import trace as gwt
+  File "/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/gwatch/cuda/trace/__init__.py", line 1, in <module>
+    from ._runner import do_trace, do_trace_kernel_launch_sequence
+  File "/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/gwatch/cuda/trace/_runner.py", line 16, in <module>
+    from gwatch.cuda.trace._manager import (
+  File "/work/nvme/bikd/neilas3/598/xtrace-env/lib/python3.12/site-packages/gwatch/cuda/trace/_manager.py", line 4, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+done Fri Nov 13 19:03:26 CST 2026

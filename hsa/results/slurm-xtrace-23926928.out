@@ -1,0 +1,8 @@
+host gpub076.delta.ncsa.illinois.edu  job 23926928  Fri Nov 13 19:25:54 CST 2026
+[ok] import + device: {'torch': '2.11.0+cu128', 'triton': '3.6.0', 'sm': (8, 6)}
+[fail] gemm launch grids m=512: RuntimeError('filesystem error: cannot create directories: Permission denied [/var/gwatch]')
+[fail] gemm launch grids m=1: RuntimeError('filesystem error: cannot create directories: Permission denied [/var/gwatch]')
+[fail] trace rmsnorm rows=512: RuntimeError('filesystem error: cannot create directories: Permission denied [/var/gwatch]')
+[fail] trace rmsnorm rows=1: RuntimeError('filesystem error: cannot create directories: Permission denied [/var/gwatch]')
+wrote results/xtrace_23926928.json
+done Fri Nov 13 19:26:16 CST 2026

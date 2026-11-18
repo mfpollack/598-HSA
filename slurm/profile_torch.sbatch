@@ -14,7 +14,7 @@
 source ~/classes/598/env.sh
 export HF_HUB_OFFLINE=1
 export PYTHONUNBUFFERED=1
-cd $PROJ/598-APE
+cd $PROJ/598-HSA
 TAG=${TAG:-$(date +%Y%m%d_%H%M%S)_$SLURM_JOB_ID}
 DIR=baseline_profile
 [ -n "$OPT" ] && DIR=optimized_profile
