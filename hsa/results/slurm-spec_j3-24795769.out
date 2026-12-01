@@ -1,0 +1,87 @@
+host gpub024.delta.ncsa.illinois.edu  job 24795769  Mon Nov 30 07:36:08 CST 2026
+name, driver_version, clocks.current.sm [MHz], temperature.gpu
+NVIDIA A40, 595.71.05, 210 MHz, 41
+=== per-step cost over batch and context, energy per phase Mon Nov 30 07:36:08 CST 2026
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:01<10:02,  1.70s/it]Loading weights:   1%|          | 3/355 [00:01<02:50,  2.07it/s]Loading weights:   1%|▏         | 5/355 [00:02<01:41,  3.43it/s]Loading weights:   3%|▎         | 12/355 [00:02<00:31, 10.73it/s]Loading weights:   5%|▍         | 16/355 [00:02<00:33, 10.22it/s]Loading weights:   6%|▋         | 23/355 [00:02<00:19, 17.30it/s]Loading weights:   8%|▊         | 27/355 [00:03<00:24, 13.21it/s]Loading weights:   9%|▉         | 33/355 [00:03<00:17, 18.63it/s]Loading weights:  10%|█         | 37/355 [00:03<00:21, 14.74it/s]Loading weights:  12%|█▏        | 44/355 [00:03<00:14, 21.27it/s]Loading weights:  14%|█▍        | 49/355 [00:04<00:17, 17.43it/s]Loading weights:  16%|█▌        | 56/355 [00:04<00:12, 23.79it/s]Loading weights:  17%|█▋        | 61/355 [00:04<00:15, 18.74it/s]Loading weights:  18%|█▊        | 65/355 [00:04<00:13, 21.29it/s]Loading weights:  19%|█▉        | 69/355 [00:05<00:13, 20.89it/s]Loading weights:  20%|██        | 72/355 [00:05<00:15, 18.78it/s]Loading weights:  22%|██▏       | 78/355 [00:05<00:11, 24.72it/s]Loading weights:  23%|██▎       | 82/355 [00:05<00:15, 17.64it/s]Loading weights:  25%|██▌       | 89/355 [00:05<00:10, 24.87it/s]Loading weights:  26%|██▌       | 93/355 [00:06<00:14, 17.70it/s]Loading weights:  28%|██▊       | 98/355 [00:06<00:11, 21.95it/s]Loading weights:  29%|██▊       | 102/355 [00:06<00:11, 21.25it/s]Loading weights:  30%|██▉       | 106/355 [00:06<00:12, 19.75it/s]Loading weights:  31%|███       | 109/355 [00:06<00:11, 21.27it/s]Loading weights:  32%|███▏      | 112/355 [00:07<00:12, 19.71it/s]Loading weights:  32%|███▏      | 115/355 [00:07<00:19, 12.08it/s]Loading weights:  34%|███▍      | 122/355 [00:07<00:11, 19.44it/s]Loading weights:  35%|███▌      | 126/355 [00:08<00:14, 16.03it/s]Loading weights:  37%|███▋      | 132/355 [00:08<00:10, 21.90it/s]Loading weights:  38%|███▊      | 136/355 [00:08<00:11, 18.56it/s]Loading weights:  39%|███▉      | 139/355 [00:08<00:10, 19.96it/s]Loading weights:  41%|████      | 144/355 [00:08<00:08, 24.39it/s]Loading weights:  42%|████▏     | 148/355 [00:09<00:12, 16.87it/s]Loading weights:  44%|████▎     | 155/355 [00:09<00:08, 24.26it/s]Loading weights:  45%|████▍     | 159/355 [00:09<00:11, 17.27it/s]Loading weights:  46%|████▌     | 164/355 [00:09<00:08, 21.47it/s]Loading weights:  47%|████▋     | 168/355 [00:10<00:08, 21.22it/s]Loading weights:  48%|████▊     | 172/355 [00:10<00:09, 20.31it/s]Loading weights:  50%|████▉     | 176/355 [00:10<00:07, 23.48it/s]Loading weights:  51%|█████     | 180/355 [00:10<00:09, 18.59it/s]Loading weights:  52%|█████▏    | 183/355 [00:10<00:08, 20.11it/s]Loading weights:  53%|█████▎    | 188/355 [00:10<00:07, 23.65it/s]Loading weights:  54%|█████▍    | 191/355 [00:11<00:08, 18.78it/s]Loading weights:  55%|█████▍    | 194/355 [00:11<00:07, 20.35it/s]Loading weights:  55%|█████▌    | 197/355 [00:11<00:07, 22.08it/s]Loading weights:  57%|█████▋    | 201/355 [00:11<00:07, 21.23it/s]Loading weights:  57%|█████▋    | 204/355 [00:11<00:08, 18.30it/s]Loading weights:  59%|█████▉    | 210/355 [00:11<00:05, 25.66it/s]Loading weights:  60%|██████    | 214/355 [00:12<00:08, 17.10it/s]Loading weights:  62%|██████▏   | 221/355 [00:12<00:05, 24.76it/s]Loading weights:  63%|██████▎   | 225/355 [00:12<00:07, 17.60it/s]Loading weights:  65%|██████▌   | 232/355 [00:13<00:05, 24.34it/s]Loading weights:  66%|██████▋   | 236/355 [00:13<00:06, 17.26it/s]Loading weights:  68%|██████▊   | 243/355 [00:13<00:04, 23.99it/s]Loading weights:  70%|██████▉   | 248/355 [00:13<00:05, 19.52it/s]Loading weights:  72%|███████▏  | 254/355 [00:14<00:04, 21.77it/s]Loading weights:  73%|███████▎  | 258/355 [00:14<00:05, 17.59it/s]Loading weights:  75%|███████▍  | 265/355 [00:14<00:03, 24.08it/s]Loading weights:  76%|███████▌  | 269/355 [00:15<00:04, 17.73it/s]Loading weights:  78%|███████▊  | 276/355 [00:15<00:03, 24.19it/s]Loading weights:  79%|███████▉  | 280/355 [00:15<00:04, 17.91it/s]Loading weights:  81%|████████  | 286/355 [00:15<00:03, 22.96it/s]Loading weights:  82%|████████▏ | 290/355 [00:16<00:03, 19.42it/s]Loading weights:  83%|████████▎ | 294/355 [00:16<00:02, 22.10it/s]Loading weights:  84%|████████▍ | 298/355 [00:16<00:02, 24.89it/s]Loading weights:  85%|████████▌ | 302/355 [00:16<00:03, 17.13it/s]Loading weights:  87%|████████▋ | 309/355 [00:16<00:01, 24.59it/s]Loading weights:  88%|████████▊ | 313/355 [00:17<00:02, 17.53it/s]Loading weights:  90%|█████████ | 320/355 [00:17<00:01, 24.36it/s]Loading weights:  92%|█████████▏| 325/355 [00:17<00:01, 18.85it/s]Loading weights:  93%|█████████▎| 331/355 [00:17<00:00, 24.03it/s]Loading weights:  94%|█████████▍| 335/355 [00:18<00:01, 17.50it/s]Loading weights:  96%|█████████▋| 342/355 [00:18<00:00, 23.99it/s]Loading weights:  98%|█████████▊| 347/355 [00:18<00:00, 18.55it/s]Loading weights:  99%|█████████▉| 353/355 [00:18<00:00, 22.11it/s]Loading weights: 100%|██████████| 355/355 [00:19<00:00, 18.61it/s]
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:26<1:19:34, 26.83s/it]Loading weights:  45%|████▍     | 80/179 [00:27<00:23,  4.16it/s] Loading weights:  56%|█████▌    | 100/179 [00:28<00:15,  5.11it/s]Loading weights:  61%|██████    | 109/179 [00:29<00:12,  5.58it/s]Loading weights:  64%|██████▍   | 115/179 [00:30<00:11,  5.53it/s]Loading weights:  69%|██████▊   | 123/179 [00:30<00:08,  6.54it/s]Loading weights:  71%|███████   | 127/179 [00:31<00:08,  6.14it/s]Loading weights:  75%|███████▍  | 134/179 [00:32<00:06,  7.37it/s]Loading weights:  77%|███████▋  | 137/179 [00:32<00:06,  6.62it/s]Loading weights:  80%|████████  | 144/179 [00:32<00:03,  8.98it/s]Loading weights:  83%|████████▎ | 148/179 [00:33<00:04,  7.18it/s]Loading weights:  88%|████████▊ | 157/179 [00:35<00:02,  7.60it/s]Loading weights:  93%|█████████▎| 167/179 [00:35<00:01, 11.56it/s]Loading weights:  96%|█████████▌| 171/179 [00:35<00:00,  9.46it/s]Loading weights:  99%|█████████▉| 178/179 [00:36<00:00, 12.18it/s]Loading weights: 100%|██████████| 179/179 [00:36<00:00,  4.96it/s]
+tunableop: reading /u/neilas3/classes/598/598-HSA/results/tunable/tunableop_a40_spec.csv
+loaded in 61 s
+idle 74.7 W
+b1 ctx 512: target 25.70 ms  verify 1:26.21 2:26.33 3:26.36 4:26.40 5:26.43 6:26.46 7:26.47 8:26.49
+b1 ctx 2048: target 27.03 ms  verify 1:28.84 2:28.96 3:29.02 4:29.06 5:29.10 6:29.14 7:29.16 8:29.19
+b1 ctx 4096: target 28.76 ms  verify 1:32.16 2:32.53 3:32.60 4:32.66 5:32.70 6:32.74 7:32.79 8:32.82
+b2 ctx 512: target 26.19 ms  verify 1:26.56 2:26.64 3:26.69 4:26.73 5:26.78 6:26.84 7:26.89 8:26.95
+b2 ctx 2048: target 28.89 ms  verify 1:29.32 2:29.39 3:29.46 4:29.51 5:29.58 6:29.62 7:29.68 8:29.73
+b2 ctx 4096: target 32.38 ms  verify 1:32.78 2:33.12 3:33.19 4:33.25 5:33.30 6:33.36 7:33.43 8:33.49
+b4 ctx 512: target 27.26 ms  verify 1:27.77 2:27.89 3:27.99 4:28.09 5:29.90 6:30.25 7:29.46 8:29.68
+b4 ctx 2048: target 32.68 ms  verify 1:33.67 2:33.79 3:33.90 4:34.00 5:35.85 6:36.19 7:35.45 8:35.66
+b4 ctx 4096: target 39.65 ms  verify 1:41.17 2:41.70 3:41.81 4:42.04 5:43.87 6:44.21 7:43.70 8:44.24
+b8 ctx 512: target 29.49 ms  verify 1:30.38 2:30.61 3:32.76 4:32.20 5:33.30 6:33.51 7:33.64 8:34.33
+b8 ctx 2048: target 40.79 ms  verify 1:43.05 2:43.33 3:45.49 4:44.98 5:46.08 6:46.29 7:46.46 8:47.15
+[W1130 07:46:25.839076211 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 270532608 bytes (free: 14417920, total: 47699722240).
+[W1130 07:46:38.399066853 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 270532608 bytes (free: 14417920, total: 47699722240).
+[W1130 07:46:52.248113475 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 270532608 bytes (free: 14417920, total: 47699722240).
+[W1130 07:47:06.032116768 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 270532608 bytes (free: 14417920, total: 47699722240).
+[W1130 07:47:20.017078813 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 270532608 bytes (free: 14417920, total: 47699722240).
+[W1130 07:47:34.051066994 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 270532608 bytes (free: 14417920, total: 47699722240).
+[W1130 07:47:48.143079117 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 270532608 bytes (free: 14417920, total: 47699722240).
+b8 ctx 4096: target 55.11 ms  verify 1:59.15 2:60.04 3:62.26 4:61.79 5:62.93 6:63.19 7:63.88 8:64.78
+energy {'phase': 'target'}: 7.6817 J/call  299 W
+energy {'phase': 'verify', 'k': 2}: 7.2420 J/call  275 W
+energy {'phase': 'verify', 'k': 3}: 7.2459 J/call  275 W
+energy {'phase': 'verify', 'k': 4}: 7.2705 J/call  275 W
+energy {'phase': 'verify', 'k': 5}: 7.3339 J/call  278 W
+draft eager b1 ctx 512: 18.52 ms
+draft eager b1 ctx 2048: 18.72 ms
+draft eager b1 ctx 4096: 18.71 ms
+draft eager b2 ctx 512: 18.93 ms
+draft eager b2 ctx 2048: 18.59 ms
+draft eager b2 ctx 4096: 18.91 ms
+draft eager b4 ctx 512: 18.89 ms
+draft eager b4 ctx 2048: 18.86 ms
+draft eager b4 ctx 4096: 18.71 ms
+draft eager b8 ctx 512: 18.78 ms
+draft eager b8 ctx 2048: 18.91 ms
+draft eager b8 ctx 4096: 18.94 ms
+energy {'phase': 'draft', 'level': 'eager'}: 2.5904 J/call  139 W
+draft fused b1 ctx 512: 11.86 ms
+draft fused b1 ctx 2048: 11.92 ms
+draft fused b1 ctx 4096: 11.93 ms
+draft fused b2 ctx 512: 12.06 ms
+draft fused b2 ctx 2048: 12.01 ms
+draft fused b2 ctx 4096: 12.03 ms
+draft fused b4 ctx 512: 12.02 ms
+draft fused b4 ctx 2048: 11.93 ms
+draft fused b4 ctx 4096: 12.05 ms
+draft fused b8 ctx 512: 12.05 ms
+draft fused b8 ctx 2048: 12.05 ms
+draft fused b8 ctx 4096: 13.94 ms
+energy {'phase': 'draft', 'level': 'fused'}: 1.9061 J/call  161 W
+draft graph b1 ctx 512: 5.84 ms
+draft graph b1 ctx 2048: 7.14 ms
+draft graph b1 ctx 4096: 8.78 ms
+draft graph b2 ctx 512: 5.92 ms
+draft graph b2 ctx 2048: 7.24 ms
+draft graph b2 ctx 4096: 8.88 ms
+draft graph b4 ctx 512: 6.24 ms
+draft graph b4 ctx 2048: 7.62 ms
+draft graph b4 ctx 4096: 9.32 ms
+draft graph b8 ctx 512: 6.88 ms
+draft graph b8 ctx 2048: 9.83 ms
+draft graph b8 ctx 4096: 13.52 ms
+energy {'phase': 'draft', 'level': 'graph'}: 1.4084 J/call  241 W
+draft full b1 ctx 512: 5.35 ms
+draft full b1 ctx 2048: 5.68 ms
+draft full b1 ctx 4096: 6.10 ms
+draft full b2 ctx 512: 5.37 ms
+draft full b2 ctx 2048: 6.05 ms
+draft full b2 ctx 4096: 6.90 ms
+draft full b4 ctx 512: 5.58 ms
+draft full b4 ctx 2048: 6.94 ms
+draft full b4 ctx 4096: 8.67 ms
+draft full b8 ctx 512: 6.13 ms
+draft full b8 ctx 2048: 8.83 ms
+draft full b8 ctx 4096: 12.30 ms
+energy {'phase': 'draft', 'level': 'full'}: 1.3961 J/call  261 W
+wrote /u/neilas3/classes/598/598-HSA/hsa/results/spec_cost_24795769.json (1107 s total)
+done Mon Nov 30 07:55:06 CST 2026

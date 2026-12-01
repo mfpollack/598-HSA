@@ -1,0 +1,173 @@
+id,range,kernel,duration_us,dram_pct,sm_pct,tensor_pct,grid,block
+0,draft_eager:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",20.512,74.71,19.92,0.0,256.0,128.0
+1,draft_eager:layer8,at::unrolled_elementwise_kernel<at::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)],4.672,1.3,0.12,0.0,4.0,128.0
+2,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, void at::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::Tenso",2.432,0.87,0.02,0.0,2.0,128.0
+3,draft_eager:layer8,"at::reduce_kernel<512, 1, at::ReduceOp<float, at::MeanOps<float, float, float, float>, unsigned int, float, 4,",4.224,2.21,0.14,0.0,1.0,512.0
+4,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::CUDAFunctorOnSelf_add<float>, std::array<char *, 2>, 0>(int, T2, T3)",2.4,0.33,0.03,0.0,1.0,128.0
+5,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::rsqrt_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]:",2.464,0.41,0.05,0.0,1.0,128.0
+6,draft_eager:layer8,"at::elementwise_kernel<128, 2, void at::gpu_kernel_impl_nocast<at::BinaryFunctor<float, float, float, binary_i",3.104,1.06,0.14,0.0,8.0,128.0
+7,draft_eager:layer8,"at::unrolled_elementwise_kernel<at::BinaryFunctor<float, float, float, binary_internal::MulFunctor<float>>, st",5.632,1.82,0.14,0.0,4.0,128.0
+8,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::bfloat16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (",2.464,0.89,0.02,0.0,2.0,128.0
+9,draft_eager:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",20.352,75.6,19.96,0.0,256.0,128.0
+10,draft_eager:layer8,at::unrolled_elementwise_kernel<at::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)],4.672,1.3,0.13,0.0,4.0,128.0
+11,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, void at::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::Tenso",2.432,0.89,0.02,0.0,2.0,128.0
+12,draft_eager:layer8,"at::reduce_kernel<512, 1, at::ReduceOp<float, at::MeanOps<float, float, float, float>, unsigned int, float, 4,",4.224,2.23,0.14,0.0,1.0,512.0
+13,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::CUDAFunctorOnSelf_add<float>, std::array<char *, 2>, 0>(int, T2, T3)",2.464,0.32,0.03,0.0,1.0,128.0
+14,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::rsqrt_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]:",2.496,0.44,0.04,0.0,1.0,128.0
+15,draft_eager:layer8,"at::elementwise_kernel<128, 2, void at::gpu_kernel_impl_nocast<at::BinaryFunctor<float, float, float, binary_i",3.104,1.05,0.14,0.0,8.0,128.0
+16,draft_eager:layer8,"at::unrolled_elementwise_kernel<at::BinaryFunctor<float, float, float, binary_internal::MulFunctor<float>>, st",5.728,1.73,0.14,0.0,4.0,128.0
+17,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::bfloat16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (",2.464,0.91,0.02,0.0,2.0,128.0
+18,draft_eager:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",20.416,75.29,20.06,0.0,256.0,128.0
+19,draft_eager:layer8,"at::elementwise_kernel<128, 4, void at::gpu_kernel_impl<at::BinaryFunctor<float, float, float, binary_internal",6.336,1.8,0.16,0.0,4.0,128.0
+20,draft_eager:layer8,"at::elementwise_kernel<128, 4, void at::gpu_kernel_impl_nocast<at::neg_kernel_cuda(at::TensorIteratorBase &)::",4.064,0.83,0.06,0.0,2.0,128.0
+21,draft_eager:layer8,"at::<unnamed>::CatArrayBatchedCopy<at::<unnamed>::OpaqueType<2>, unsigned int, 4, 64, 64>(T1 *, at::<unnamed>:",4.8,0.47,5.7,0.0,336.0,512.0
+22,draft_eager:layer8,"at::elementwise_kernel<128, 4, void at::gpu_kernel_impl<at::BinaryFunctor<float, float, float, binary_internal",6.272,2.12,0.16,0.0,4.0,128.0
+23,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::CUDAFunctor_add<float>, std::array<char *, 3>, 0>(int, T2, T3)",2.592,1.37,0.03,0.0,2.0,128.0
+24,draft_eager:layer8,"at::elementwise_kernel<128, 4, void at::gpu_kernel_impl<at::BinaryFunctor<float, float, float, binary_internal",6.368,1.8,0.15,0.0,4.0,128.0
+25,draft_eager:layer8,"at::elementwise_kernel<128, 4, void at::gpu_kernel_impl_nocast<at::neg_kernel_cuda(at::TensorIteratorBase &)::",4.064,1.02,0.06,0.0,2.0,128.0
+26,draft_eager:layer8,"at::<unnamed>::CatArrayBatchedCopy<at::<unnamed>::OpaqueType<2>, unsigned int, 4, 64, 64>(T1 *, at::<unnamed>:",4.8,0.52,5.71,0.0,336.0,512.0
+27,draft_eager:layer8,"at::elementwise_kernel<128, 4, void at::gpu_kernel_impl<at::BinaryFunctor<float, float, float, binary_internal",6.752,1.71,0.15,0.0,4.0,128.0
+28,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::CUDAFunctor_add<float>, std::array<char *, 3>, 0>(int, T2, T3)",2.592,1.39,0.03,0.0,2.0,128.0
+29,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::bfloat16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (",2.464,0.9,0.02,0.0,2.0,128.0
+30,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::bfloat16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (",2.56,0.85,0.02,0.0,2.0,128.0
+31,draft_eager:layer8,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.704,0.89,0.15,0.0,4.0,128.0
+32,draft_eager:layer8,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.672,0.94,0.16,0.0,4.0,128.0
+33,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::FillFunctor<c10::BFloat16>, std::array<char *, 1>, 0>(int, T2, T3)",2.048,0.33,0.01,0.0,1.0,128.0
+34,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::FillFunctor<c10::BFloat16>, std::array<char *, 1>, 0>(int, T2, T3)",2.048,0.33,0.01,0.0,1.0,128.0
+35,draft_eager:layer8,"at::elementwise_kernel<128, 4, void at::gpu_kernel_impl_nocast<at::<unnamed>::where_kernel_impl(at::TensorIter",4.64,0.8,0.03,0.0,2.0,128.0
+36,draft_eager:layer8,"at::vectorized_elementwise_kernel<2, at::FillFunctor<long>, std::array<char *, 1>, 0>(int, T2, T3)",2.016,0.39,0.01,0.0,1.0,128.0
+37,draft_eager:layer8,"at::vectorized_elementwise_kernel<2, at::FillFunctor<long>, std::array<char *, 1>, 0>(int, T2, T3)",2.016,0.39,0.01,0.0,1.0,128.0
+38,draft_eager:layer8,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, arch::S",38.336,24.8,5.68,31.24,16.0,256.0
+39,draft_eager:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",20.512,74.99,19.97,0.0,256.0,128.0
+40,draft_eager:layer8,at::unrolled_elementwise_kernel<at::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)],4.768,1.29,0.12,0.0,4.0,128.0
+41,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, void at::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::Tenso",2.368,0.9,0.02,0.0,2.0,128.0
+42,draft_eager:layer8,"at::reduce_kernel<512, 1, at::ReduceOp<float, at::MeanOps<float, float, float, float>, unsigned int, float, 4,",4.256,2.23,0.14,0.0,1.0,512.0
+43,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::CUDAFunctorOnSelf_add<float>, std::array<char *, 2>, 0>(int, T2, T3)",2.368,0.35,0.03,0.0,1.0,128.0
+44,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::rsqrt_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]:",2.496,0.41,0.04,0.0,1.0,128.0
+45,draft_eager:layer8,"at::elementwise_kernel<128, 2, void at::gpu_kernel_impl_nocast<at::BinaryFunctor<float, float, float, binary_i",3.072,1.1,0.15,0.0,8.0,128.0
+46,draft_eager:layer8,"at::unrolled_elementwise_kernel<at::BinaryFunctor<float, float, float, binary_internal::MulFunctor<float>>, st",5.664,1.79,0.14,0.0,4.0,128.0
+47,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::bfloat16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (",2.432,0.89,0.02,0.0,2.0,128.0
+48,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::CUDAFunctor_add<c10::BFloat16>, std::array<char *, 3>, 0>(int, T2, T3",2.496,0.98,0.03,0.0,2.0,128.0
+49,draft_eager:layer8,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(T1::Params),66.304,90.21,17.82,6.05,512.0,32.0
+50,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::<unnamed>::silu_kernel(at::TensorIteratorBase &)::[lambda() (instance",2.912,1.65,0.38,0.0,8.0,128.0
+51,draft_eager:layer8,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(T1::Params),65.792,90.46,17.74,6.02,512.0,32.0
+52,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, binary_int",2.496,2.53,0.13,0.0,8.0,128.0
+53,draft_eager:layer8,ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn,70.112,87.49,21.46,30.41,64.0,128.0
+54,draft_eager:layer8,at::unrolled_elementwise_kernel<at::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)],4.704,1.28,0.12,0.0,4.0,128.0
+55,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, void at::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::Tenso",2.432,0.89,0.02,0.0,2.0,128.0
+56,draft_eager:layer8,"at::reduce_kernel<512, 1, at::ReduceOp<float, at::MeanOps<float, float, float, float>, unsigned int, float, 4,",4.288,2.24,0.14,0.0,1.0,512.0
+57,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::CUDAFunctorOnSelf_add<float>, std::array<char *, 2>, 0>(int, T2, T3)",2.4,0.34,0.03,0.0,1.0,128.0
+58,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::rsqrt_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]:",2.464,0.41,0.04,0.0,1.0,128.0
+59,draft_eager:layer8,"at::elementwise_kernel<128, 2, void at::gpu_kernel_impl_nocast<at::BinaryFunctor<float, float, float, binary_i",3.104,1.04,0.14,0.0,8.0,128.0
+60,draft_eager:layer8,"at::unrolled_elementwise_kernel<at::BinaryFunctor<float, float, float, binary_internal::MulFunctor<float>>, st",5.5680000000000005,1.81,0.14,0.0,4.0,128.0
+61,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::bfloat16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (",2.592,0.89,0.02,0.0,2.0,128.0
+62,draft_eager:layer8,"at::vectorized_elementwise_kernel<4, at::CUDAFunctor_add<c10::BFloat16>, std::array<char *, 3>, 0>(int, T2, T3",2.464,0.96,0.03,0.0,2.0,128.0
+63,draft_eager:lm_head,"gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, 0, 0, cublasGem",742.048,96.39,31.38,0.0,12544.0,128.0
+64,draft_fused:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",20.448,75.28,20.14,0.0,256.0,128.0
+65,draft_fused:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",21.216,75.08,19.29,0.0,256.0,128.0
+66,draft_fused:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",20.576,74.8,20.05,0.0,256.0,128.0
+67,draft_fused:layer8,_qk_norm_rope_kernel,3.232,1.16,0.3,0.0,2.0,256.0
+68,draft_fused:layer8,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.5120000000000005,0.94,0.16,0.0,4.0,128.0
+69,draft_fused:layer8,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.5120000000000005,0.97,0.16,0.0,4.0,128.0
+70,draft_fused:layer8,"at::vectorized_elementwise_kernel<4, at::FillFunctor<c10::BFloat16>, std::array<char *, 1>, 0>(int, T2, T3)",2.016,0.33,0.01,0.0,1.0,128.0
+71,draft_fused:layer8,"at::vectorized_elementwise_kernel<4, at::FillFunctor<c10::BFloat16>, std::array<char *, 1>, 0>(int, T2, T3)",2.048,0.34,0.01,0.0,1.0,128.0
+72,draft_fused:layer8,"at::elementwise_kernel<128, 4, void at::gpu_kernel_impl_nocast<at::<unnamed>::where_kernel_impl(at::TensorIter",4.48,0.81,0.03,0.0,2.0,128.0
+73,draft_fused:layer8,"at::vectorized_elementwise_kernel<2, at::FillFunctor<long>, std::array<char *, 1>, 0>(int, T2, T3)",2.208,0.32,0.01,0.0,1.0,128.0
+74,draft_fused:layer8,"at::vectorized_elementwise_kernel<2, at::FillFunctor<long>, std::array<char *, 1>, 0>(int, T2, T3)",1.984,0.39,0.01,0.0,1.0,128.0
+75,draft_fused:layer8,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, arch::S",38.496,24.99,5.65,31.26,16.0,256.0
+76,draft_fused:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",20.416,75.13,20.19,0.0,256.0,128.0
+77,draft_fused:layer8,_rmsnorm_kernel,3.04,0.9,0.06,0.0,1.0,256.0
+78,draft_fused:layer8,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(T1::Params),66.4,90.09,17.58,6.05,512.0,32.0
+79,draft_fused:layer8,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(T1::Params),65.6,90.41,17.78,6.02,512.0,32.0
+80,draft_fused:layer8,_silu_mul_kernel,2.7840000000000003,2.42,0.48,0.0,8.0,128.0
+81,draft_fused:layer8,ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn,70.432,87.52,21.71,30.2,64.0,128.0
+82,draft_fused:layer8,_rmsnorm_kernel,2.976,0.91,0.06,0.0,1.0,256.0
+83,draft_fused:lm_head,"gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, 0, 0, cublasGem",741.376,96.36,31.4,0.0,12544.0,128.0
+84,draft_graph:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",20.512,74.88,19.93,0.0,256.0,128.0
+85,draft_graph:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",20.576,74.9,19.97,0.0,256.0,128.0
+86,draft_graph:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",20.416,74.95,20.17,0.0,256.0,128.0
+87,draft_graph:layer8,_qk_norm_rope_kernel,3.232,1.18,0.31,0.0,2.0,256.0
+88,draft_graph:layer8,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.5760000000000005,0.95,0.16,0.0,4.0,128.0
+89,draft_graph:layer8,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.5440000000000005,0.94,0.16,0.0,4.0,128.0
+90,draft_graph:layer8,"at::vectorized_elementwise_kernel<4, at::FillFunctor<c10::BFloat16>, std::array<char *, 1>, 0>(int, T2, T3)",2.016,0.35,0.01,0.0,1.0,128.0
+91,draft_graph:layer8,"at::vectorized_elementwise_kernel<4, at::FillFunctor<c10::BFloat16>, std::array<char *, 1>, 0>(int, T2, T3)",2.016,0.34,0.01,0.0,1.0,128.0
+92,draft_graph:layer8,"at::elementwise_kernel<128, 4, void at::gpu_kernel_impl_nocast<at::<unnamed>::where_kernel_impl(at::TensorIter",4.352,0.83,0.03,0.0,2.0,128.0
+93,draft_graph:layer8,"at::vectorized_elementwise_kernel<2, at::FillFunctor<long>, std::array<char *, 1>, 0>(int, T2, T3)",2.016,0.37,0.01,0.0,1.0,128.0
+94,draft_graph:layer8,"at::vectorized_elementwise_kernel<2, at::FillFunctor<long>, std::array<char *, 1>, 0>(int, T2, T3)",1.984,0.37,0.01,0.0,1.0,128.0
+95,draft_graph:layer8,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, arch::S",38.4,24.9,5.67,31.16,16.0,256.0
+96,draft_graph:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",20.448,75.02,19.99,0.0,256.0,128.0
+97,draft_graph:layer8,_rmsnorm_kernel,3.008,0.91,0.06,0.0,1.0,256.0
+98,draft_graph:layer8,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(T1::Params),66.144,90.51,17.73,6.03,512.0,32.0
+99,draft_graph:layer8,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(T1::Params),65.696,90.33,17.88,6.01,512.0,32.0
+100,draft_graph:layer8,_silu_mul_kernel,2.912,2.32,0.48,0.0,8.0,128.0
+101,draft_graph:layer8,ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn,69.952,86.98,21.72,30.26,64.0,128.0
+102,draft_graph:layer8,_rmsnorm_kernel,3.008,0.91,0.06,0.0,1.0,256.0
+103,draft_graph:lm_head,"gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, 0, 0, cublasGem",740.544,96.42,31.47,0.0,12544.0,128.0
+104,draft_full:layer8,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(T1::Params),52.704,86.86,17.43,5.92,384.0,32.0
+105,draft_full:layer8,_qk_norm_rope_kernel,3.2,1.2,0.31,0.0,2.0,256.0
+106,draft_full:layer8,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.672,0.93,0.15,0.0,4.0,128.0
+107,draft_full:layer8,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.768,0.96,0.15,0.0,4.0,128.0
+108,draft_full:layer8,cudnn_generated_fort_native_sdpa_sm80_flash_fprop_wmma_f16_knob_2_16x128x128_1x4x1_cga1x1x1_kernel0_0,16.064,55.04,5.29,6.31,64.0,128.0
+109,draft_full:layer8,"cudnn::lean_reduction_kernel<0, 0, 0>(void *, float *, float *, float *, float *, const float *, float *, floa",3.2640000000000002,2.33,1.08,0.0,16.0,256.0
+110,draft_full:layer8,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",20.384,77.18,20.14,0.0,64.0,512.0
+111,draft_full:layer8,_rmsnorm_kernel,3.008,0.91,0.06,0.0,1.0,256.0
+112,draft_full:layer8,"gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, 0, 0, cublasGem",130.464,91.72,30.03,0.0,2048.0,128.0
+113,draft_full:layer8,_silu_mul_kernel,2.7840000000000003,2.4,0.47,0.0,8.0,128.0
+114,draft_full:layer8,ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn,69.92,87.58,21.65,30.32,64.0,128.0
+115,draft_full:layer8,_rmsnorm_kernel,2.944,0.92,0.06,0.0,1.0,256.0
+116,draft_full:lm_head,"gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, 0, 0, cublasGem",740.0,96.54,31.46,0.0,12544.0,128.0
+117,target_step:layer3,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",181.216,94.41,25.13,0.0,1536.0,128.0
+118,target_step:layer3,_qk_norm_rope_kernel,4.0,1.74,0.33,0.0,2.0,256.0
+119,target_step:layer3,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.8,1.08,0.3,0.0,8.0,128.0
+120,target_step:layer3,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.736,1.03,0.3,0.0,8.0,128.0
+121,target_step:layer3,cudnn_generated_fort_native_sdpa_sm80_flash_fprop_wmma_f16_knob_2_16x128x128_1x4x1_cga1x1x1_kernel0_0,26.144000000000002,69.43,6.74,6.52,128.0,128.0
+122,target_step:layer3,"cudnn::lean_reduction_kernel<0, 0, 0>(void *, float *, float *, float *, float *, const float *, float *, floa",3.2960000000000003,3.88,2.12,0.0,32.0,256.0
+123,target_step:layer3,ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x5_tn,68.384,88.14,22.16,30.63,64.0,128.0
+124,target_step:layer3,_rmsnorm_kernel,3.232,1.53,0.08,0.0,1.0,256.0
+125,target_step:layer3,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",319.04,95.83,25.28,0.0,2752.0,128.0
+126,target_step:layer3,_silu_mul_kernel,3.36,2.53,0.55,0.0,11.0,128.0
+127,target_step:layer3,ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x5_tn,166.08,93.72,23.7,32.07,64.0,128.0
+128,target_step:layer3,_rmsnorm_kernel,3.232,1.52,0.07,0.0,1.0,256.0
+129,target_step:lm_head,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,",1429.1200000000001,96.93,25.8,0.0,12535.0,128.0
+130,verify_k2:layer3,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(T1::Params),181.568,94.32,18.49,6.16,768.0,32.0
+131,verify_k2:layer3,_qk_norm_rope_kernel,3.84,2.56,0.69,0.0,4.0,256.0
+132,verify_k2:layer3,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.8,1.38,0.68,0.0,16.0,128.0
+133,verify_k2:layer3,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.768,1.39,0.68,0.0,16.0,128.0
+134,verify_k2:layer3,"at::vectorized_elementwise_kernel<2, at::FillFunctor<long>, std::array<char *, 1>, 0>(int, T2, T3)",1.984,0.36,0.01,0.0,1.0,128.0
+135,verify_k2:layer3,"at::vectorized_elementwise_kernel<2, at::FillFunctor<long>, std::array<char *, 1>, 0>(int, T2, T3)",2.3040000000000003,0.33,0.01,0.0,1.0,128.0
+136,verify_k2:layer3,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, arch::S",40.800000000000004,47.49,10.83,30.1,32.0,256.0
+137,verify_k2:layer3,ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn,68.992,88.8,21.99,30.11,64.0,128.0
+138,verify_k2:layer3,_rmsnorm_kernel,3.2960000000000003,2.29,0.15,0.0,2.0,256.0
+139,verify_k2:layer3,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(T1::Params),322.368,94.49,18.55,6.25,1376.0,32.0
+140,verify_k2:layer3,_silu_mul_kernel,3.424,4.48,1.08,0.0,22.0,128.0
+141,verify_k2:layer3,ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn,169.312,93.63,23.38,31.75,64.0,128.0
+142,verify_k2:layer3,_rmsnorm_kernel,3.232,2.35,0.15,0.0,2.0,256.0
+143,verify_k2:lm_head,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align2>(T1::Params),1417.44,96.88,28.48,6.24,6272.0,32.0
+144,verify_k4:layer3,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(T1::Params),181.984,94.16,18.53,6.15,768.0,32.0
+145,verify_k4:layer3,_qk_norm_rope_kernel,3.904,3.91,1.34,0.0,8.0,256.0
+146,verify_k4:layer3,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.8,1.94,1.39,0.0,32.0,128.0
+147,verify_k4:layer3,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.864,1.85,1.35,0.0,32.0,128.0
+148,verify_k4:layer3,"at::vectorized_elementwise_kernel<2, at::FillFunctor<long>, std::array<char *, 1>, 0>(int, T2, T3)",1.984,0.38,0.01,0.0,1.0,128.0
+149,verify_k4:layer3,"at::vectorized_elementwise_kernel<2, at::FillFunctor<long>, std::array<char *, 1>, 0>(int, T2, T3)",2.048,0.35,0.01,0.0,1.0,128.0
+150,verify_k4:layer3,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, arch::S",41.664,46.47,10.57,29.82,32.0,256.0
+151,verify_k4:layer3,ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn,70.112,88.15,21.87,30.15,64.0,128.0
+152,verify_k4:layer3,_rmsnorm_kernel,3.3280000000000003,3.86,0.3,0.0,4.0,256.0
+153,verify_k4:layer3,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(T1::Params),321.92,94.55,18.5,6.24,1376.0,32.0
+154,verify_k4:layer3,_silu_mul_kernel,3.456,8.41,2.15,0.0,44.0,128.0
+155,verify_k4:layer3,ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn,170.112,93.38,23.29,31.89,64.0,128.0
+156,verify_k4:layer3,_rmsnorm_kernel,3.2640000000000002,3.96,0.3,0.0,4.0,256.0
+157,verify_k4:lm_head,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align2>(T1::Params),1422.56,96.58,28.42,6.23,6272.0,32.0
+158,verify_k8:layer3,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(T1::Params),182.68800000000002,94.14,18.47,6.16,768.0,32.0
+159,verify_k8:layer3,_qk_norm_rope_kernel,4.064,6.5,2.57,0.0,16.0,256.0
+160,verify_k8:layer3,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.672,3.49,2.74,0.0,64.0,128.0
+161,verify_k8:layer3,"at::index_elementwise_kernel<128, 4, void at::index_copy_kernel_impl<at::OpaqueType<2>>(at::TensorIterator &, ",4.832,3.04,2.71,0.0,64.0,128.0
+162,verify_k8:layer3,"at::vectorized_elementwise_kernel<2, at::FillFunctor<long>, std::array<char *, 1>, 0>(int, T2, T3)",2.016,0.36,0.01,0.0,1.0,128.0
+163,verify_k8:layer3,"at::vectorized_elementwise_kernel<2, at::FillFunctor<long>, std::array<char *, 1>, 0>(int, T2, T3)",2.016,0.35,0.01,0.0,1.0,128.0
+164,verify_k8:layer3,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, arch::S",41.824,45.46,10.5,29.51,32.0,256.0
+165,verify_k8:layer3,ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn,69.984,87.63,21.84,29.82,64.0,128.0
+166,verify_k8:layer3,_rmsnorm_kernel,3.2640000000000002,7.11,0.61,0.0,8.0,256.0
+167,verify_k8:layer3,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(T1::Params),324.25600000000003,94.15,18.49,6.24,1376.0,32.0
+168,verify_k8:layer3,_silu_mul_kernel,3.52,16.08,4.28,0.0,88.0,128.0
+169,verify_k8:layer3,ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn,169.248,93.76,23.28,31.41,64.0,128.0
+170,verify_k8:layer3,_rmsnorm_kernel,3.3280000000000003,7.12,0.61,0.0,8.0,256.0
+171,verify_k8:lm_head,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align2>(T1::Params),1426.912,96.44,28.25,6.2,6272.0,32.0

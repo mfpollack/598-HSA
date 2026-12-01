@@ -1,0 +1,59 @@
+host gpub009.delta.ncsa.illinois.edu  job 24794939  Mon Nov 30 02:19:11 CST 2026
+name, driver_version, clocks.current.sm [MHz], temperature.gpu
+NVIDIA A40, 595.71.05, 1110 MHz, 30
+=== gpu tests Mon Nov 30 02:19:11 CST 2026
+........................................................................ [ 36%]
+........................................................................ [ 72%]
+........................................................                 [100%]
+=============================== warnings summary ===============================
+tests/test_speculative.py::test_fused_draft_matches_hf
+tests/test_speculative.py::test_fused_draft_matches_hf
+tests/test_speculative.py::test_fused_draft_matches_hf
+tests/test_kernels.py::test_rmsnorm[False-shape0]
+tests/test_kernels.py::test_rmsnorm[True-shape0]
+tests/test_kernels.py::test_qk_norm_rope[False-sliding_attention-shape0]
+  /u/neilas3/classes/598/venv/lib/python3.13/site-packages/triton/compiler/code_generator.py:643: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+    init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+200 passed, 6 warnings in 45.51s
+=== tune the new GEMM shapes into /u/neilas3/classes/598/598-HSA/results/tunable/tunableop_a40_spec.csv Mon Nov 30 02:20:35 CST 2026
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<04:15,  1.39it/s]Loading weights:   1%|          | 2/355 [00:01<04:28,  1.31it/s]Loading weights:   1%|          | 3/355 [00:01<02:44,  2.14it/s]Loading weights:   1%|          | 4/355 [00:01<01:54,  3.07it/s]Loading weights:   1%|▏         | 5/355 [00:01<01:26,  4.03it/s]Loading weights:   3%|▎         | 12/355 [00:01<00:22, 15.29it/s]Loading weights:   4%|▍         | 15/355 [00:02<00:26, 12.88it/s]Loading weights:   5%|▌         | 18/355 [00:02<00:21, 15.47it/s]Loading weights:   6%|▋         | 23/355 [00:02<00:15, 21.77it/s]Loading weights:   8%|▊         | 27/355 [00:02<00:22, 14.55it/s]Loading weights:  10%|▉         | 34/355 [00:03<00:14, 22.56it/s]Loading weights:  11%|█         | 38/355 [00:03<00:19, 16.48it/s]Loading weights:  13%|█▎        | 45/355 [00:03<00:13, 23.66it/s]Loading weights:  14%|█▍        | 50/355 [00:03<00:16, 18.39it/s]Loading weights:  15%|█▌        | 54/355 [00:04<00:14, 20.98it/s]Loading weights:  16%|█▋        | 58/355 [00:04<00:14, 20.93it/s]Loading weights:  17%|█▋        | 61/355 [00:04<00:15, 18.69it/s]Loading weights:  19%|█▊        | 66/355 [00:04<00:12, 23.69it/s]Loading weights:  20%|█▉        | 70/355 [00:04<00:14, 19.18it/s]Loading weights:  21%|██        | 73/355 [00:05<00:13, 20.57it/s]Loading weights:  22%|██▏       | 77/355 [00:05<00:11, 23.97it/s]Loading weights:  23%|██▎       | 80/355 [00:05<00:13, 20.87it/s]Loading weights:  23%|██▎       | 83/355 [00:05<00:14, 18.34it/s]Loading weights:  25%|██▍       | 87/355 [00:05<00:12, 21.82it/s]Loading weights:  26%|██▌       | 91/355 [00:05<00:14, 17.62it/s]Loading weights:  26%|██▋       | 94/355 [00:06<00:13, 19.31it/s]Loading weights:  28%|██▊       | 100/355 [00:06<00:09, 26.85it/s]Loading weights:  29%|██▉       | 104/355 [00:06<00:14, 17.25it/s]Loading weights:  31%|███▏      | 111/355 [00:06<00:10, 22.73it/s]Loading weights:  32%|███▏      | 115/355 [00:07<00:16, 14.32it/s]Loading weights:  34%|███▍      | 120/355 [00:07<00:12, 18.37it/s]Loading weights:  35%|███▍      | 124/355 [00:07<00:11, 19.85it/s]Loading weights:  36%|███▌      | 127/355 [00:07<00:12, 18.11it/s]Loading weights:  37%|███▋      | 130/355 [00:07<00:11, 19.96it/s]Loading weights:  38%|███▊      | 135/355 [00:08<00:10, 21.62it/s]Loading weights:  39%|███▉      | 138/355 [00:08<00:11, 18.58it/s]Loading weights:  41%|████      | 144/355 [00:08<00:08, 25.24it/s]Loading weights:  42%|████▏     | 148/355 [00:08<00:11, 17.53it/s]Loading weights:  44%|████▎     | 155/355 [00:09<00:07, 25.15it/s]Loading weights:  45%|████▍     | 159/355 [00:09<00:11, 17.56it/s]Loading weights:  46%|████▌     | 164/355 [00:09<00:08, 21.72it/s]Loading weights:  47%|████▋     | 168/355 [00:09<00:08, 21.44it/s]Loading weights:  48%|████▊     | 172/355 [00:09<00:08, 20.41it/s]Loading weights:  50%|████▉     | 177/355 [00:10<00:07, 25.06it/s]Loading weights:  51%|█████     | 181/355 [00:10<00:10, 17.35it/s]Loading weights:  52%|█████▏    | 186/355 [00:10<00:08, 20.92it/s]Loading weights:  54%|█████▎    | 190/355 [00:10<00:07, 21.78it/s]Loading weights:  54%|█████▍    | 193/355 [00:11<00:08, 19.18it/s]Loading weights:  56%|█████▌    | 199/355 [00:11<00:05, 26.00it/s]Loading weights:  57%|█████▋    | 203/355 [00:11<00:08, 17.72it/s]Loading weights:  59%|█████▉    | 210/355 [00:11<00:05, 24.90it/s]Loading weights:  60%|██████    | 214/355 [00:12<00:07, 18.04it/s]Loading weights:  62%|██████▏   | 221/355 [00:12<00:05, 25.10it/s]Loading weights:  64%|██████▎   | 226/355 [00:12<00:06, 19.08it/s]Loading weights:  65%|██████▌   | 232/355 [00:12<00:05, 23.30it/s]Loading weights:  66%|██████▋   | 236/355 [00:13<00:06, 17.92it/s]Loading weights:  68%|██████▊   | 243/355 [00:13<00:04, 24.66it/s]Loading weights:  70%|██████▉   | 247/355 [00:13<00:05, 18.79it/s]Loading weights:  72%|███████▏  | 254/355 [00:13<00:04, 22.40it/s]Loading weights:  73%|███████▎  | 258/355 [00:14<00:05, 18.21it/s]Loading weights:  74%|███████▍  | 262/355 [00:14<00:04, 20.95it/s]Loading weights:  75%|███████▌  | 267/355 [00:14<00:03, 22.06it/s]Loading weights:  76%|███████▌  | 270/355 [00:14<00:04, 19.53it/s]Loading weights:  78%|███████▊  | 276/355 [00:14<00:03, 25.61it/s]Loading weights:  79%|███████▉  | 280/355 [00:15<00:04, 17.93it/s]Loading weights:  81%|████████  | 286/355 [00:15<00:02, 23.48it/s]Loading weights:  82%|████████▏ | 290/355 [00:15<00:03, 19.72it/s]Loading weights:  83%|████████▎ | 293/355 [00:15<00:02, 20.93it/s]Loading weights:  83%|████████▎ | 296/355 [00:15<00:02, 22.36it/s]Loading weights:  85%|████████▍ | 300/355 [00:16<00:02, 21.43it/s]Loading weights:  85%|████████▌ | 303/355 [00:16<00:02, 18.79it/s]Loading weights:  87%|████████▋ | 309/355 [00:16<00:01, 26.11it/s]Loading weights:  88%|████████▊ | 313/355 [00:16<00:02, 17.46it/s]Loading weights:  90%|█████████ | 320/355 [00:16<00:01, 23.97it/s]Loading weights:  91%|█████████▏| 324/355 [00:17<00:01, 17.95it/s]Loading weights:  93%|█████████▎| 331/355 [00:17<00:00, 24.91it/s]Loading weights:  94%|█████████▍| 335/355 [00:17<00:01, 18.03it/s]Loading weights:  96%|█████████▋| 342/355 [00:17<00:00, 24.86it/s]Loading weights:  98%|█████████▊| 347/355 [00:18<00:00, 18.44it/s]Loading weights:  99%|█████████▉| 352/355 [00:18<00:00, 20.78it/s]Loading weights: 100%|██████████| 355/355 [00:18<00:00, 19.02it/s]
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:22<1:07:46, 22.85s/it]Loading weights:  34%|███▎      | 60/179 [00:23<00:32,  3.67it/s] Loading weights:  47%|████▋     | 84/179 [00:28<00:24,  3.89it/s]Loading weights:  53%|█████▎    | 94/179 [00:31<00:22,  3.79it/s]Loading weights:  56%|█████▋    | 101/179 [00:32<00:18,  4.23it/s]Loading weights:  59%|█████▊    | 105/179 [00:34<00:20,  3.54it/s]Loading weights:  62%|██████▏   | 111/179 [00:35<00:16,  4.24it/s]Loading weights:  64%|██████▎   | 114/179 [00:36<00:17,  3.66it/s]Loading weights:  65%|██████▍   | 116/179 [00:37<00:17,  3.52it/s]Loading weights:  69%|██████▉   | 124/179 [00:38<00:12,  4.31it/s]Loading weights:  70%|███████   | 126/179 [00:39<00:12,  4.13it/s]Loading weights:  75%|███████▌  | 135/179 [00:41<00:09,  4.44it/s]Loading weights:  76%|███████▌  | 136/179 [00:41<00:09,  4.47it/s]Loading weights:  80%|████████  | 144/179 [00:41<00:05,  6.63it/s]Loading weights:  82%|████████▏ | 146/179 [00:43<00:07,  4.21it/s]Loading weights:  82%|████████▏ | 147/179 [00:43<00:07,  4.10it/s]Loading weights:  83%|████████▎ | 148/179 [00:44<00:08,  3.77it/s]Loading weights:  88%|████████▊ | 157/179 [00:45<00:04,  5.16it/s]Loading weights:  88%|████████▊ | 158/179 [00:45<00:04,  4.88it/s]Loading weights:  89%|████████▉ | 159/179 [00:46<00:04,  4.27it/s]Loading weights:  94%|█████████▍| 168/179 [00:48<00:02,  4.14it/s]Loading weights:  95%|█████████▍| 170/179 [00:48<00:02,  4.49it/s]Loading weights:  99%|█████████▉| 178/179 [00:48<00:00,  7.15it/s]Loading weights: 100%|██████████| 179/179 [00:48<00:00,  3.66it/s]
+tunableop: tuning, writing /u/neilas3/classes/598/598-HSA/results/tunable/tunableop_a40_spec.csv
+loaded in 72 s
+target M=1: 0.2 s
+target M=2: 1.2 s
+target M=3: 1.2 s
+target M=4: 1.2 s
+target M=5: 0.5 s
+target M=6: 1.2 s
+target M=7: 1.2 s
+target M=8: 0.0 s
+target M=9: 1.2 s
+target M=10: 1.2 s
+target M=12: 0.5 s
+target M=14: 1.2 s
+target M=16: 1.1 s
+target M=18: 0.9 s
+target M=20: 0.9 s
+target M=24: 0.8 s
+target M=28: 1.1 s
+target M=32: 1.1 s
+target M=36: 1.2 s
+target M=40: 1.0 s
+target M=48: 1.0 s
+target M=56: 1.0 s
+target M=64: 0.7 s
+target M=72: 1.0 s
+Traceback (most recent call last):
+  File "/u/neilas3/classes/598/598-HSA/hsa/spec_tune.py", line 51, in <module>
+    main()
+    ~~~~^^
+  File "/u/neilas3/classes/598/venv/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/u/neilas3/classes/598/598-HSA/hsa/spec_tune.py", line 46, in main
+    torch.cuda.tunable.write_file()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'torch.cuda.tunable' has no attribute 'write_file'
+tuning failed

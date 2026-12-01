@@ -2,8 +2,10 @@ import pytest
 import torch
 from transformers import Olmo2Config, Olmo2ForCausalLM
 
+from olmo_bench.benchmark import parse_opts
 from olmo_bench.fast_decode import GraphDecoder
-from olmo_bench.speculative import DraftDecoder, Verifier, speculative_decode, speculative_generate
+from olmo_bench.speculative import (DRAFT_LEVELS, DraftDecoder, Verifier, apply_draft_opts, draft_args,
+                                    speculative_decode, speculative_generate)
 from olmo_bench.workload import greedy_generate, make_input_ids
 
 # the tiny target has sliding_window 16, so with gamma g its rings have 16 + g slots and
@@ -39,8 +41,28 @@ class ScriptedDraft:
         self.length = length
 
 
+class BatchScripted:
+    # ScriptedDraft for a lockstep batch: row r is wrong at the positions in wrong[r]
+    def __init__(self, refs, vocab, wrong):
+        self.rows = [ScriptedDraft(ref, vocab, w) for ref, w in zip(refs, wrong)]
+
+    def prefill(self, input_ids):
+        self.length = input_ids.shape[1]
+        for r in self.rows:
+            r.prefill(input_ids)
+
+    def step(self, token):
+        self.length += 1
+        return torch.cat([r.step(None) for r in self.rows])
+
+    def rewind(self, length):
+        self.length = length
+        for r in self.rows:
+            r.rewind(length)
+
+
 def reference(model, ids, new):
-    return GraphDecoder(model, 1, ids.shape[1] + new, use_graph=False).greedy_generate(ids, new)
+    return GraphDecoder(model, ids.shape[0], ids.shape[1] + new, use_graph=False).greedy_generate(ids, new)
 
 
 @pytest.mark.parametrize("prompt_len", [5, 16, 40])
@@ -130,6 +152,94 @@ def test_verify_and_draft_step_have_no_host_syncs(tiny, monkeypatch):
     assert calls == []
 
 
+@pytest.mark.parametrize("gamma", [1, 3, 5])
+@pytest.mark.parametrize("flags", FLAGS, ids=["none", "mask+slots"])
+def test_lockstep_batch_matches_greedy(tiny, gamma, flags):
+    model, tok = tiny
+    ids = make_input_ids(tok, 3, 40, "cpu")
+    ref = reference(model, ids, NEW + gamma + 2)
+    end = 40 + NEW + gamma + 2
+    wrong = [[], range(42, end, 4), range(43, end, 7)]
+    draft = BatchScripted(ref.tolist(), len(tok), wrong)
+    target = Verifier(model, 40 + NEW + gamma, gamma, 3, use_graph=False, **flags)
+    stats = {}
+    token = target.prefill(ids)
+    draft.prefill(ids)
+    new, accepted = speculative_decode(target, draft, token, NEW, stats=stats)
+    assert torch.equal(torch.tensor(new), ref[:, 40:40 + NEW])
+    assert accepted == [min(r) for r in stats["row_accepted"]]
+    assert stats["catchups"] == accepted.count(gamma)
+    # row 0 is always right, so some rounds it would have accepted more than the batch did
+    assert any(r[0] > a for r, a in zip(stats["row_accepted"], accepted))
+
+
+@pytest.mark.parametrize("gamma", [1, 3])
+def test_real_draft_lockstep_batch(tiny, gamma):
+    model, tok = tiny
+    ids = make_input_ids(tok, 2, 30, "cpu")
+    target = Verifier(model, 30 + NEW + gamma, gamma, 2, use_graph=False, additive_mask=True)
+    draft = DraftDecoder(tiny_draft(len(tok), pad=16), 2, 30 + NEW + gamma, len(tok), use_graph=False)
+    out, _ = speculative_generate(target, draft, ids, NEW)
+    assert torch.equal(out, greedy_generate(model, ids, NEW))
+
+
+@pytest.mark.parametrize("with_draft", [False, True], ids=["lookup", "oracle"])
+@pytest.mark.parametrize("right", [True, False])
+def test_propose_hook(tiny, with_draft, right):
+    # propose() replaces the draft's guesses; the draft (if any) still runs, its guesses are ignored
+    model, tok = tiny
+    gamma = 3
+    ids = make_input_ids(tok, 2, 20, "cpu")
+    ref = reference(model, ids, NEW + gamma + 2)[:, 20:].tolist()
+
+    def propose(new, g):
+        return [[t if right else (t + 1) % len(tok) for t in r[len(n):len(n) + g]] for r, n in zip(ref, new)]
+    target = Verifier(model, 20 + NEW + gamma, gamma, 2, use_graph=False)
+    draft = None
+    if with_draft:
+        draft = DraftDecoder(tiny_draft(len(tok)), 2, 20 + NEW + gamma + 1, len(tok), use_graph=False)
+    token = target.prefill(ids)
+    if draft:
+        draft.prefill(ids)
+    stats = {}
+    new, accepted = speculative_decode(target, draft, token, NEW, propose, stats)
+    assert new == [r[:NEW] for r in ref]
+    assert accepted == ([gamma] * len(accepted) if right else [0] * (NEW - 1))
+    assert stats["catchups"] == (len(accepted) if right and with_draft else 0)
+    if draft:
+        assert draft.length == target.length
+
+
+def test_draft_context_cap(tiny):
+    # the draft only sees the end of the prompt; the output is still the target's greedy one
+    model, tok = tiny
+    ids = make_input_ids(tok, 1, 40, "cpu")
+    target = Verifier(model, 40 + NEW + 3, 3, use_graph=False)
+    draft = DraftDecoder(tiny_draft(len(tok)), 1, 8 + NEW + 4, len(tok), use_graph=False)
+    out, _ = speculative_generate(target, draft, ids, NEW, draft_ctx=8)
+    assert torch.equal(out, greedy_generate(model, ids, NEW))
+    assert draft.length < 8 + NEW + 4
+
+
+def test_draft_levels():
+    assert list(DRAFT_LEVELS) == ["eager", "fused", "graph", "full"]
+    args = [draft_args(parse_opts(DRAFT_LEVELS[k])) for k in DRAFT_LEVELS]
+    assert [a["use_graph"] for a in args] == [False, False, True, True]
+    assert args[-1] == {"use_graph": True, "additive_mask": True, "cached_slots": True, "cudnn_attention": True,
+                        "tunable": True}
+    assert not any(a["tunable"] for a in args[:-1])
+    assert all("band" not in DRAFT_LEVELS[k] for k in DRAFT_LEVELS)
+
+
+def test_eager_level_draft_on_cpu(tiny):
+    _, tok = tiny
+    draft = tiny_draft(len(tok))
+    apply_draft_opts(draft, parse_opts(DRAFT_LEVELS["eager"]))
+    ids = make_input_ids(tok, 1, 12, "cpu")
+    dec = DraftDecoder(draft, 1, 12 + NEW, len(tok), **draft_args(parse_opts(DRAFT_LEVELS["eager"])))
+    assert torch.equal(dec.greedy_generate(ids, NEW), greedy_generate(draft, ids, NEW))
+
+
 cuda = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs CUDA")
 
 
@@ -204,3 +314,74 @@ def test_spec_bench_cpu(tiny_dir, tmp_path, monkeypatch):
     assert [r["gamma"] for r in res["gammas"]] == [1, 3]
     assert all(r["tokens_match"] == 1.0 and r["first_divergence"] is None for r in res["gammas"])
     assert set(res["draft_step_ms"]) == {"eager"}
+
+
+@cuda
+def test_fused_draft_matches_hf(tiny):
+    from olmo_bench import kernels
+    from transformers.models.olmo3 import modeling_olmo3 as olmo3
+    _, tok = tiny
+    forwards = {cls: cls.forward for cls, _ in kernels.PATCHES}
+    draft = tiny_draft(len(tok), pad=16).to("cuda", torch.bfloat16)
+    other = tiny_draft(len(tok), pad=16).to("cuda", torch.bfloat16)
+    ids = make_input_ids(tok, 2, 40, "cuda")
+    with torch.no_grad():
+        ref = draft(ids).logits
+        apply_draft_opts(draft, {"fused", "qkv", "gateup"})
+        out = draft(ids).logits
+        greedy_generate(draft, ids, 12)  # the cached decode path runs too
+        assert torch.equal(other(ids).logits, ref)  # per-module patch: other instances keep the HF forward
+    torch.testing.assert_close(out.float(), ref.float(), rtol=0.02, atol=0.02 * ref.float().abs().max().item())
+    assert all(cls.forward is fn for cls, fn in forwards.items())
+    assert not kernels.enabled() and olmo3.Olmo3Attention.forward is forwards[olmo3.Olmo3Attention]
+
+
+@cuda
+@pytest.mark.parametrize("level", ["graph", "full"])
+def test_draft_level_graph_matches_eager(tiny, level):
+    _, tok = tiny
+    draft = tiny_draft(len(tok), pad=16).to("cuda", torch.bfloat16)
+    opts = parse_opts(DRAFT_LEVELS[level])
+    apply_draft_opts(draft, opts)
+    ids = make_input_ids(tok, 2, 40, "cuda")
+    eager = DraftDecoder(draft, 2, 40 + NEW, len(tok), **draft_args(opts) | {"use_graph": False})
+    dec = DraftDecoder(draft, 2, 40 + NEW, len(tok), **draft_args(opts))
+    ref = eager.greedy_generate(ids, NEW)
+    dec.prefill(ids)
+    dec.capture()
+    assert torch.equal(dec.greedy_generate(ids, NEW), ref)
+
+
+@cuda
+@pytest.mark.parametrize("gamma", [1, 3])
+def test_graph_lockstep_matches_eager(tiny_dir, gamma):
+    from olmo_bench.model import load_model
+    model, tok = load_model("cuda", torch.bfloat16, str(tiny_dir), None)
+    ids = make_input_ids(tok, 4, 40, "cuda")
+    max_len = 40 + NEW + gamma
+    draft = tiny_draft(len(tok), pad=16).to("cuda", torch.bfloat16)
+    runs = []
+    for graph in (False, True):
+        target = Verifier(model, max_len, gamma, 4, use_graph=graph, additive_mask=True)
+        dec = DraftDecoder(draft, 4, max_len, len(tok), use_graph=graph, additive_mask=True)
+        out, accepted = speculative_generate(target, dec, ids, NEW)
+        runs.append((out.tolist(), accepted))
+    assert runs[0] == runs[1]
+
+
+@cuda
+def test_draft_tunable_off_keeps_global_state(tiny):
+    from torch.cuda import tunable
+    _, tok = tiny
+    draft = tiny_draft(len(tok)).to("cuda", torch.bfloat16)
+    dec = DraftDecoder(draft, 1, 64, len(tok), use_graph=False, tunable=False)
+    token = dec.prefill(make_input_ids(tok, 1, 10, "cuda"))
+    was = tunable.is_enabled(), tunable.tuning_is_enabled()
+    try:
+        tunable.enable(True)
+        tunable.tuning_enable(False)
+        dec.step(token)
+        assert tunable.is_enabled()
+    finally:
+        tunable.enable(was[0])
+        tunable.tuning_enable(was[1])

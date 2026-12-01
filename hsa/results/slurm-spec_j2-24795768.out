@@ -1,0 +1,140 @@
+host gpub095.delta.ncsa.illinois.edu  job 24795768  Mon Nov 30 03:49:08 CST 2026
+name, driver_version, clocks.current.sm [MHz], temperature.gpu
+NVIDIA A40, 595.71.05, 1080 MHz, 31
+=== acceptance on all prompts Mon Nov 30 03:49:08 CST 2026
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:01<11:07,  1.89s/it]Loading weights:   1%|▏         | 5/355 [00:01<01:46,  3.29it/s]Loading weights:   3%|▎         | 12/355 [00:02<00:36,  9.31it/s]Loading weights:   5%|▍         | 17/355 [00:02<00:33, 10.23it/s]Loading weights:   6%|▌         | 22/355 [00:02<00:23, 14.42it/s]Loading weights:   7%|▋         | 26/355 [00:02<00:24, 13.35it/s]Loading weights:   8%|▊         | 29/355 [00:03<00:21, 15.22it/s]Loading weights:  10%|▉         | 34/355 [00:03<00:15, 20.25it/s]Loading weights:  11%|█         | 38/355 [00:03<00:20, 15.25it/s]Loading weights:  12%|█▏        | 42/355 [00:03<00:16, 18.58it/s]Loading weights:  13%|█▎        | 47/355 [00:03<00:15, 20.39it/s]Loading weights:  14%|█▍        | 50/355 [00:04<00:16, 18.25it/s]Loading weights:  16%|█▌        | 56/355 [00:04<00:11, 24.97it/s]Loading weights:  17%|█▋        | 60/355 [00:04<00:17, 17.01it/s]Loading weights:  19%|█▉        | 67/355 [00:04<00:11, 24.43it/s]Loading weights:  20%|██        | 71/355 [00:05<00:16, 17.53it/s]Loading weights:  21%|██▏       | 76/355 [00:05<00:12, 21.80it/s]Loading weights:  23%|██▎       | 80/355 [00:05<00:12, 21.34it/s]Loading weights:  24%|██▎       | 84/355 [00:05<00:13, 20.39it/s]Loading weights:  25%|██▍       | 87/355 [00:05<00:12, 21.81it/s]Loading weights:  25%|██▌       | 90/355 [00:06<00:13, 19.68it/s]Loading weights:  26%|██▌       | 93/355 [00:06<00:14, 17.54it/s]Loading weights:  28%|██▊       | 100/355 [00:06<00:09, 26.64it/s]Loading weights:  29%|██▉       | 104/355 [00:06<00:14, 17.49it/s]Loading weights:  31%|███       | 110/355 [00:07<00:12, 20.33it/s]Loading weights:  32%|███▏      | 113/355 [00:07<00:15, 15.77it/s]Loading weights:  33%|███▎      | 116/355 [00:07<00:15, 15.19it/s]Loading weights:  34%|███▎      | 119/355 [00:07<00:13, 17.24it/s]Loading weights:  35%|███▍      | 124/355 [00:07<00:11, 20.77it/s]Loading weights:  36%|███▌      | 127/355 [00:08<00:12, 18.51it/s]Loading weights:  37%|███▋      | 133/355 [00:08<00:08, 25.69it/s]Loading weights:  39%|███▊      | 137/355 [00:08<00:12, 17.42it/s]Loading weights:  40%|████      | 142/355 [00:08<00:09, 22.14it/s]Loading weights:  41%|████      | 146/355 [00:08<00:09, 21.46it/s]Loading weights:  42%|████▏     | 149/355 [00:09<00:10, 19.02it/s]Loading weights:  44%|████▎     | 155/355 [00:09<00:07, 25.66it/s]Loading weights:  45%|████▍     | 159/355 [00:09<00:11, 17.32it/s]Loading weights:  46%|████▌     | 164/355 [00:09<00:08, 21.75it/s]Loading weights:  47%|████▋     | 168/355 [00:09<00:08, 21.47it/s]Loading weights:  48%|████▊     | 171/355 [00:10<00:09, 19.03it/s]Loading weights:  50%|████▉     | 177/355 [00:10<00:06, 25.84it/s]Loading weights:  51%|█████     | 181/355 [00:10<00:09, 17.59it/s]Loading weights:  52%|█████▏    | 186/355 [00:10<00:07, 22.20it/s]Loading weights:  54%|█████▎    | 190/355 [00:10<00:07, 21.60it/s]Loading weights:  54%|█████▍    | 193/355 [00:11<00:08, 19.11it/s]Loading weights:  55%|█████▌    | 197/355 [00:11<00:07, 22.56it/s]Loading weights:  57%|█████▋    | 201/355 [00:11<00:07, 21.86it/s]Loading weights:  57%|█████▋    | 204/355 [00:11<00:07, 18.99it/s]Loading weights:  59%|█████▊    | 208/355 [00:11<00:06, 22.59it/s]Loading weights:  60%|█████▉    | 212/355 [00:12<00:06, 21.94it/s]Loading weights:  61%|██████    | 215/355 [00:12<00:07, 18.97it/s]Loading weights:  62%|██████▏   | 221/355 [00:12<00:05, 26.32it/s]Loading weights:  63%|██████▎   | 225/355 [00:12<00:07, 17.11it/s]Loading weights:  65%|██████▌   | 231/355 [00:12<00:05, 23.32it/s]Loading weights:  66%|██████▌   | 235/355 [00:13<00:07, 16.42it/s]Loading weights:  68%|██████▊   | 240/355 [00:13<00:05, 19.71it/s]Loading weights:  69%|██████▉   | 245/355 [00:13<00:04, 22.61it/s]Loading weights:  70%|███████   | 249/355 [00:13<00:04, 21.42it/s]Loading weights:  71%|███████   | 252/355 [00:14<00:05, 20.57it/s]Loading weights:  72%|███████▏  | 256/355 [00:14<00:04, 20.47it/s]Loading weights:  73%|███████▎  | 259/355 [00:14<00:05, 18.23it/s]Loading weights:  75%|███████▍  | 265/355 [00:14<00:03, 25.27it/s]Loading weights:  76%|███████▌  | 269/355 [00:14<00:04, 17.31it/s]Loading weights:  78%|███████▊  | 276/355 [00:15<00:03, 24.90it/s]Loading weights:  79%|███████▉  | 280/355 [00:15<00:04, 17.63it/s]Loading weights:  81%|████████  | 287/355 [00:15<00:02, 24.51it/s]Loading weights:  82%|████████▏ | 291/355 [00:16<00:03, 17.88it/s]Loading weights:  84%|████████▍ | 298/355 [00:16<00:02, 24.68it/s]Loading weights:  85%|████████▌ | 303/355 [00:16<00:02, 19.01it/s]Loading weights:  86%|████████▋ | 307/355 [00:16<00:02, 21.66it/s]Loading weights:  88%|████████▊ | 311/355 [00:16<00:02, 21.18it/s]Loading weights:  89%|████████▊ | 315/355 [00:17<00:01, 20.25it/s]Loading weights:  90%|████████▉ | 318/355 [00:17<00:01, 20.57it/s]Loading weights:  91%|█████████ | 322/355 [00:17<00:01, 21.52it/s]Loading weights:  92%|█████████▏| 325/355 [00:17<00:01, 18.85it/s]Loading weights:  92%|█████████▏| 328/355 [00:17<00:01, 20.70it/s]Loading weights:  94%|█████████▍| 333/355 [00:17<00:00, 22.21it/s]Loading weights:  95%|█████████▍| 336/355 [00:18<00:00, 19.19it/s]Loading weights:  95%|█████████▌| 339/355 [00:18<00:00, 20.61it/s]Loading weights:  97%|█████████▋| 344/355 [00:18<00:00, 22.33it/s]Loading weights:  98%|█████████▊| 347/355 [00:18<00:00, 18.93it/s]Loading weights:  99%|█████████▉| 353/355 [00:18<00:00, 23.68it/s]Loading weights: 100%|██████████| 355/355 [00:18<00:00, 18.76it/s]
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:18<53:38, 18.08s/it]Loading weights:   1%|          | 2/179 [00:20<25:51,  8.77s/it]Loading weights:  39%|███▊      | 69/179 [00:21<00:18,  5.95it/s]Loading weights:  41%|████      | 73/179 [00:21<00:17,  6.08it/s]Loading weights:  45%|████▍     | 80/179 [00:22<00:15,  6.32it/s]Loading weights:  46%|████▌     | 82/179 [00:23<00:16,  5.89it/s]Loading weights:  51%|█████     | 91/179 [00:24<00:14,  6.11it/s]Loading weights:  52%|█████▏    | 93/179 [00:24<00:13,  6.41it/s]Loading weights:  56%|█████▋    | 101/179 [00:25<00:09,  8.39it/s]Loading weights:  58%|█████▊    | 103/179 [00:26<00:13,  5.85it/s]Loading weights:  62%|██████▏   | 111/179 [00:26<00:07,  8.53it/s]Loading weights:  63%|██████▎   | 113/179 [00:28<00:13,  4.99it/s]Loading weights:  64%|██████▍   | 115/179 [00:28<00:12,  4.99it/s]Loading weights:  69%|██████▉   | 124/179 [00:30<00:09,  5.67it/s]Loading weights:  70%|███████   | 126/179 [00:30<00:08,  6.12it/s]Loading weights:  75%|███████▍  | 134/179 [00:30<00:04,  9.05it/s]Loading weights:  76%|███████▌  | 136/179 [00:32<00:08,  4.84it/s]Loading weights:  81%|████████  | 145/179 [00:32<00:04,  7.06it/s]Loading weights:  82%|████████▏ | 147/179 [00:34<00:06,  4.64it/s]Loading weights:  87%|████████▋ | 156/179 [00:34<00:03,  7.62it/s]Loading weights:  88%|████████▊ | 158/179 [00:36<00:04,  4.39it/s]Loading weights:  94%|█████████▍| 168/179 [00:37<00:01,  5.59it/s]Loading weights:  95%|█████████▍| 170/179 [00:37<00:01,  5.69it/s]Loading weights: 100%|██████████| 179/179 [00:37<00:00,  4.72it/s]
+loaded in 60 s
+tunableop: reading /u/neilas3/classes/598/598-HSA/results/tunable/tunableop_a40_spec.csv
+conversation-00      len    27  alpha 0.661
+conversation-01      len    35  alpha 0.701
+conversation-02      len    42  alpha 0.819
+conversation-03      len    39  alpha 0.945
+conversation-04      len    30  alpha 0.795
+conversation-05      len   169  alpha 0.953
+conversation-06      len    30  alpha 0.732
+conversation-07      len    32  alpha 0.677
+conversation-08      len    50  alpha 0.740
+conversation-09      len    54  alpha 0.717
+conversation-10      len    40  alpha 0.827
+conversation-11      len    52  alpha 0.882
+conversation-12      len    18  alpha 0.913
+conversation-13      len   202  alpha 0.945
+conversation-14      len    47  alpha 0.772
+translation-00       len    29  alpha 0.843
+translation-01       len    47  alpha 0.780
+translation-02       len    52  alpha 0.843
+translation-03       len    15  alpha 0.827
+translation-04       len    20  alpha 0.890
+translation-05       len    71  alpha 0.890
+translation-06       len    38  alpha 0.850
+translation-07       len    30  alpha 0.898
+translation-08       len    42  alpha 0.795
+translation-09       len    27  alpha 0.858
+translation-10       len    50  alpha 0.858
+translation-11       len    27  alpha 0.882
+translation-12       len    56  alpha 0.795
+translation-13       len    19  alpha 0.882
+translation-14       len    22  alpha 0.866
+summarization-00     len   680  alpha 0.724
+summarization-01     len   630  alpha 0.882
+summarization-02     len   579  alpha 0.866
+summarization-03     len   879  alpha 0.858
+summarization-04     len   393  alpha 0.898
+summarization-05     len   725  alpha 0.969
+summarization-06     len   666  alpha 0.858
+summarization-07     len  1114  alpha 0.843
+summarization-08     len   595  alpha 0.803
+summarization-09     len   437  alpha 0.748
+summarization-10     len   304  alpha 0.858
+summarization-11     len   672  alpha 0.835
+summarization-12     len  1305  alpha 0.811
+summarization-13     len   615  alpha 0.921
+summarization-14     len   611  alpha 0.787
+qa-00                len    14  alpha 0.693
+qa-01                len    16  alpha 0.748
+qa-02                len    15  alpha 0.685
+qa-03                len    14  alpha 0.669
+qa-04                len    14  alpha 0.638
+qa-05                len    15  alpha 0.638
+qa-06                len    16  alpha 0.811
+qa-07                len    15  alpha 0.787
+qa-08                len    13  alpha 0.685
+qa-09                len    15  alpha 0.811
+qa-10                len    16  alpha 0.795
+qa-11                len    17  alpha 0.677
+qa-12                len    18  alpha 0.756
+qa-13                len    15  alpha 0.669
+qa-14                len    13  alpha 0.811
+math-00              len    55  alpha 0.795
+math-01              len    55  alpha 0.811
+math-02              len    42  alpha 0.795
+math-03              len   100  alpha 0.819
+math-04              len   107  alpha 0.795
+math-05              len    44  alpha 0.843
+math-06              len    46  alpha 0.874
+math-07              len    46  alpha 0.827
+math-08              len    70  alpha 0.803
+math-09              len    68  alpha 0.835
+math-10              len    43  alpha 0.858
+math-11              len    54  alpha 0.827
+math-12              len    39  alpha 0.843
+math-13              len    66  alpha 0.819
+math-14              len    83  alpha 0.835
+rag-00               len   637  alpha 0.835
+rag-01               len   685  alpha 0.740
+rag-02               len   755  alpha 0.819
+rag-03               len   644  alpha 0.724
+rag-04               len   675  alpha 0.732
+rag-05               len   707  alpha 0.764
+rag-06               len   674  alpha 0.732
+rag-07               len   663  alpha 0.795
+rag-08               len   704  alpha 0.740
+rag-09               len   785  alpha 0.701
+rag-10               len   718  alpha 0.717
+rag-11               len   750  alpha 0.724
+rag-12               len   729  alpha 0.756
+rag-13               len   797  alpha 0.669
+rag-14               len   689  alpha 0.669
+code-00              len   118  alpha 0.921
+code-01              len   109  alpha 0.866
+code-02              len    80  alpha 0.976
+code-03              len   113  alpha 0.937
+code-04              len   111  alpha 0.937
+code-05              len    86  alpha 0.898
+code-06              len   106  alpha 0.953
+code-07              len    87  alpha 0.945
+code-08              len   104  alpha 0.913
+code-09              len    94  alpha 0.906
+code-10              len   137  alpha 0.772
+code-11              len    70  alpha 0.906
+code-12              len    96  alpha 0.882
+code-13              len    65  alpha 0.866
+code-14              len    53  alpha 0.913
+fiction-00           len   358  alpha 0.512
+fiction-01           len   362  alpha 0.598
+fiction-02           len   370  alpha 0.496
+fiction-03           len   377  alpha 0.559
+fiction-04           len   374  alpha 0.528
+fiction-05           len   379  alpha 0.528
+fiction-06           len   428  alpha 0.827
+fiction-07           len   408  alpha 0.654
+fiction-08           len   368  alpha 0.677
+fiction-09           len   369  alpha 0.803
+fiction-10           len   371  alpha 0.913
+fiction-11           len   385  alpha 0.598
+fiction-12           len   443  alpha 0.937
+fiction-13           len   407  alpha 0.787
+fiction-14           len   407  alpha 0.661
+domain           n  alpha  E(gamma) 1..8
+conversation    15  0.805  1.79 2.44 2.90 3.31 3.57 3.81 3.99 4.16
+translation     15  0.850  1.82 2.57 3.09 3.58 3.99 4.29 4.50 4.87
+summarization   15  0.844  1.83 2.52 3.09 3.50 3.95 4.27 4.52 4.67
+qa              15  0.725  1.70 2.19 2.56 2.80 2.99 3.11 3.19 3.22
+math            15  0.825  1.80 2.44 2.95 3.50 3.76 3.94 4.21 4.54
+rag             15  0.741  1.72 2.27 2.65 2.88 3.12 3.27 3.40 3.49
+code            15  0.906  1.89 2.68 3.35 3.96 4.50 5.03 5.38 5.84
+fiction         15  0.672  1.64 2.08 2.35 2.51 2.63 2.71 2.77 2.81
+all            120  0.796  1.77 2.38 2.83 3.19 3.47 3.67 3.84 3.99
+wrote /u/neilas3/classes/598/598-HSA/hsa/results/spec_accept_24795768.json (485 s total)
+done Mon Nov 30 03:57:49 CST 2026

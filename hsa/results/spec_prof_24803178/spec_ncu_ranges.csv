@@ -1,0 +1,17 @@
+range,kernels,duration_us,dram_pct,sm_pct,tensor_pct,longest_kernel
+draft_eager:layer8,63,518.46,49.0,11.15,7.96,ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn
+draft_eager:lm_head,1,742.05,96.39,31.38,0.0,"gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, 0, 0, cublasGem"
+draft_fused:layer8,19,357.38,70.72,16.03,11.55,ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn
+draft_fused:lm_head,1,741.38,96.36,31.4,0.0,"gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, 0, 0, cublasGem"
+draft_graph:layer8,19,355.81,70.64,16.1,11.54,ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn
+draft_graph:lm_head,1,740.54,96.42,31.47,0.0,"gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, 0, 0, cublasGem"
+draft_full:layer8,12,314.18,80.07,21.81,8.06,"gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, 0, 0, cublasGem"
+draft_full:lm_head,1,740.0,96.54,31.46,0.0,"gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, 0, 0, cublasGem"
+target_step:layer3,12,787.52,90.33,23.19,9.64,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,"
+target_step:lm_head,1,1429.12,96.93,25.8,0.0,"std::enable_if<!T7, void>::type internal::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float,"
+verify_k2:layer3,13,810.69,88.27,18.83,14.57,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(T1::Params)
+verify_k2:lm_head,1,1417.44,96.88,28.48,6.24,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align2>(T1::Params)
+verify_k4:layer3,13,813.44,88.1,18.8,14.64,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(T1::Params)
+verify_k4:lm_head,1,1422.56,96.58,28.42,6.23,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align2>(T1::Params)
+verify_k8:layer3,13,815.71,88.01,18.8,14.45,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(T1::Params)
+verify_k8:lm_head,1,1426.91,96.44,28.25,6.2,cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align2>(T1::Params)

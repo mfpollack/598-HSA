@@ -2,6 +2,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import time
 from datetime import datetime
 from pathlib import Path
@@ -262,7 +263,9 @@ def apply_opts(model, opts):
         enable_tunable()
 
 
-TUNABLE_CSV = env_info.REPO / "results" / "tunable" / "tunableop_a40.csv"
+# OLMO_TUNABLE_CSV points at another csv (the speculative study keeps its extra shapes separate);
+# OLMO_TUNABLE_TUNE=1 reads it and tunes shapes it doesn't have yet
+TUNABLE_CSV = Path(os.environ.get("OLMO_TUNABLE_CSV", env_info.REPO / "results" / "tunable" / "tunableop_a40.csv"))
 
 
 def enable_tunable():
@@ -273,8 +276,8 @@ def enable_tunable():
     torch.backends.cuda.cublaslt_workspace_size(8 << 20)
     tunable.set_filename(str(TUNABLE_CSV))
     tunable.enable(True)
-    tune = not TUNABLE_CSV.exists()
-    if not tune:
+    tune = not TUNABLE_CSV.exists() or os.environ.get("OLMO_TUNABLE_TUNE") == "1"
+    if TUNABLE_CSV.exists():
         tunable.read_file()
     tunable.tuning_enable(tune)
     print(f"tunableop: {'tuning, writing' if tune else 'reading'} {TUNABLE_CSV}", flush=True)

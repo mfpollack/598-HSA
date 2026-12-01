@@ -1,0 +1,5 @@
+region,n,median_host_wall_us,median_gpu_span_us,median_gpu_busy_us,median_gpu_idle_us,median_busy_pct_of_wall,median_kernels,median_median_gap_us
+decode_b1_eager_draft,80,29964.45,30304.65,7714.55,22564.95,25.8,1049.0,18.34
+decode_b1_fused_draft,80,16490.45,16679.55,5971.5,10709.0,36.2,338.0,22.45
+decode_b1_graph_draft,80,195.95,5887.35,3.4,5884.0,1.7,2.0,5884.0
+decode_b1_full_draft,80,164.5,5370.7,3.3,5367.4,2.0,2.0,5367.43

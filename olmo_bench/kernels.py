@@ -10,6 +10,7 @@ Rounding follows the HF code: fp32 math, bf16 wherever HF produces a bf16 tensor
 """
 import argparse
 import time
+import types
 
 import torch
 from transformers.models.olmo3 import modeling_olmo3 as olmo3
@@ -218,6 +219,25 @@ def enable(model):
 
 def disable(model=None):
     _unpatch()
+
+
+def enable_draft(model):
+    # OLMo 2 (the speculative draft) has the same q/k norm, RoPE and post-norm layout as OLMo 3, so the
+    # same forwards work. Patched per module, not per class, so the draft can be fused while the target isn't.
+    from transformers.models.olmo2 import modeling_olmo2 as olmo2
+    assert available(), "triton or CUDA is missing"
+    assert isinstance(model, olmo2.Olmo2ForCausalLM), type(model)
+    assert model.device.type == "cuda" and model.dtype == torch.bfloat16, (model.device, model.dtype)
+    assert model.config._attn_implementation == "sdpa", model.config._attn_implementation
+    # qk_norm_rope uses the query head count for k too
+    assert model.config.num_key_value_heads == model.config.num_attention_heads
+    fns = {olmo2.Olmo2Attention: attention_forward, olmo2.Olmo2DecoderLayer: layer_forward,
+           olmo2.Olmo2MLP: mlp_forward, olmo2.Olmo2RMSNorm: norm_forward}
+    for m in model.modules():
+        if type(m) in fns:
+            m.forward = types.MethodType(fns[type(m)], m)
+        if type(m) is olmo2.Olmo2Attention:
+            m.sliding_window = None
 
 
 def warmup(model):
