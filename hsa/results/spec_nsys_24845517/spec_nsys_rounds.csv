@@ -1,0 +1,5 @@
+level,rounds,draft_steps,median_draft_us,median_verify_us,median_gap_us,median_round_draft_us,median_round_verify_us,median_round_gap_us,median_round_span_us,median_round_busy_us,median_round_busy_pct
+eager,36,80,29168.9,26459.7,173.1,58121.8,26459.7,173.1,84823.6,41886.9,49.4
+fused,36,80,16419.2,26465.1,176.1,33108.4,26465.1,176.1,59756.5,38418.1,64.3
+graph,36,80,5971.4,26467.0,170.1,11985.7,26466.9,170.1,38639.5,38210.6,98.9
+full,36,80,5428.4,26467.8,172.3,10887.3,26467.8,172.3,37543.9,37157.2,99.0

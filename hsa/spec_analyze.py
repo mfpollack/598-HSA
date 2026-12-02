@@ -328,6 +328,95 @@ def main():
                                                        "J3 phase estimate"], en)
 
     figures(locals())
+    gpu_compare(tm, rows)
+
+
+def gpu_compare(tm, rows):
+    # J16: the same draft ladder on an A100 (timing and NVML energy only), against J3/J4 on the A40
+    bench = latest("spec_bench_*_a100_ladder.json")
+    if not bench:
+        return
+    job = job_of(bench)
+    b100, cost100 = load(bench.name), load(f"spec_cost_{job}.json")
+    tm100 = {(r["phase"], r.get("level", r.get("k")), r["batch"], r["context"]): r["median_ms"]
+             for r in cost100["timing"]}
+    gpus = {"A40": tm, "A100": tm100}
+    out = []
+    for b, ctx in [(1, 512), (1, 2048), (8, 512), (8, 2048)]:
+        for name, t in gpus.items():
+            T = t["target", None, b, ctx]
+            out.append([name, b, ctx, T, t["verify", 5, b, ctx] / T] + [t["draft", lv, b, ctx] / T for lv in LEVELS])
+    table(f"step cost, A40 (J3 {J3}) vs A100 (J16 {job})", ["gpu", "batch", "ctx", "target ms", "verify k5 / step"]
+          + [f"c {lv}" for lv in LEVELS], out)
+    print("A40 / A100 step time, b1 ctx 512:", {k: round(tm[k[0], k[1], 1, 512] / tm100[k[0], k[1], 1, 512], 2)
+                                                  for k in [("target", None)] + [("draft", lv) for lv in LEVELS]})
+    en = {name: {(e["phase"], e.get("level", e.get("k"))): e for e in load(f"spec_cost_{j}.json")["energy"]}
+          for name, j in (("A40", J3), ("A100", job))}
+    table("energy per call (NVML)", ["phase", "A40 J", "A40 W", "A100 J", "A100 W"],
+          [[f"{k[0]} {k[1] or ''}", en["A40"][k]["j_per_call"], en["A40"][k]["avg_w"], en["A100"][k]["j_per_call"],
+            en["A100"][k]["avg_w"]] for k in en["A100"]])
+
+    # end to end on the same prompts and gammas (A40 from J4, which has these 8 prompts)
+    ids = {r["id"] for r in b100["rows"]}
+    gammas = sorted({r["gamma"] for r in b100["rows"]})
+    runs = {"A40": [r for r in rows if r["id"] in ids and r["gamma"] in gammas], "A100": b100["rows"]}
+    e2e, best = [], {}
+    for lv in LEVELS:
+        for g in gammas:
+            line = [lv, g]
+            for name, rs in runs.items():
+                rs = [r for r in rs if r["level"] == lv and r["gamma"] == g]
+                sp = med([r["speedup"] for r in rs])
+                line += [sp, statistics.mean(r["tokens_per_round"] for r in rs),
+                         statistics.mean((r["model_catchup_tpot_ms"] - r["tpot_ms"]) / r["tpot_ms"] * 100 for r in rs),
+                         med([r["decode_j_per_token"] / r["base_decode_j_per_token"] for r in rs])]
+                if sp > best.get((name, lv), (0,))[0]:
+                    best[name, lv] = (sp, g)
+            e2e.append(line)
+    table(f"end to end, same {len(ids)} prompts (median speedup; model err %; J/token vs plain)",
+          ["level", "gamma"] + [f"{n} {k}" for n in runs for k in ("speedup", "tok/round", "model err %", "J ratio")],
+          e2e)
+
+    fig, axs = plt.subplots(1, 3, figsize=(10.4, 2.7), gridspec_kw={"width_ratios": [1.3, 1, 1]})
+    gcol = {"A40": "#8fb3d9", "A100": "#1f4e79"}
+    names = LEVELS + ["target"]
+    y = np.arange(len(names))[::-1]
+    for i, (name, t) in enumerate(gpus.items()):
+        T = t["target", None, 1, 512]
+        ms = [t["draft", lv, 1, 512] for lv in LEVELS] + [T]
+        yy = y + (0.2 if i == 0 else -0.2)
+        axs[0].barh(yy, ms, height=0.38, color=gcol[name], label=name)
+        axs[1].barh(yy[:4], [m / T for m in ms[:4]], height=0.38, color=gcol[name])
+        for yi, m in zip(yy, ms):
+            axs[0].text(m + 0.4, yi, f"{m:.2f}", va="center", fontsize=7)
+        for yi, m in zip(yy[:4], ms[:4]):
+            axs[1].text(m / T + 0.02, yi, f"{m / T:.2f}", va="center", fontsize=7)
+    axs[0].set_yticks(y, ["1B eager", "1B fused", "1B graph", "1B full", "7B target"])
+    axs[0].set_xlim(0, 30)
+    axs[0].set_xlabel("ms per decode step (batch 1, ctx 512)")
+    axs[0].set_title("Step time (J3, J16)", loc="left", fontsize=9)
+    axs[0].legend(fontsize=7, loc="upper right")
+    axs[1].axvline(1, color="#333333", lw=0.8)
+    axs[1].set_yticks(y[:4], LEVELS)
+    axs[1].set_xlim(0, 1.8)
+    axs[1].set_xlabel("c = draft step / target step")
+    axs[1].set_title("Draft cost ratio c", loc="left", fontsize=9)
+    y2 = np.arange(4)[::-1]
+    for i, name in enumerate(gpus):
+        yy = y2 + (0.2 if i == 0 else -0.2)
+        axs[2].barh(yy, [best[name, lv][0] for lv in LEVELS], height=0.38, color=gcol[name])
+        for yi, lv in zip(yy, LEVELS):
+            axs[2].text(best[name, lv][0] + 0.03, yi, f"{best[name, lv][0]:.2f}x (γ={best[name, lv][1]})",
+                        va="center", fontsize=7)
+    axs[2].axvline(1, color="#333333", lw=0.8)
+    axs[2].set_yticks(y2, LEVELS)
+    axs[2].set_xlim(0, 2.1)
+    axs[2].set_xlabel(f"median speedup, same {len(ids)} prompts, γ {'/'.join(map(str, gammas))}")
+    axs[2].set_title("Best speedup (J4, J16)", loc="left", fontsize=9)
+    for ax in axs:
+        ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    save(fig, "d9_gpu_compare")
 
 
 def ties():
@@ -431,7 +520,7 @@ def figures(d):
     ax.text(3.6, 306, "power cap", fontsize=7, ha="right")
     for xi, w in enumerate(ws):
         ax.text(xi, w + 6, f"{w:.0f}", ha="center", fontsize=7)
-    ax.set_xticks(np.arange(6), LEVELS + ["verify", "7B"], rotation=30)
+    ax.set_xticks(np.arange(6), LEVELS + ["verify", "7B"], rotation=40, ha="right")
     ax.set_ylim(0, 330)
     ax.set_title("Average power, W (J3)", loc="left", fontsize=9)
     for ax in axs[:2]:
@@ -515,7 +604,7 @@ def figures(d):
     a2.plot([d["look_sp"][n] for n in names], yy, marker="P", color="#6a4ce2", ls="none", ms=7,
             label=f"prompt lookup, γ={d['look_best']}")
     for yi, n in zip(yy, names):
-        a2.text(d["dom_sp"][n] + 0.03, yi, f"{d['dom_sp'][n]:.2f}x  α={d['dom'][n]['alpha']:.2f}", va="center",
+        a2.text(max(d["dom_sp"][n], d["look_sp"][n]) + 0.07, yi, f"{d['dom_sp'][n]:.2f}x  α={d['dom'][n]['alpha']:.2f}", va="center",
                 fontsize=7)
     a2.axvline(1, color="#333333", lw=0.8)
     a2.set_yticks(yy, names)
@@ -575,7 +664,7 @@ def figures(d):
     ax.legend(fontsize=7)
     best_long = {lv: max((r for r in lng["rows"] if r["level"] == lv), key=lambda r: r["speedup"]) for lv in
                  ("graph", "full")}
-    axs[0].text(0.98, 0.80, "4096-token prompt, b1:\n" + "\n".join(
+    axs[0].text(0.98, 0.97, "4096-token prompt, b1:\n" + "\n".join(
         f"{lv} {r['speedup']:.2f}x (γ={r['gamma']})" for lv, r in best_long.items()),
         transform=axs[0].transAxes, fontsize=7, ha="right", va="top", color="#333333")
     fig.tight_layout()

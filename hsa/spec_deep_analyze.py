@@ -23,6 +23,9 @@ DOMAIN_COLORS = ["#257de0", "#ec4647", "#00b894", "#f2a600", "#8e5ad6", "#2fb3c8
 GRAY, LIGHT = "#666666", "#bbbbbb"
 TYPES = ["word_start", "continuation", "digit", "punct", "space", "newline"]
 EDGES = np.linspace(0, 1, 11)
+# bytes per layer of the merged qkv + gate_up weights. With the qkv/gateup merge, q/k/v and gate/up are
+# views of the merged weight but separate Parameters, so bytes_per_step counts these bytes twice.
+MERGED = {"1b": (3 * 2048 * 2048 + 2 * 2048 * 8192) * 2, "7b": (3 * 4096 * 4096 + 2 * 4096 * 11008) * 2}
 
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6,
@@ -47,6 +50,18 @@ def table(title, head, rows):
     print(" | ".join(head))
     for r in rows:
         print(" | ".join(f"{x:.3f}" if isinstance(x, float) else str(x) for x in r))
+
+
+def unmerge_bytes(cost):
+    # drop the double-counted merged weights: full-level 1B cuts, self drafts and the target (always full)
+    def fix(b, n):
+        return dict(b, layers=b["layers"] - n, total=b["total"] - n)
+    for c in cost["cost"]:
+        if c["kind"] == "self":
+            c["bytes"] = fix(c["bytes"], c["layers"] * MERGED["7b"])
+        elif c["level"] == "full":
+            c["bytes"] = fix(c["bytes"], c["layers"] * MERGED["1b"])
+    cost["target_bytes"] = fix(cost["target_bytes"], cost["meta"]["target_layers"] * MERGED["7b"])
 
 
 def j3_costs(cost):
@@ -131,7 +146,7 @@ def d1_d2(cost, acc, j3, figs):
         ax[0].plot(n, [p[1][3] for p in pts], "o-", color=COLOR[level], lw=2, ms=5, label=level)
         top = pts[-1]
         ax[0].plot(n, [top[1][3] * x / top[0] for x in n], "--", color=COLOR[level], lw=0.8,
-                   label=f"{level}, if cost scaled with layers")
+                   label=f"{level}, ∝ layers")
         ax[2].plot(n, [p[1][9] for p in pts], "o-", color=COLOR[level], lw=2, ms=5, label=f"{level} (est.)")
         if any(not np.isnan(p[1][11]) for p in pts):
             ax[2].plot(n, [p[1][11] for p in pts], "D", color=COLOR[level], mfc="white", ms=6,
@@ -143,7 +158,9 @@ def d1_d2(cost, acc, j3, figs):
     ax[1].set(xlabel="1B layers kept", ylabel="alpha (greedy, teacher forced)", title="(b) acceptance", ylim=(0, 1))
     ax[2].axhline(1, color=LIGHT, lw=0.8)
     ax[2].set(xlabel="1B layers kept", ylabel="best speedup", title="(c) speedup")
-    ax[0].legend(fontsize=7)
+    for a in ax:
+        a.set_xticks([4, 8, 12, 16])
+    ax[0].legend(fontsize=7, loc="lower right")
     ax[2].legend(fontsize=7)
     fig.tight_layout()
     save(fig, figs, "d1_size")
@@ -166,8 +183,9 @@ def d1_d2(cost, acc, j3, figs):
     for c in fullc:
         col = COLOR["self"] if c["kind"] == "self" else COLOR["1b"]
         ax[1].plot(c["bytes"]["total"] / 1e9, c["median_ms"], "o", color=col, ms=7)
+        up = c["kind"] != "self"
         ax[1].annotate(c["draft"], (c["bytes"]["total"] / 1e9, c["median_ms"]), fontsize=7,
-                       xytext=(4, 2), textcoords="offset points")
+                       xytext=(-5, 4) if up else (6, -8), ha="right" if up else "left", textcoords="offset points")
     x = np.linspace(0, max(b["total"] for b in parts) / 1e9 * 1.05, 50)
     ax[1].plot(x, x / BW * 1e12, "--", color=GRAY, lw=0.8, label="peak bandwidth floor")
     ax[1].plot(cost["target_bytes"]["total"] / 1e9, tt, "s", color="black", ms=7, label="7B target step")
@@ -189,12 +207,13 @@ def d1_d2(cost, acc, j3, figs):
             continue
         col = COLOR["self"] if c["kind"] == "self" else COLOR["1b"]
         ax[0].plot(c["c"], alpha[c["draft"]], "o", color=col, ms=7)
-        ax[0].annotate(c["draft"], (c["c"], alpha[c["draft"]]), fontsize=7, xytext=(4, 2), textcoords="offset points")
+        ax[0].annotate(c["draft"], (c["c"], alpha[c["draft"]]), fontsize=7, xytext=(3, 4), textcoords="offset points",
+                       rotation=40)
     ax[0].plot([], [], "o", color=COLOR["1b"], label="1B, first n layers")
     ax[0].plot([], [], "o", color=COLOR["self"], label="7B, first k layers (self)")
     ax[0].set(xlabel="c = draft step / target step", ylabel="alpha (greedy)", title="(a) drafts vs model speedup",
               xlim=(0, 0.9), ylim=(0, 1))
-    ax[0].legend(fontsize=7, loc="lower right")
+    ax[0].legend(fontsize=7, loc="center right")
     by = defaultdict(list)
     for r in cost["rows"]:
         by[r["draft"], r["gamma"]].append(r["speedup"])
@@ -208,7 +227,7 @@ def d1_d2(cost, acc, j3, figs):
     ax[1].axhline(1, color=LIGHT, lw=0.8)
     ax[1].set(xlabel="gamma", ylabel="median speedup (measured)", title="(b) end to end")
     if cost["rows"]:
-        ax[1].legend(fontsize=6, ncol=2)
+        ax[1].legend(fontsize=6, ncol=2, loc="center right", bbox_to_anchor=(1, 0.6))
     fig.tight_layout()
     save(fig, figs, "d2_self_spec")
 
@@ -275,10 +294,10 @@ def d4(sample, acc, j3, figs, name):
                   label="greedy" if k == "greedy" else f"T={k}", edgecolor="white", linewidth=1)
     for a in ax:
         a.set_xticks(x, domains, rotation=40, ha="right")
-    ax[0].set(ylabel="acceptance per guess", title="(a) acceptance, 1B draft", ylim=(0, 1))
+    ax[0].set(ylabel="acceptance per guess", title="(a) acceptance, 1B draft", ylim=(0, 1.15))
     ax[1].axhline(1, color=LIGHT, lw=0.8)
     ax[1].set(ylabel="best speedup (est.)", title="(b) predicted speedup, full draft")
-    ax[0].legend(fontsize=7)
+    ax[0].legend(fontsize=7, ncol=3, loc="upper center")
     fig.tight_layout()
     save(fig, figs, "d4_sampling")
 
@@ -305,7 +324,17 @@ def d5(acc, j3, adaptive, figs, name):
           [[f"{lo:.1f}-{hi:.1f}", n, a] for (lo, hi), (n, a) in zip(zip(EDGES, EDGES[1:]), cal["all"])])
     ent_edges = np.array([0, 0.25, 0.5, 1, 1.5, 2, 3, 5, 12])
     ent = {d: binned(pts[d], 1, ent_edges) for d in domains + ["all"]}
-    mid = (EDGES[:-1] + EDGES[1:]) / 2
+
+    def acc_where(ps, keep):
+        sel = [p[2] for p in ps if keep(p)]
+        return sum(sel) / len(sel) if sel else float("nan")
+    table(f"D5 target entropy by domain ({name}); low = entropy < 0.5 nats, high = > 2 nats",
+          ["domain", "accept", "mean entropy", "low share", "accept low", "high share", "accept high"],
+          [[d, acc_where(pts[d], lambda p: True), statistics.mean(p[1] for p in pts[d]),
+            statistics.mean(p[1] < 0.5 for p in pts[d]), acc_where(pts[d], lambda p: p[1] < 0.5),
+            statistics.mean(p[1] > 2 for p in pts[d]), acc_where(pts[d], lambda p: p[1] > 2)]
+           for d in domains + ["all"]])
+    mid =(EDGES[:-1] + EDGES[1:]) / 2
     fig, ax = plt.subplots(1, 2, figsize=(9, 3.2))
     ax[0].plot([0, 1], [0, 1], ":", color=LIGHT, lw=0.8, label="perfectly calibrated")
     for i, d in enumerate(domains + ["all"]):
@@ -380,8 +409,8 @@ def d5(acc, j3, adaptive, figs, name):
     ax[1].bar(x + 0.2, [r[3] for r in rows], 0.4, color="#257de0", label="adaptive (one setting)", edgecolor="white")
     ax[1].set_xticks(x, domains + ["all"], rotation=40, ha="right")
     ax[1].axhline(1, color=LIGHT, lw=0.8)
-    ax[1].set(ylabel="speedup (est.)", title="(b) by domain")
-    ax[1].legend(fontsize=7)
+    ax[1].set(ylabel="speedup (est.)", title="(b) by domain", ylim=(0, 2.8))
+    ax[1].legend(fontsize=7, ncol=2, loc="upper left")
     fig.tight_layout()
     save(fig, figs, "d5_adaptive")
 
@@ -410,6 +439,7 @@ def main(argv=None):
         table("D1/D2/D5 teacher-forced alpha by domain", ["domain"] + list(acc["domains"]["all"]),
               [[d] + [v["alpha"] for v in x.values()] for d, x in acc["domains"].items()])
     if cost:
+        unmerge_bytes(cost)
         d1_d2(cost, acc, j3, figs)
     if sample:
         d4(sample, acc, j3, figs, whole_1b(sample["prompts"][0]["beta"]))

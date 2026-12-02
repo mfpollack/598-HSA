@@ -1,0 +1,54 @@
+host gpub061.delta.ncsa.illinois.edu  job 24808721  Tue Dec  1 08:33:34 CST 2026
+name, driver_version, clocks.current.sm [MHz], temperature.gpu
+NVIDIA A40, 595.71.05, 870 MHz, 59
+=== draft ladder x gamma 1-4 x 24 more prompts (4th-6th of each domain) Tue Dec  1 08:33:34 CST 2026
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:01<11:36,  1.97s/it]Loading weights:   1%|▏         | 5/355 [00:02<01:51,  3.13it/s]Loading weights:   3%|▎         | 10/355 [00:02<00:48,  7.15it/s]Loading weights:   4%|▍         | 14/355 [00:02<00:35,  9.64it/s]Loading weights:   5%|▍         | 17/355 [00:02<00:32, 10.43it/s]Loading weights:   6%|▌         | 22/355 [00:02<00:21, 15.50it/s]Loading weights:   7%|▋         | 26/355 [00:03<00:23, 13.72it/s]Loading weights:   8%|▊         | 29/355 [00:03<00:20, 15.61it/s]Loading weights:  10%|▉         | 34/355 [00:03<00:15, 20.91it/s]Loading weights:  11%|█         | 38/355 [00:03<00:20, 15.15it/s]Loading weights:  13%|█▎        | 45/355 [00:03<00:13, 22.71it/s]Loading weights:  14%|█▍        | 49/355 [00:04<00:18, 16.14it/s]Loading weights:  16%|█▌        | 56/355 [00:04<00:13, 23.00it/s]Loading weights:  17%|█▋        | 61/355 [00:04<00:16, 17.90it/s]Loading weights:  19%|█▉        | 67/355 [00:04<00:12, 23.11it/s]Loading weights:  20%|██        | 71/355 [00:05<00:16, 16.79it/s]Loading weights:  21%|██        | 75/355 [00:05<00:14, 19.56it/s]Loading weights:  23%|██▎       | 80/355 [00:05<00:13, 20.89it/s]Loading weights:  24%|██▎       | 84/355 [00:05<00:13, 19.89it/s]Loading weights:  25%|██▌       | 89/355 [00:06<00:10, 24.45it/s]Loading weights:  26%|██▌       | 93/355 [00:06<00:15, 16.57it/s]Loading weights:  28%|██▊       | 100/355 [00:06<00:10, 23.66it/s]Loading weights:  29%|██▉       | 104/355 [00:07<00:15, 16.67it/s]Loading weights:  31%|███       | 109/355 [00:07<00:12, 19.15it/s]Loading weights:  32%|███▏      | 113/355 [00:07<00:14, 16.20it/s]Loading weights:  33%|███▎      | 116/355 [00:07<00:15, 15.48it/s]Loading weights:  34%|███▍      | 122/355 [00:07<00:10, 21.46it/s]Loading weights:  35%|███▌      | 126/355 [00:08<00:13, 16.71it/s]Loading weights:  37%|███▋      | 130/355 [00:08<00:11, 19.84it/s]Loading weights:  38%|███▊      | 135/355 [00:08<00:10, 21.24it/s]Loading weights:  39%|███▉      | 138/355 [00:08<00:11, 18.85it/s]Loading weights:  41%|████      | 144/355 [00:08<00:08, 25.48it/s]Loading weights:  42%|████▏     | 148/355 [00:09<00:11, 17.43it/s]Loading weights:  44%|████▎     | 155/355 [00:09<00:08, 24.81it/s]Loading weights:  45%|████▍     | 159/355 [00:09<00:11, 17.57it/s]Loading weights:  46%|████▋     | 165/355 [00:10<00:08, 23.15it/s]Loading weights:  48%|████▊     | 169/355 [00:10<00:09, 19.16it/s]Loading weights:  49%|████▊     | 173/355 [00:10<00:08, 21.84it/s]Loading weights:  50%|████▉     | 177/355 [00:10<00:07, 24.74it/s]Loading weights:  51%|█████     | 181/355 [00:10<00:10, 16.95it/s]Loading weights:  52%|█████▏    | 185/355 [00:11<00:08, 20.17it/s]Loading weights:  54%|█████▎    | 190/355 [00:11<00:07, 21.51it/s]Loading weights:  54%|█████▍    | 193/355 [00:11<00:08, 18.55it/s]Loading weights:  56%|█████▌    | 199/355 [00:11<00:06, 25.27it/s]Loading weights:  57%|█████▋    | 203/355 [00:12<00:08, 17.16it/s]Loading weights:  59%|█████▉    | 210/355 [00:12<00:05, 24.56it/s]Loading weights:  60%|██████    | 214/355 [00:12<00:08, 17.25it/s]Loading weights:  62%|██████▏   | 221/355 [00:12<00:05, 24.12it/s]Loading weights:  64%|██████▎   | 226/355 [00:13<00:07, 18.18it/s]Loading weights:  65%|██████▍   | 230/355 [00:13<00:06, 20.82it/s]Loading weights:  66%|██████▌   | 234/355 [00:13<00:05, 20.31it/s]Loading weights:  67%|██████▋   | 237/355 [00:13<00:06, 18.11it/s]Loading weights:  68%|██████▊   | 240/355 [00:13<00:05, 19.83it/s]Loading weights:  69%|██████▉   | 245/355 [00:13<00:04, 23.09it/s]Loading weights:  70%|██████▉   | 248/355 [00:14<00:05, 18.55it/s]Loading weights:  72%|███████▏  | 254/355 [00:14<00:04, 22.99it/s]Loading weights:  72%|███████▏  | 257/355 [00:14<00:05, 16.85it/s]Loading weights:  73%|███████▎  | 260/355 [00:14<00:05, 18.40it/s]Loading weights:  74%|███████▍  | 263/355 [00:14<00:04, 19.05it/s]Loading weights:  75%|███████▌  | 267/355 [00:15<00:04, 20.36it/s]Loading weights:  76%|███████▌  | 270/355 [00:15<00:04, 17.86it/s]Loading weights:  78%|███████▊  | 276/355 [00:15<00:03, 25.20it/s]Loading weights:  79%|███████▉  | 280/355 [00:15<00:04, 16.81it/s]Loading weights:  81%|████████  | 287/355 [00:16<00:02, 24.47it/s]Loading weights:  82%|████████▏ | 291/355 [00:16<00:03, 17.31it/s]Loading weights:  84%|████████▍ | 298/355 [00:16<00:02, 24.28it/s]Loading weights:  85%|████████▌ | 302/355 [00:16<00:03, 17.42it/s]Loading weights:  86%|████████▌ | 306/355 [00:17<00:02, 20.20it/s]Loading weights:  88%|████████▊ | 311/355 [00:17<00:02, 21.16it/s]Loading weights:  88%|████████▊ | 314/355 [00:17<00:02, 18.80it/s]Loading weights:  90%|████████▉ | 319/355 [00:17<00:01, 23.57it/s]Loading weights:  91%|█████████ | 323/355 [00:18<00:01, 16.28it/s]Loading weights:  92%|█████████▏| 328/355 [00:18<00:01, 20.82it/s]Loading weights:  94%|█████████▍| 333/355 [00:18<00:01, 21.91it/s]Loading weights:  95%|█████████▍| 336/355 [00:18<00:00, 19.14it/s]Loading weights:  96%|█████████▋| 342/355 [00:18<00:00, 25.65it/s]Loading weights:  97%|█████████▋| 346/355 [00:19<00:00, 16.80it/s]Loading weights:  99%|█████████▉| 353/355 [00:19<00:00, 20.95it/s]Loading weights: 100%|██████████| 355/355 [00:19<00:00, 18.27it/s]
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:16<47:33, 16.03s/it]Loading weights:   1%|          | 2/179 [00:17<21:20,  7.23s/it]Loading weights:  34%|███▎      | 60/179 [00:17<00:18,  6.61it/s]Loading weights:  39%|███▉      | 70/179 [00:18<00:16,  6.66it/s]Loading weights:  45%|████▍     | 80/179 [00:19<00:13,  7.17it/s]Loading weights:  47%|████▋     | 84/179 [00:20<00:13,  7.28it/s]Loading weights:  51%|█████     | 91/179 [00:21<00:13,  6.45it/s]Loading weights:  56%|█████▋    | 101/179 [00:22<00:09,  8.28it/s]Loading weights:  58%|█████▊    | 104/179 [00:23<00:12,  6.18it/s]Loading weights:  63%|██████▎   | 112/179 [00:24<00:08,  8.16it/s]Loading weights:  64%|██████▎   | 114/179 [00:25<00:11,  5.70it/s]Loading weights:  69%|██████▊   | 123/179 [00:25<00:06,  8.58it/s]Loading weights:  70%|███████   | 126/179 [00:26<00:08,  6.07it/s]Loading weights:  75%|███████▍  | 134/179 [00:27<00:05,  8.91it/s]Loading weights:  77%|███████▋  | 137/179 [00:28<00:07,  5.62it/s]Loading weights:  81%|████████  | 145/179 [00:28<00:03,  8.59it/s]Loading weights:  83%|████████▎ | 148/179 [00:30<00:05,  5.67it/s]Loading weights:  88%|████████▊ | 157/179 [00:31<00:04,  5.29it/s]Loading weights:  94%|█████████▍| 168/179 [00:33<00:01,  5.73it/s]Loading weights: 100%|██████████| 179/179 [00:33<00:00,  5.31it/s]
+tunableop: reading /u/neilas3/classes/598/598-HSA/results/tunable/tunableop_a40_spec.csv
+loaded and patched in 58 s, opts ['band', 'cudnn', 'fused', 'gateup', 'graph', 'mask', 'qkv', 'slots', 'static', 'tunable']
+baseline b1 conversation-03                          tpot 26.08 ms
+baseline b1 conversation-04                          tpot 26.11 ms
+baseline b1 conversation-05                          tpot 26.08 ms
+baseline b1 translation-03                           tpot 26.11 ms
+baseline b1 translation-04                           tpot 26.08 ms
+baseline b1 translation-05                           tpot 26.08 ms
+baseline b1 summarization-03                         tpot 26.08 ms
+baseline b1 summarization-04                         tpot 26.09 ms
+baseline b1 summarization-05                         tpot 26.12 ms
+baseline b1 qa-03                                    tpot 26.08 ms
+baseline b1 qa-04                                    tpot 26.08 ms
+baseline b1 qa-05                                    tpot 26.08 ms
+baseline b1 math-03                                  tpot 26.08 ms
+baseline b1 math-04                                  tpot 26.09 ms
+baseline b1 math-05                                  tpot 26.12 ms
+baseline b1 rag-03                                   tpot 26.12 ms
+baseline b1 rag-04                                   tpot 26.08 ms
+baseline b1 rag-05                                   tpot 26.12 ms
+baseline b1 code-03                                  tpot 26.11 ms
+baseline b1 code-04                                  tpot 26.11 ms
+baseline b1 code-05                                  tpot 26.11 ms
+baseline b1 fiction-03                               tpot 26.08 ms
+baseline b1 fiction-04                               tpot 26.12 ms
+baseline b1 fiction-05                               tpot 26.09 ms
+draft eager b1: 18.48 ms/step
+model eager b1 gamma 1 alpha None: speedup 0.757x  tpot 34.48 ms  tok/round 1.78  match 0.753
+model eager b1 gamma 2 alpha None: speedup 0.804x  tpot 32.48 ms  tok/round 2.42  match 0.753
+model eager b1 gamma 3 alpha None: speedup 0.783x  tpot 33.34 ms  tok/round 2.91  match 0.753
+model eager b1 gamma 4 alpha None: speedup 0.740x  tpot 35.25 ms  tok/round 3.33  match 0.753
+draft fused b1: 11.93 ms/step
+model fused b1 gamma 1 alpha None: speedup 0.936x  tpot 27.88 ms  tok/round 1.78  match 0.753
+model fused b1 gamma 2 alpha None: speedup 1.036x  tpot 25.20 ms  tok/round 2.41  match 0.753
+model fused b1 gamma 3 alpha None: speedup 1.045x  tpot 24.97 ms  tok/round 2.90  match 0.753
+model fused b1 gamma 4 alpha None: speedup 1.008x  tpot 25.88 ms  tok/round 3.33  match 0.753
+draft graph b1: 6.19 ms/step
+model graph b1 gamma 1 alpha None: speedup 1.207x  tpot 21.63 ms  tok/round 1.78  match 0.753
+model graph b1 gamma 2 alpha None: speedup 1.419x  tpot 18.39 ms  tok/round 2.41  match 0.753
+model graph b1 gamma 3 alpha None: speedup 1.490x  tpot 17.52 ms  tok/round 2.90  match 0.753
+model graph b1 gamma 4 alpha None: speedup 1.494x  tpot 17.46 ms  tok/round 3.33  match 0.753
+draft full b1: 5.47 ms/step
+model full b1 gamma 1 alpha None: speedup 1.251x  tpot 20.86 ms  tok/round 1.78  match 0.753
+model full b1 gamma 2 alpha None: speedup 1.484x  tpot 17.58 ms  tok/round 2.42  match 0.753
+model full b1 gamma 3 alpha None: speedup 1.571x  tpot 16.61 ms  tok/round 2.91  match 0.753
+model full b1 gamma 4 alpha None: speedup 1.586x  tpot 16.45 ms  tok/round 3.33  match 0.753
+wrote /u/neilas3/classes/598/598-HSA/hsa/results/spec_bench_24808721_ladder_more.json (1411 s total)
+done Tue Dec  1 08:57:36 CST 2026

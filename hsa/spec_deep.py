@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import statistics
 import string
 import time
 from pathlib import Path
@@ -265,7 +266,7 @@ def cost_main(args, target, draft, tok, device, drafts):
                                  "model_tpot_ms": (g * td + tv + stats["catchups"] / rounds * td) / per_round,
                                  **agreement(base[pid]["tokens"], out)})
                 r = rows[-len(loads):]
-                print(f"{name:8s} gamma {g}: median speedup {sorted(x['speedup'] for x in r)[len(r) // 2]:.3f}  "
+                print(f"{name:8s} gamma {g}: median speedup {statistics.median(x['speedup'] for x in r):.3f}  "
                       f"tok/round {sum(x['tokens_per_round'] for x in r) / len(r):.2f}", flush=True)
                 del verifier
             del dec
@@ -350,7 +351,7 @@ def adaptive_main(args, target, draft, tok, device, drafts):
                          "catchups": stats["catchups"] if prop is None else prop.catchups,
                          **agreement(base[pid]["tokens"], out)})
         r = rows[-len(loads):]
-        print(f"gamma {g} threshold {thr}: median speedup {sorted(x['speedup'] for x in r)[len(r) // 2]:.3f}  "
+        print(f"gamma {g} threshold {thr}: median speedup {statistics.median(x['speedup'] for x in r):.3f}  "
               f"guesses/round {sum(x['guesses_per_round'] for x in r) / len(r):.2f}", flush=True)
         del verifier
         free(device)

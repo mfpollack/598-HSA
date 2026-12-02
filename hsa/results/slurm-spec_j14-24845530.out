@@ -1,0 +1,155 @@
+host gpub001.delta.ncsa.illinois.edu  job 24845530  Tue Dec  1 13:45:37 CST 2026
+name, driver_version, clocks.current.sm [MHz], temperature.gpu
+NVIDIA A40, 595.71.05, 210 MHz, 29
+=== base vs instruct 1B: teacher-forced acceptance (120 prompts), cost + end to end gamma 2/4, 8 prompts Tue Dec  1 13:45:37 CST 2026
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<05:43,  1.03it/s]Loading weights:   1%|          | 4/355 [00:01<01:14,  4.69it/s]Loading weights:   3%|▎         | 11/355 [00:01<00:24, 14.27it/s]Loading weights:   4%|▍         | 15/355 [00:01<00:19, 17.87it/s]Loading weights:   6%|▌         | 22/355 [00:01<00:12, 26.84it/s]Loading weights:   8%|▊         | 27/355 [00:01<00:12, 27.00it/s]Loading weights:  10%|█         | 36/355 [00:01<00:08, 36.83it/s]Loading weights:  12%|█▏        | 41/355 [00:01<00:08, 38.74it/s]Loading weights:  13%|█▎        | 47/355 [00:02<00:07, 40.03it/s]Loading weights:  15%|█▍        | 52/355 [00:02<00:07, 41.07it/s]Loading weights:  16%|█▋        | 58/355 [00:02<00:08, 37.03it/s]Loading weights:  19%|█▊        | 66/355 [00:02<00:06, 44.90it/s]Loading weights:  20%|██        | 71/355 [00:02<00:07, 38.57it/s]Loading weights:  23%|██▎       | 80/355 [00:02<00:05, 46.09it/s]Loading weights:  24%|██▍       | 85/355 [00:02<00:05, 45.81it/s]Loading weights:  26%|██▌       | 91/355 [00:03<00:06, 40.20it/s]Loading weights:  28%|██▊       | 100/355 [00:03<00:05, 49.00it/s]Loading weights:  30%|██▉       | 106/355 [00:03<00:05, 43.01it/s]Loading weights:  32%|███▏      | 113/355 [00:03<00:05, 45.25it/s]Loading weights:  33%|███▎      | 118/355 [00:03<00:05, 45.26it/s]Loading weights:  35%|███▍      | 124/355 [00:03<00:05, 44.82it/s]Loading weights:  36%|███▋      | 129/355 [00:03<00:05, 44.54it/s]Loading weights:  38%|███▊      | 135/355 [00:04<00:05, 39.28it/s]Loading weights:  41%|████      | 144/355 [00:04<00:04, 48.50it/s]Loading weights:  42%|████▏     | 150/355 [00:04<00:04, 42.37it/s]Loading weights:  44%|████▍     | 157/355 [00:04<00:04, 44.27it/s]Loading weights:  46%|████▌     | 162/355 [00:04<00:04, 44.54it/s]Loading weights:  47%|████▋     | 168/355 [00:04<00:04, 44.25it/s]Loading weights:  49%|████▊     | 173/355 [00:04<00:04, 44.39it/s]Loading weights:  50%|█████     | 179/355 [00:05<00:03, 44.10it/s]Loading weights:  52%|█████▏    | 184/355 [00:05<00:03, 44.10it/s]Loading weights:  54%|█████▎    | 190/355 [00:05<00:03, 43.68it/s]Loading weights:  55%|█████▍    | 195/355 [00:05<00:03, 43.65it/s]Loading weights:  57%|█████▋    | 201/355 [00:05<00:03, 43.51it/s]Loading weights:  58%|█████▊    | 206/355 [00:05<00:03, 43.85it/s]Loading weights:  60%|█████▉    | 212/355 [00:05<00:03, 43.83it/s]Loading weights:  61%|██████    | 217/355 [00:05<00:03, 44.26it/s]Loading weights:  63%|██████▎   | 223/355 [00:06<00:03, 44.00it/s]Loading weights:  64%|██████▍   | 228/355 [00:06<00:02, 44.17it/s]Loading weights:  66%|██████▌   | 234/355 [00:06<00:02, 43.59it/s]Loading weights:  67%|██████▋   | 239/355 [00:06<00:02, 43.56it/s]Loading weights:  69%|██████▉   | 245/355 [00:06<00:02, 43.01it/s]Loading weights:  70%|███████   | 250/355 [00:06<00:02, 43.39it/s]Loading weights:  72%|███████▏  | 256/355 [00:06<00:02, 43.41it/s]Loading weights:  74%|███████▎  | 261/355 [00:06<00:02, 43.66it/s]Loading weights:  75%|███████▌  | 267/355 [00:07<00:02, 43.41it/s]Loading weights:  77%|███████▋  | 272/355 [00:07<00:01, 43.77it/s]Loading weights:  78%|███████▊  | 278/355 [00:07<00:01, 43.25it/s]Loading weights:  80%|███████▉  | 283/355 [00:07<00:01, 43.71it/s]Loading weights:  81%|████████▏ | 289/355 [00:07<00:01, 43.61it/s]Loading weights:  83%|████████▎ | 294/355 [00:07<00:01, 43.72it/s]Loading weights:  85%|████████▍ | 300/355 [00:07<00:01, 43.56it/s]Loading weights:  86%|████████▌ | 305/355 [00:07<00:01, 43.91it/s]Loading weights:  88%|████████▊ | 311/355 [00:08<00:01, 43.89it/s]Loading weights:  89%|████████▉ | 316/355 [00:08<00:00, 44.22it/s]Loading weights:  91%|█████████ | 322/355 [00:08<00:00, 43.40it/s]Loading weights:  92%|█████████▏| 327/355 [00:08<00:00, 43.45it/s]Loading weights:  94%|█████████▎| 332/355 [00:08<00:00, 40.77it/s]Loading weights:  95%|█████████▍| 337/355 [00:08<00:00, 41.92it/s]Loading weights:  97%|█████████▋| 343/355 [00:08<00:00, 42.53it/s]Loading weights:  98%|█████████▊| 348/355 [00:08<00:00, 43.24it/s]Loading weights: 100%|██████████| 355/355 [00:08<00:00, 39.47it/s]
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:00<00:46,  3.82it/s]Loading weights:  27%|██▋       | 48/179 [00:00<00:00, 167.31it/s]Loading weights:  45%|████▍     | 80/179 [00:00<00:00, 218.22it/s]Loading weights:  63%|██████▎   | 113/179 [00:00<00:00, 241.67it/s]Loading weights:  82%|████████▏ | 146/179 [00:00<00:00, 258.00it/s]Loading weights: 100%|██████████| 179/179 [00:00<00:00, 232.87it/s]
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:00<01:23,  2.12it/s]Loading weights:   1%|          | 2/179 [00:00<01:10,  2.52it/s]Loading weights:   3%|▎         | 5/179 [00:00<00:23,  7.27it/s]Loading weights:   8%|▊         | 15/179 [00:01<00:06, 24.21it/s]Loading weights:  14%|█▍        | 25/179 [00:01<00:04, 32.83it/s]Loading weights:  17%|█▋        | 30/179 [00:01<00:04, 36.12it/s]Loading weights:  21%|██        | 37/179 [00:01<00:03, 36.06it/s]Loading weights:  27%|██▋       | 48/179 [00:01<00:02, 46.75it/s]Loading weights:  32%|███▏      | 58/179 [00:01<00:02, 52.85it/s]Loading weights:  36%|███▌      | 64/179 [00:01<00:02, 53.68it/s]Loading weights:  39%|███▉      | 70/179 [00:02<00:02, 45.95it/s]Loading weights:  45%|████▌     | 81/179 [00:02<00:01, 54.35it/s]Loading weights:  51%|█████     | 91/179 [00:02<00:01, 58.52it/s]Loading weights:  55%|█████▍    | 98/179 [00:02<00:01, 59.07it/s]Loading weights:  59%|█████▊    | 105/179 [00:02<00:01, 51.12it/s]Loading weights:  64%|██████▎   | 114/179 [00:02<00:01, 54.00it/s]Loading weights:  69%|██████▉   | 124/179 [00:03<00:00, 58.29it/s]Loading weights:  73%|███████▎  | 130/179 [00:03<00:00, 57.94it/s]Loading weights:  76%|███████▌  | 136/179 [00:03<00:00, 53.75it/s]Loading weights:  82%|████████▏ | 146/179 [00:03<00:00, 58.28it/s]Loading weights:  85%|████████▍ | 152/179 [00:03<00:00, 57.76it/s]Loading weights:  88%|████████▊ | 158/179 [00:03<00:00, 53.42it/s]Loading weights:  94%|█████████▍| 168/179 [00:03<00:00, 59.49it/s]Loading weights:  99%|█████████▉| 178/179 [00:03<00:00, 68.27it/s]Loading weights: 100%|██████████| 179/179 [00:03<00:00, 45.86it/s]
+tunableop: reading /u/neilas3/classes/598/598-HSA/results/tunable/tunableop_a40_spec.csv
+loaded in 18 s
+conversation-00      base 0.66 instruct 0.70
+conversation-01      base 0.70 instruct 0.66
+conversation-02      base 0.82 instruct 0.75
+conversation-03      base 0.94 instruct 0.97
+conversation-04      base 0.80 instruct 0.84
+conversation-05      base 0.95 instruct 0.97
+conversation-06      base 0.73 instruct 0.79
+conversation-07      base 0.68 instruct 0.75
+conversation-08      base 0.74 instruct 0.81
+conversation-09      base 0.72 instruct 0.66
+conversation-10      base 0.83 instruct 0.77
+conversation-11      base 0.88 instruct 0.80
+conversation-12      base 0.91 instruct 0.90
+conversation-13      base 0.94 instruct 0.78
+conversation-14      base 0.77 instruct 0.66
+translation-00       base 0.84 instruct 0.76
+translation-01       base 0.78 instruct 0.68
+translation-02       base 0.84 instruct 0.49
+translation-03       base 0.83 instruct 0.69
+translation-04       base 0.89 instruct 0.76
+translation-05       base 0.89 instruct 0.67
+translation-06       base 0.85 instruct 0.72
+translation-07       base 0.90 instruct 0.76
+translation-08       base 0.80 instruct 0.83
+translation-09       base 0.86 instruct 0.76
+translation-10       base 0.86 instruct 0.84
+translation-11       base 0.88 instruct 0.74
+translation-12       base 0.80 instruct 0.65
+translation-13       base 0.88 instruct 0.76
+translation-14       base 0.87 instruct 0.78
+summarization-00     base 0.72 instruct 0.71
+summarization-01     base 0.88 instruct 0.87
+summarization-02     base 0.87 instruct 0.85
+summarization-03     base 0.86 instruct 0.85
+summarization-04     base 0.90 instruct 0.87
+summarization-05     base 0.97 instruct 0.96
+summarization-06     base 0.86 instruct 0.84
+summarization-07     base 0.84 instruct 0.82
+summarization-08     base 0.80 instruct 0.76
+summarization-09     base 0.75 instruct 0.69
+summarization-10     base 0.86 instruct 0.79
+summarization-11     base 0.83 instruct 0.84
+summarization-12     base 0.81 instruct 0.79
+summarization-13     base 0.92 instruct 0.91
+summarization-14     base 0.79 instruct 0.71
+qa-00                base 0.69 instruct 0.67
+qa-01                base 0.75 instruct 0.61
+qa-02                base 0.69 instruct 0.65
+qa-03                base 0.67 instruct 0.67
+qa-04                base 0.64 instruct 0.61
+qa-05                base 0.64 instruct 0.57
+qa-06                base 0.81 instruct 0.61
+qa-07                base 0.79 instruct 0.65
+qa-08                base 0.69 instruct 0.66
+qa-09                base 0.81 instruct 0.55
+qa-10                base 0.80 instruct 0.73
+qa-11                base 0.68 instruct 0.69
+qa-12                base 0.76 instruct 0.64
+qa-13                base 0.67 instruct 0.60
+qa-14                base 0.81 instruct 0.55
+math-00              base 0.80 instruct 0.65
+math-01              base 0.81 instruct 0.68
+math-02              base 0.80 instruct 0.65
+math-03              base 0.82 instruct 0.69
+math-04              base 0.80 instruct 0.75
+math-05              base 0.84 instruct 0.71
+math-06              base 0.87 instruct 0.66
+math-07              base 0.83 instruct 0.80
+math-08              base 0.80 instruct 0.75
+math-09              base 0.83 instruct 0.73
+math-10              base 0.86 instruct 0.73
+math-11              base 0.83 instruct 0.72
+math-12              base 0.84 instruct 0.68
+math-13              base 0.82 instruct 0.76
+math-14              base 0.83 instruct 0.66
+rag-00               base 0.83 instruct 0.80
+rag-01               base 0.74 instruct 0.74
+rag-02               base 0.82 instruct 0.76
+rag-03               base 0.72 instruct 0.68
+rag-04               base 0.73 instruct 0.75
+rag-05               base 0.76 instruct 0.69
+rag-06               base 0.73 instruct 0.66
+rag-07               base 0.80 instruct 0.71
+rag-08               base 0.74 instruct 0.75
+rag-09               base 0.70 instruct 0.75
+rag-10               base 0.72 instruct 0.68
+rag-11               base 0.72 instruct 0.70
+rag-12               base 0.76 instruct 0.74
+rag-13               base 0.67 instruct 0.68
+rag-14               base 0.67 instruct 0.79
+code-00              base 0.92 instruct 0.95
+code-01              base 0.87 instruct 0.83
+code-02              base 0.98 instruct 0.95
+code-03              base 0.94 instruct 0.96
+code-04              base 0.94 instruct 0.91
+code-05              base 0.90 instruct 0.92
+code-06              base 0.95 instruct 0.90
+code-07              base 0.94 instruct 0.85
+code-08              base 0.91 instruct 0.88
+code-09              base 0.91 instruct 0.90
+code-10              base 0.77 instruct 0.73
+code-11              base 0.91 instruct 0.81
+code-12              base 0.88 instruct 0.79
+code-13              base 0.87 instruct 0.88
+code-14              base 0.91 instruct 0.90
+fiction-00           base 0.51 instruct 0.48
+fiction-01           base 0.60 instruct 0.48
+fiction-02           base 0.50 instruct 0.44
+fiction-03           base 0.56 instruct 0.51
+fiction-04           base 0.53 instruct 0.52
+fiction-05           base 0.53 instruct 0.46
+fiction-06           base 0.83 instruct 0.68
+fiction-07           base 0.65 instruct 0.49
+fiction-08           base 0.68 instruct 0.57
+fiction-09           base 0.80 instruct 0.63
+fiction-10           base 0.91 instruct 0.66
+fiction-11           base 0.60 instruct 0.47
+fiction-12           base 0.94 instruct 0.87
+fiction-13           base 0.79 instruct 0.61
+fiction-14           base 0.66 instruct 0.48
+conversation   base 0.805 instruct 0.787
+translation    base 0.850 instruct 0.727
+summarization  base 0.844 instruct 0.816
+qa             base 0.725 instruct 0.630
+math           base 0.825 instruct 0.708
+rag            base 0.741 instruct 0.724
+code           base 0.906 instruct 0.878
+fiction        base 0.672 instruct 0.557
+all            base 0.796 instruct 0.728
+target 25.69 ms  verify k3 26.36 k5 26.41
+draft base     full  5.35 ms  c 0.208  4.10 GB
+draft instruct full  5.35 ms  c 0.208  4.10 GB
+baseline conversation-00          tpot 25.88 ms
+baseline translation-00           tpot 25.88 ms
+baseline summarization-00         tpot 25.87 ms
+baseline qa-00                    tpot 25.87 ms
+baseline math-00                  tpot 25.88 ms
+baseline rag-00                   tpot 25.88 ms
+baseline code-00                  tpot 25.87 ms
+baseline fiction-00               tpot 25.88 ms
+base     gamma 2: median speedup 1.536  tok/round 2.31
+base     gamma 4: median speedup 1.653  tok/round 3.03
+instruct gamma 2: median speedup 1.438  tok/round 2.21
+instruct gamma 4: median speedup 1.402  tok/round 2.85
+wrote /u/neilas3/classes/598/598-HSA/hsa/results/spec_align_24845530.json (162 s total)
+done Tue Dec  1 13:48:32 CST 2026

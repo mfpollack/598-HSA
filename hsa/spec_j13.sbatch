@@ -27,7 +27,7 @@ nvidia-smi --query-gpu=name,driver_version,clocks.sm,temperature.gpu --format=cs
 test -f $SPEC_CSV || { echo "missing $SPEC_CSV, run spec_j1 first"; exit 1; }
 export OLMO_TUNABLE_CSV=$SPEC_CSV
 
-# set --adaptive from the offline table in spec_deep_analyze.py (J10) before submitting
+# --adaptive picked from the offline J10 table (best global setting 7:0.45, plus two neighbours)
 echo "=== adaptive gamma, 8 prompts $(date)"
-python spec_deep.py adaptive --prompts $P --per-domain 1 --fixed 3,4 --adaptive 4:0,5:0.5,6:0.6,7:0.7
+python spec_deep.py adaptive --prompts $P --per-domain 1 --fixed 3,4 --adaptive 7:0.45,7:0.35,6:0.45
 echo "done $(date)"

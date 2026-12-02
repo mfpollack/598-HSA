@@ -1,0 +1,9 @@
+region,n,median_host_wall_us,median_gpu_span_us,median_gpu_busy_us,median_gpu_idle_us,median_busy_pct_of_wall,median_kernels,median_median_gap_us
+decode_b1_eager_draft,80,28734.4,29168.9,7711.9,21439.25,26.8,1049.0,17.61
+decode_b1_eager_verify,36,564.15,26459.65,26447.2,12.5,4687.7,445.0,-0.06
+decode_b1_fused_draft,80,16212.2,16419.25,5976.3,10448.3,36.9,338.0,21.3
+decode_b1_fused_verify,36,532.7,26465.1,26453.05,12.5,4966.9,445.0,-0.06
+decode_b1_graph_draft,80,469.1,5971.4,5869.15,96.6,1251.35,338.0,0.06
+decode_b1_graph_verify,36,499.85,26466.95,26454.4,12.5,5296.6,445.0,-0.06
+decode_b1_full_draft,80,338.25,5428.35,5341.1,83.4,1583.2,226.0,0.06
+decode_b1_full_verify,36,491.85,26467.8,26455.5,12.4,5378.75,445.0,-0.06

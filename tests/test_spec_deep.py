@@ -9,7 +9,6 @@ from transformers import Olmo3ForCausalLM
 sys.path.insert(0, str(Path(__file__).parents[1] / "hsa"))
 
 import spec_deep  # noqa: E402
-import spec_deep_analyze  # noqa: E402
 from olmo_bench.draft_variants import (AdaptiveProposer, SelfDraft, bytes_per_step, first_layers,  # noqa: E402
                                        last_logits_hook, sample_continuation, top1_prob_hook)
 from olmo_bench.fast_decode import GraphDecoder  # noqa: E402
@@ -143,6 +142,7 @@ def test_expected_tokens_and_types():
 
 
 def test_sim_rounds():
+    spec_deep_analyze = pytest.importorskip("spec_deep_analyze")  # needs matplotlib
     match = [1, 1, 1, 0, 1, 1, 1, 1]
     conf = [0.9, 0.9, 0.2, 0.9, 0.9, 0.9, 0.9, 0.9]
     rounds = spec_deep_analyze.sim_rounds(match, [1.0] * 8, 3, 0)
@@ -231,6 +231,7 @@ def fake_j3(path):
 
 
 def test_cli_and_analysis(dirs, prompts, tmp_path):
+    spec_deep_analyze = pytest.importorskip("spec_deep_analyze")  # needs matplotlib
     res = run_all(dirs, prompts, tmp_path)
     acc = res["accept"]
     assert set(acc["domains"]) == {"prose", "other", "all"}
@@ -274,6 +275,7 @@ def test_cli_and_analysis(dirs, prompts, tmp_path):
 
 
 def test_sim_speedup_fixed_matches_model():
+    spec_deep_analyze = pytest.importorskip("spec_deep_analyze")  # needs matplotlib
     # all right: gamma guesses + a catch-up per round, gamma + 1 tokens
     tv = {k: 26.0 for k in range(1, 9)}
     s = spec_deep_analyze.sim_speedup([([1] * 41, [1.0] * 41)], 4, 0, 5.0, tv, 25.0)

@@ -1,0 +1,190 @@
+import argparse
+import json
+from collections import defaultdict
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+from spec_deep_analyze import COLOR, DOMAIN_COLORS, GRAY, LIGHT, latest, median, model_speedup, save, table
+
+# Tables and figures for experiments A (spec_align.py, J14) and B (spec_distill.py, J15 and the longer J17). CPU only.
+# usage: python spec_align_analyze.py   (newest results/spec_align_<job>.json, every spec_distill_<job>.json; J2 and
+# the newest spec_deep_cost json (J11) for comparison; writes figs/d7_alignment and figs/d8_distill)
+
+HERE = Path(__file__).parent
+
+
+def newest(res, prefix):
+    found = sorted(res.glob(f"{prefix}_*.json"))
+    return json.loads(found[-1].read_text()) if found else None
+
+
+def runs(res, prefix):
+    return [(f.stem.split("_")[-1], json.loads(f.read_text())) for f in sorted(res.glob(f"{prefix}_*.json"))]
+
+
+def e2e_medians(rows):
+    by = defaultdict(list)
+    for r in rows:
+        by[r["draft"], r["gamma"]].append(r)
+    return {k: (median([r["speedup"] for r in v]), median([r["tokens_per_round"] for r in v])) for k, v in by.items()}
+
+
+def d7(align, figs):
+    acc, cost = align["accept"]["domains"], align["cost"]
+    names = list(acc["all"])
+    table("D7 teacher-forced alpha, base vs instruct 1B draft", ["domain"] + names + ["instruct - base"],
+          [[d] + [x[n]["alpha"] for n in names] + [x["instruct"]["alpha"] - x["base"]["alpha"]]
+           for d, x in acc.items()])
+    e2e = e2e_medians(cost["rows"])
+    c = {r["draft"]: r["c"] for r in cost["cost"]}
+    table("D7 end to end (median over prompts)", ["draft", "c", "gamma", "speedup", "tok/round"],
+          [[n, c.get(n, float("nan")), g, s, t] for (n, g), (s, t) in sorted(e2e.items())])
+
+    fig, ax = plt.subplots(1, 2, figsize=(9.5, 3), gridspec_kw={"width_ratios": [2.2, 1]})
+    domains = list(acc)
+    x = np.arange(len(domains))
+    w = 0.38
+    for i, (n, col) in enumerate(zip(names, ["#257de0", "#ec4647"])):
+        ax[0].bar(x + (i - 0.5) * w, [acc[d][n]["alpha"] for d in domains], w, color=col, label=f"1B {n}")
+    ax[0].set_xticks(x, domains, rotation=30, ha="right")
+    ax[0].set(ylabel="alpha (greedy, teacher forced)", title="(a) acceptance by domain", ylim=(0, 1))
+    ax[0].legend(fontsize=7)
+    gammas = sorted({g for _, g in e2e})
+    for i, (n, col) in enumerate(zip(names, ["#257de0", "#ec4647"])):
+        ax[1].bar(np.arange(len(gammas)) + (i - 0.5) * w, [e2e.get((n, g), (np.nan,))[0] for g in gammas], w,
+                  color=col, label=f"1B {n}")
+    ax[1].axhline(1, color=LIGHT, lw=0.8)
+    ax[1].set_xticks(np.arange(len(gammas)), [f"γ={g}" for g in gammas])
+    ax[1].set(ylabel="median speedup (measured)", title="(b) end to end, full level")
+    fig.tight_layout()
+    save(fig, figs, "d7_alignment")
+
+
+def compare_runs(dists):
+    # the same distillation at different lengths, end to end on the same prompts
+    out = []
+    for job, d in dists:
+        for g in sorted({r["gamma"] for r in d["cost"]["rows"]}):
+            rs = [r for r in d["cost"]["rows"] if r["gamma"] == g]
+            sp = [r["speedup"] for r in rs]
+            out.append([job, d["evals"][-1]["step"], d["evals"][-1]["domains"]["all"]["alpha"], g, median(sp),
+                        float(np.mean(sp)), sum(r["base_tpot_ms"] for r in rs) / sum(r["tpot_ms"] for r in rs),
+                        sum(r["rounds"] * r["tokens_per_round"] for r in rs) / sum(r["rounds"] for r in rs)])
+    table("D8 runs end to end (pooled = sum of plain tpot / sum of spec tpot)",
+          ["job", "steps", "alpha", "gamma", "median", "mean", "pooled", "tok/round"], out)
+    ids = [r["id"] for r in dists[-1][1]["cost"]["rows"] if r["gamma"] == 3]
+    head, rows = ["id"], {i: [i] for i in ids}
+    for job, d in dists:
+        head += [f"{job} tf alpha", f"{job} speedup g3", f"{job} tok/round g3"]
+        for i in ids:
+            r = next(x for x in d["cost"]["rows"] if x["id"] == i and x["gamma"] == 3)
+            m = d["matches"]["final"][i]
+            rows[i] += [sum(m) / len(m), r["speedup"], r["tokens_per_round"]]
+    table("D8 runs per prompt (tf alpha = teacher forced on this prompt at the final step)", head, list(rows.values()))
+
+
+def d8(dists, j2, j11, figs):
+    if len(dists) > 1:
+        compare_runs(dists)
+    dist = dists[-1][1]
+    name = dist["draft"]
+    evals = dist["evals"]
+    steps = [e["step"] for e in evals]
+    domains = [d for d in evals[0]["domains"] if d != "all"]
+    full = j2["domains"] if j2 else {}
+    picks = sorted({steps[0], steps[len(steps) // 2], steps[-1]})
+    rows = []
+    for d in domains + ["all"]:
+        a = {e["step"]: e["domains"][d]["alpha"] for e in evals}
+        rows.append([d] + [a[s] for s in picks] + [full.get(d, {}).get("alpha", float("nan"))])
+    table(f"D8 alpha of {name} during training (eval set)", ["domain"] + [f"step {s}" for s in picks] + ["full 1B (J2)"],
+          rows)
+
+    cost = dist["cost"]
+    c_kd = cost["cost"][-1]["c"]  # the last level measured, which the end-to-end runs used
+    a0, a1 = evals[0]["domains"]["all"]["alpha"], evals[-1]["domains"]["all"]["alpha"]
+    points = {f"{name} (step 0)": (None, a0), f"{name} (step {steps[-1]})": (c_kd, a1)}
+    ref = {}
+    if j11:
+        ref = {c["draft"]: c["c"] for c in j11["cost"] if c["level"] == "full"}
+        cut = name.removesuffix("_kd")
+        points[f"{name} (step 0)"] = (ref.get(cut), a0)
+        if "1b_16" in ref and j2:
+            points["1b_16 (whole 1B)"] = (ref["1b_16"], full["all"]["alpha"])
+    e2e = e2e_medians(cost["rows"])
+    old = e2e_medians(j11["rows"]) if j11 else {}
+    gammas = sorted({g for _, g in e2e})
+    head = [name] + [n for n in ("1b_8", "1b_16") if any(k[0] == n for k in old)]
+    table("D8 end to end median speedup (distilled vs J11)", ["gamma"] + head,
+          [[g, e2e[name, g][0]] + [old.get((n, g), (float("nan"),))[0] for n in head[1:]] for g in gammas])
+    table("D8 cost", ["draft", "c", "alpha (all)"], [[k, v[0] if v[0] is not None else float("nan"), v[1]]
+                                                    for k, v in points.items()])
+
+    fig, ax = plt.subplots(1, 3, figsize=(12, 3.2))
+    loss = np.array(dist["loss"])
+    k = max(1, len(loss) // 40)
+    ax[0].plot(np.arange(1, len(loss) + 1), loss, color=LIGHT, lw=0.6, label="per step")
+    if len(loss) >= k:
+        smooth = np.convolve(loss, np.ones(k) / k, mode="valid")
+        ax[0].plot(np.arange(k, len(loss) + 1), smooth, color=COLOR["1b"], lw=1.8, label=f"mean of {k}")
+    ax[0].set(xlabel="training step", ylabel="KL(target || draft), nats/token", title="(a) training loss", yscale="log")
+    ax[0].legend(fontsize=7)
+
+    for d, col in zip(domains, DOMAIN_COLORS):
+        ax[1].plot(steps, [e["domains"][d]["alpha"] for e in evals], "-", color=col, lw=0.9, alpha=0.7, label=d)
+    ax[1].plot(steps, [e["domains"]["all"]["alpha"] for e in evals], "o-", color="black", lw=2, ms=4,
+               label=f"all, {steps[-1]} steps")
+    for job, d in dists[:-1]:
+        ax[1].plot([e["step"] for e in d["evals"]], [e["domains"]["all"]["alpha"] for e in d["evals"]], "s--",
+                   color=GRAY, lw=1.2, ms=3, label=f"all, {d['evals'][-1]['step']} steps ({job})")
+    if full:
+        ax[1].axhline(full["all"]["alpha"], color=GRAY, ls="--", lw=0.8)
+        ax[1].annotate("whole 1B", (steps[-1], full["all"]["alpha"]), fontsize=7, ha="right", va="bottom")
+    ax[1].set(xlabel="training step", ylabel="alpha (eval set)", title="(b) acceptance vs training", ylim=(0, 1))
+    ax[1].legend(fontsize=6, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.2))
+
+    v = cost["verify_ms"][max(cost["verify_ms"], key=int)] / cost["target_ms"]
+    cs, al = np.linspace(0.02, 0.6, 100), np.linspace(0.02, 0.99, 100)
+    S = np.array([[max(model_speedup(c, a, g, v) for g in range(1, 8)) for c in cs] for a in al])
+    cl = ax[2].contour(cs, al, S, levels=[0.8, 1, 1.25, 1.5, 2], colors=[LIGHT], linewidths=0.8)
+    ax[2].clabel(cl, fmt="%.2gx", fontsize=7)
+    shown = {k: p for k, p in points.items() if p[0] is not None}
+    for label, (c, a) in shown.items():
+        col = "#ec4647" if "step 0" in label else COLOR["1b"] if "kd" in label else GRAY
+        ax[2].plot(c, a, "o", color=col, ms=7)
+        ax[2].annotate(label, (c, a), fontsize=7, xytext=(4, 2), textcoords="offset points",
+                       bbox={"fc": "white", "ec": "none", "pad": 0.5})
+    before, after = points[f"{name} (step 0)"], points[f"{name} (step {steps[-1]})"]
+    if before[0] is not None:
+        ax[2].annotate("", after, before, arrowprops={"arrowstyle": "->", "color": GRAY})
+    ax[2].set(xlabel="c = draft step / target step", ylabel="alpha (greedy)", title="(c) cost vs acceptance",
+              xlim=(0, 0.6), ylim=(0, 1))
+    fig.tight_layout()
+    save(fig, figs, "d8_distill")
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("--results", default=str(HERE / "results"))
+    p.add_argument("--figs", default=str(HERE / "figs"))
+    p.add_argument("--j2", default=str(HERE / "results" / "spec_accept_24795768.json"))
+    args = p.parse_args(argv)
+    res, figs = Path(args.results), Path(args.figs)
+    align, dists = newest(res, "spec_align"), runs(res, "spec_distill")
+    j2 = json.loads(Path(args.j2).read_text()) if Path(args.j2).exists() else None
+    if align:
+        d7(align, figs)
+    else:
+        print("no spec_align results, skipping d7")
+    if dists:
+        d8(dists, j2, latest(res, "cost"), figs)
+    else:
+        print("no spec_distill results, skipping d8")
+
+
+if __name__ == "__main__":
+    main()

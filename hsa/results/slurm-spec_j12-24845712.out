@@ -1,0 +1,106 @@
+host gpub001.delta.ncsa.illinois.edu  job 24845712  Tue Dec  1 14:01:54 CST 2026
+name, driver_version, clocks.current.sm [MHz], temperature.gpu
+NVIDIA A40, 595.71.05, 1095 MHz, 29
+=== sampling acceptance at T 0.7 / 1.0, 48 prompts Tue Dec  1 14:01:54 CST 2026
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<04:14,  1.39it/s]Loading weights:   1%|          | 2/355 [00:01<05:12,  1.13it/s]Loading weights:   1%|          | 4/355 [00:01<02:08,  2.74it/s]Loading weights:   1%|▏         | 5/355 [00:01<01:40,  3.49it/s]Loading weights:   3%|▎         | 11/355 [00:02<00:31, 10.99it/s]Loading weights:   4%|▍         | 14/355 [00:02<00:28, 12.09it/s]Loading weights:   5%|▍         | 17/355 [00:02<00:26, 12.55it/s]Loading weights:   6%|▋         | 23/355 [00:02<00:16, 20.22it/s]Loading weights:   8%|▊         | 27/355 [00:03<00:23, 14.17it/s]Loading weights:  10%|▉         | 34/355 [00:03<00:14, 21.75it/s]Loading weights:  11%|█         | 38/355 [00:03<00:19, 16.22it/s]Loading weights:  12%|█▏        | 44/355 [00:03<00:14, 21.89it/s]Loading weights:  14%|█▎        | 48/355 [00:04<00:19, 16.15it/s]Loading weights:  15%|█▌        | 54/355 [00:04<00:13, 21.72it/s]Loading weights:  16%|█▋        | 58/355 [00:04<00:13, 21.30it/s]Loading weights:  17%|█▋        | 62/355 [00:04<00:14, 20.33it/s]Loading weights:  19%|█▉        | 67/355 [00:04<00:11, 24.97it/s]Loading weights:  20%|██        | 71/355 [00:05<00:16, 17.31it/s]Loading weights:  21%|██        | 75/355 [00:05<00:13, 20.43it/s]Loading weights:  23%|██▎       | 80/355 [00:05<00:12, 21.74it/s]Loading weights:  23%|██▎       | 83/355 [00:05<00:14, 19.18it/s]Loading weights:  25%|██▌       | 89/355 [00:05<00:10, 25.87it/s]Loading weights:  26%|██▌       | 93/355 [00:06<00:15, 17.46it/s]Loading weights:  28%|██▊       | 100/355 [00:06<00:10, 24.85it/s]Loading weights:  29%|██▉       | 104/355 [00:06<00:14, 17.29it/s]Loading weights:  31%|███       | 109/355 [00:06<00:12, 19.81it/s]Loading weights:  32%|███▏      | 113/355 [00:07<00:14, 17.13it/s]Loading weights:  33%|███▎      | 116/355 [00:07<00:14, 16.21it/s]Loading weights:  34%|███▍      | 122/355 [00:07<00:10, 22.38it/s]Loading weights:  35%|███▌      | 126/355 [00:07<00:13, 17.49it/s]Loading weights:  37%|███▋      | 133/355 [00:08<00:08, 24.88it/s]Loading weights:  39%|███▊      | 137/355 [00:08<00:12, 17.72it/s]Loading weights:  40%|███▉      | 141/355 [00:08<00:10, 20.57it/s]Loading weights:  41%|████      | 146/355 [00:08<00:11, 18.52it/s]Loading weights:  42%|████▏     | 149/355 [00:09<00:10, 19.88it/s]Loading weights:  43%|████▎     | 154/355 [00:09<00:08, 24.79it/s]Loading weights:  45%|████▍     | 158/355 [00:09<00:10, 19.60it/s]Loading weights:  45%|████▌     | 161/355 [00:09<00:09, 20.84it/s]Loading weights:  46%|████▋     | 165/355 [00:09<00:07, 24.15it/s]Loading weights:  48%|████▊     | 169/355 [00:10<00:11, 16.15it/s]Loading weights:  50%|████▉     | 176/355 [00:10<00:07, 23.99it/s]Loading weights:  51%|█████     | 180/355 [00:10<00:10, 16.82it/s]Loading weights:  53%|█████▎    | 188/355 [00:10<00:06, 25.14it/s]Loading weights:  54%|█████▍    | 193/355 [00:11<00:08, 19.12it/s]Loading weights:  55%|█████▌    | 197/355 [00:11<00:08, 19.70it/s]Loading weights:  57%|█████▋    | 201/355 [00:11<00:07, 20.93it/s]Loading weights:  57%|█████▋    | 204/355 [00:11<00:08, 18.55it/s]Loading weights:  59%|█████▉    | 210/355 [00:11<00:05, 24.99it/s]Loading weights:  60%|██████    | 214/355 [00:12<00:08, 17.14it/s]Loading weights:  62%|██████▏   | 220/355 [00:12<00:05, 23.04it/s]Loading weights:  63%|██████▎   | 224/355 [00:12<00:06, 19.07it/s]Loading weights:  64%|██████▍   | 227/355 [00:12<00:06, 20.28it/s]Loading weights:  65%|██████▍   | 230/355 [00:12<00:05, 21.78it/s]Loading weights:  66%|██████▌   | 234/355 [00:13<00:05, 20.96it/s]Loading weights:  67%|██████▋   | 237/355 [00:13<00:06, 17.97it/s]Loading weights:  68%|██████▊   | 241/355 [00:13<00:05, 21.75it/s]Loading weights:  69%|██████▉   | 245/355 [00:13<00:04, 23.12it/s]Loading weights:  70%|██████▉   | 248/355 [00:13<00:05, 18.65it/s]Loading weights:  72%|███████▏  | 254/355 [00:14<00:04, 23.37it/s]Loading weights:  72%|███████▏  | 257/355 [00:14<00:05, 17.08it/s]Loading weights:  73%|███████▎  | 260/355 [00:14<00:05, 18.79it/s]Loading weights:  75%|███████▍  | 265/355 [00:14<00:03, 24.33it/s]Loading weights:  76%|███████▌  | 269/355 [00:15<00:05, 16.55it/s]Loading weights:  77%|███████▋  | 274/355 [00:15<00:03, 21.44it/s]Loading weights:  78%|███████▊  | 278/355 [00:15<00:03, 20.90it/s]Loading weights:  79%|███████▉  | 281/355 [00:15<00:04, 18.49it/s]Loading weights:  81%|████████  | 287/355 [00:15<00:02, 25.41it/s]Loading weights:  82%|████████▏ | 291/355 [00:16<00:03, 17.11it/s]Loading weights:  84%|████████▎ | 297/355 [00:16<00:02, 23.04it/s]Loading weights:  85%|████████▍ | 301/355 [00:16<00:03, 16.46it/s]Loading weights:  87%|████████▋ | 309/355 [00:16<00:01, 24.85it/s]Loading weights:  88%|████████▊ | 314/355 [00:17<00:02, 18.49it/s]Loading weights:  90%|█████████ | 320/355 [00:17<00:01, 23.61it/s]Loading weights:  92%|█████████▏| 325/355 [00:17<00:01, 18.47it/s]Loading weights:  93%|█████████▎| 331/355 [00:17<00:01, 23.61it/s]Loading weights:  94%|█████████▍| 335/355 [00:18<00:01, 17.48it/s]Loading weights:  96%|█████████▋| 342/355 [00:18<00:00, 24.08it/s]Loading weights:  98%|█████████▊| 347/355 [00:18<00:00, 19.13it/s]Loading weights:  99%|█████████▉| 351/355 [00:18<00:00, 20.15it/s]Loading weights: 100%|██████████| 355/355 [00:18<00:00, 18.69it/s]
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:08<25:20,  8.54s/it]Loading weights:   1%|          | 2/179 [00:11<15:14,  5.17s/it]Loading weights:  39%|███▊      | 69/179 [00:11<00:10, 10.58it/s]Loading weights:  45%|████▍     | 80/179 [00:12<00:09, 10.12it/s]Loading weights:  51%|█████     | 91/179 [00:13<00:07, 11.57it/s]Loading weights:  54%|█████▍    | 97/179 [00:13<00:06, 12.41it/s]Loading weights:  57%|█████▋    | 102/179 [00:14<00:06, 11.70it/s]Loading weights:  59%|█████▉    | 106/179 [00:14<00:05, 12.88it/s]Loading weights:  63%|██████▎   | 113/179 [00:14<00:05, 12.35it/s]Loading weights:  65%|██████▍   | 116/179 [00:15<00:05, 12.52it/s]Loading weights:  69%|██████▉   | 124/179 [00:15<00:04, 13.35it/s]Loading weights:  70%|███████   | 126/179 [00:16<00:04, 11.46it/s]Loading weights:  75%|███████▌  | 135/179 [00:16<00:03, 12.37it/s]Loading weights:  77%|███████▋  | 137/179 [00:16<00:03, 12.69it/s]Loading weights:  82%|████████▏ | 146/179 [00:17<00:02, 11.94it/s]Loading weights:  88%|████████▊ | 157/179 [00:18<00:01, 12.58it/s]Loading weights:  89%|████████▉ | 159/179 [00:18<00:01, 12.31it/s]Loading weights:  94%|█████████▍| 168/179 [00:19<00:00, 13.43it/s]Loading weights:  95%|█████████▍| 170/179 [00:19<00:00, 12.92it/s]Loading weights: 100%|██████████| 179/179 [00:19<00:00,  9.20it/s]
+tunableop: reading /u/neilas3/classes/598/598-HSA/results/tunable/tunableop_a40_spec.csv
+loaded in 42 s, drafts ['1b_4', '1b_8', '1b_12', '1b_16', 'self_4', 'self_8', 'self_12', 'self_16']
+T 0.7 conversation-00      1b_4 0.00 1b_8 0.02 1b_12 0.11 1b_16 0.61 self_4 0.01 self_8 0.01 self_12 0.01 self_16 0.05
+T 0.7 conversation-01      1b_4 0.00 1b_8 0.02 1b_12 0.23 1b_16 0.67 self_4 0.01 self_8 0.03 self_12 0.05 self_16 0.10
+T 0.7 conversation-02      1b_4 0.00 1b_8 0.00 1b_12 0.08 1b_16 0.79 self_4 0.00 self_8 0.01 self_12 0.02 self_16 0.06
+T 0.7 conversation-03      1b_4 0.00 1b_8 0.00 1b_12 0.08 1b_16 0.92 self_4 0.00 self_8 0.00 self_12 0.01 self_16 0.04
+T 0.7 conversation-04      1b_4 0.00 1b_8 0.00 1b_12 0.06 1b_16 0.71 self_4 0.01 self_8 0.01 self_12 0.02 self_16 0.04
+T 0.7 conversation-05      1b_4 0.00 1b_8 0.00 1b_12 0.10 1b_16 0.69 self_4 0.01 self_8 0.02 self_12 0.02 self_16 0.05
+T 0.7 translation-00       1b_4 0.00 1b_8 0.00 1b_12 0.05 1b_16 0.72 self_4 0.01 self_8 0.02 self_12 0.02 self_16 0.05
+T 0.7 translation-01       1b_4 0.00 1b_8 0.01 1b_12 0.05 1b_16 0.84 self_4 0.01 self_8 0.01 self_12 0.02 self_16 0.04
+T 0.7 translation-02       1b_4 0.01 1b_8 0.00 1b_12 0.11 1b_16 0.72 self_4 0.01 self_8 0.01 self_12 0.01 self_16 0.05
+T 0.7 translation-03       1b_4 0.00 1b_8 0.01 1b_12 0.07 1b_16 0.72 self_4 0.00 self_8 0.01 self_12 0.02 self_16 0.05
+T 0.7 translation-04       1b_4 0.00 1b_8 0.01 1b_12 0.06 1b_16 0.71 self_4 0.01 self_8 0.01 self_12 0.01 self_16 0.05
+T 0.7 translation-05       1b_4 0.00 1b_8 0.00 1b_12 0.08 1b_16 0.77 self_4 0.01 self_8 0.01 self_12 0.02 self_16 0.05
+T 0.7 summarization-00     1b_4 0.00 1b_8 0.01 1b_12 0.11 1b_16 0.75 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.06
+T 0.7 summarization-01     1b_4 0.00 1b_8 0.00 1b_12 0.09 1b_16 0.75 self_4 0.01 self_8 0.01 self_12 0.02 self_16 0.06
+T 0.7 summarization-02     1b_4 0.00 1b_8 0.00 1b_12 0.07 1b_16 0.88 self_4 0.00 self_8 0.01 self_12 0.02 self_16 0.07
+T 0.7 summarization-03     1b_4 0.00 1b_8 0.01 1b_12 0.08 1b_16 0.85 self_4 0.01 self_8 0.01 self_12 0.02 self_16 0.05
+T 0.7 summarization-04     1b_4 0.01 1b_8 0.00 1b_12 0.07 1b_16 0.85 self_4 0.01 self_8 0.01 self_12 0.02 self_16 0.05
+T 0.7 summarization-05     1b_4 0.00 1b_8 0.00 1b_12 0.10 1b_16 0.74 self_4 0.02 self_8 0.02 self_12 0.03 self_16 0.08
+T 0.7 qa-00                1b_4 0.00 1b_8 0.01 1b_12 0.08 1b_16 0.62 self_4 0.02 self_8 0.06 self_12 0.07 self_16 0.11
+T 0.7 qa-01                1b_4 0.00 1b_8 0.00 1b_12 0.07 1b_16 0.71 self_4 0.00 self_8 0.01 self_12 0.01 self_16 0.03
+T 0.7 qa-02                1b_4 0.00 1b_8 0.00 1b_12 0.05 1b_16 0.58 self_4 0.01 self_8 0.03 self_12 0.03 self_16 0.06
+T 0.7 qa-03                1b_4 0.00 1b_8 0.01 1b_12 0.09 1b_16 0.67 self_4 0.02 self_8 0.02 self_12 0.01 self_16 0.04
+T 0.7 qa-04                1b_4 0.00 1b_8 0.01 1b_12 0.06 1b_16 0.59 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.06
+T 0.7 qa-05                1b_4 0.00 1b_8 0.01 1b_12 0.09 1b_16 0.62 self_4 0.01 self_8 0.03 self_12 0.05 self_16 0.10
+T 0.7 math-00              1b_4 0.00 1b_8 0.00 1b_12 0.05 1b_16 0.72 self_4 0.01 self_8 0.01 self_12 0.01 self_16 0.02
+T 0.7 math-01              1b_4 0.00 1b_8 0.00 1b_12 0.07 1b_16 0.76 self_4 0.00 self_8 0.01 self_12 0.01 self_16 0.02
+T 0.7 math-02              1b_4 0.01 1b_8 0.00 1b_12 0.09 1b_16 0.77 self_4 0.01 self_8 0.01 self_12 0.02 self_16 0.04
+T 0.7 math-03              1b_4 0.00 1b_8 0.00 1b_12 0.05 1b_16 0.79 self_4 0.00 self_8 0.00 self_12 0.00 self_16 0.03
+T 0.7 math-04              1b_4 0.00 1b_8 0.00 1b_12 0.05 1b_16 0.79 self_4 0.00 self_8 0.00 self_12 0.01 self_16 0.02
+T 0.7 math-05              1b_4 0.00 1b_8 0.00 1b_12 0.06 1b_16 0.79 self_4 0.01 self_8 0.03 self_12 0.03 self_16 0.03
+T 0.7 rag-00               1b_4 0.00 1b_8 0.01 1b_12 0.11 1b_16 0.79 self_4 0.01 self_8 0.01 self_12 0.02 self_16 0.11
+T 0.7 rag-01               1b_4 0.00 1b_8 0.00 1b_12 0.05 1b_16 0.74 self_4 0.00 self_8 0.00 self_12 0.01 self_16 0.02
+T 0.7 rag-02               1b_4 0.00 1b_8 0.01 1b_12 0.07 1b_16 0.74 self_4 0.01 self_8 0.01 self_12 0.01 self_16 0.05
+T 0.7 rag-03               1b_4 0.00 1b_8 0.00 1b_12 0.03 1b_16 0.64 self_4 0.01 self_8 0.01 self_12 0.03 self_16 0.07
+T 0.7 rag-04               1b_4 0.01 1b_8 0.01 1b_12 0.09 1b_16 0.63 self_4 0.01 self_8 0.01 self_12 0.01 self_16 0.05
+T 0.7 rag-05               1b_4 0.00 1b_8 0.00 1b_12 0.12 1b_16 0.80 self_4 0.01 self_8 0.01 self_12 0.02 self_16 0.06
+T 0.7 code-00              1b_4 0.00 1b_8 0.00 1b_12 0.07 1b_16 0.90 self_4 0.00 self_8 0.00 self_12 0.01 self_16 0.05
+T 0.7 code-01              1b_4 0.00 1b_8 0.00 1b_12 0.04 1b_16 0.78 self_4 0.00 self_8 0.02 self_12 0.02 self_16 0.07
+T 0.7 code-02              1b_4 0.00 1b_8 0.01 1b_12 0.09 1b_16 0.87 self_4 0.01 self_8 0.01 self_12 0.01 self_16 0.04
+T 0.7 code-03              1b_4 0.00 1b_8 0.00 1b_12 0.03 1b_16 0.71 self_4 0.00 self_8 0.01 self_12 0.01 self_16 0.07
+T 0.7 code-04              1b_4 0.00 1b_8 0.00 1b_12 0.04 1b_16 0.81 self_4 0.00 self_8 0.02 self_12 0.03 self_16 0.11
+T 0.7 code-05              1b_4 0.00 1b_8 0.00 1b_12 0.05 1b_16 0.87 self_4 0.00 self_8 0.00 self_12 0.01 self_16 0.04
+T 0.7 fiction-00           1b_4 0.00 1b_8 0.01 1b_12 0.06 1b_16 0.48 self_4 0.01 self_8 0.01 self_12 0.01 self_16 0.03
+T 0.7 fiction-01           1b_4 0.00 1b_8 0.01 1b_12 0.08 1b_16 0.51 self_4 0.01 self_8 0.02 self_12 0.02 self_16 0.02
+T 0.7 fiction-02           1b_4 0.00 1b_8 0.01 1b_12 0.08 1b_16 0.60 self_4 0.01 self_8 0.02 self_12 0.01 self_16 0.02
+T 0.7 fiction-03           1b_4 0.00 1b_8 0.01 1b_12 0.08 1b_16 0.66 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.03
+T 0.7 fiction-04           1b_4 0.00 1b_8 0.02 1b_12 0.09 1b_16 0.53 self_4 0.01 self_8 0.01 self_12 0.01 self_16 0.02
+T 0.7 fiction-05           1b_4 0.01 1b_8 0.01 1b_12 0.09 1b_16 0.51 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.02
+T 1.0 conversation-00      1b_4 0.00 1b_8 0.02 1b_12 0.07 1b_16 0.64 self_4 0.01 self_8 0.02 self_12 0.02 self_16 0.04
+T 1.0 conversation-01      1b_4 0.02 1b_8 0.04 1b_12 0.16 1b_16 0.63 self_4 0.05 self_8 0.05 self_12 0.05 self_16 0.07
+T 1.0 conversation-02      1b_4 0.00 1b_8 0.00 1b_12 0.07 1b_16 0.78 self_4 0.01 self_8 0.00 self_12 0.00 self_16 0.03
+T 1.0 conversation-03      1b_4 0.00 1b_8 0.01 1b_12 0.07 1b_16 0.93 self_4 0.00 self_8 0.00 self_12 0.00 self_16 0.00
+T 1.0 conversation-04      1b_4 0.01 1b_8 0.01 1b_12 0.10 1b_16 0.67 self_4 0.02 self_8 0.02 self_12 0.03 self_16 0.05
+T 1.0 conversation-05      1b_4 0.01 1b_8 0.01 1b_12 0.05 1b_16 0.63 self_4 0.02 self_8 0.02 self_12 0.03 self_16 0.04
+T 1.0 translation-00       1b_4 0.01 1b_8 0.02 1b_12 0.12 1b_16 0.74 self_4 0.04 self_8 0.05 self_12 0.05 self_16 0.08
+T 1.0 translation-01       1b_4 0.01 1b_8 0.02 1b_12 0.10 1b_16 0.67 self_4 0.04 self_8 0.05 self_12 0.06 self_16 0.08
+T 1.0 translation-02       1b_4 0.01 1b_8 0.03 1b_12 0.11 1b_16 0.64 self_4 0.05 self_8 0.05 self_12 0.05 self_16 0.07
+T 1.0 translation-03       1b_4 0.01 1b_8 0.01 1b_12 0.04 1b_16 0.57 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.04
+T 1.0 translation-04       1b_4 0.01 1b_8 0.01 1b_12 0.05 1b_16 0.74 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.04
+T 1.0 translation-05       1b_4 0.01 1b_8 0.01 1b_12 0.09 1b_16 0.68 self_4 0.02 self_8 0.03 self_12 0.03 self_16 0.06
+T 1.0 summarization-00     1b_4 0.01 1b_8 0.01 1b_12 0.07 1b_16 0.69 self_4 0.03 self_8 0.04 self_12 0.04 self_16 0.06
+T 1.0 summarization-01     1b_4 0.00 1b_8 0.01 1b_12 0.07 1b_16 0.75 self_4 0.01 self_8 0.02 self_12 0.02 self_16 0.03
+T 1.0 summarization-02     1b_4 0.01 1b_8 0.01 1b_12 0.07 1b_16 0.75 self_4 0.01 self_8 0.02 self_12 0.02 self_16 0.04
+T 1.0 summarization-03     1b_4 0.00 1b_8 0.01 1b_12 0.09 1b_16 0.73 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.05
+T 1.0 summarization-04     1b_4 0.01 1b_8 0.02 1b_12 0.09 1b_16 0.77 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.04
+T 1.0 summarization-05     1b_4 0.01 1b_8 0.02 1b_12 0.07 1b_16 0.83 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.03
+T 1.0 qa-00                1b_4 0.01 1b_8 0.01 1b_12 0.05 1b_16 0.68 self_4 0.03 self_8 0.03 self_12 0.04 self_16 0.06
+T 1.0 qa-01                1b_4 0.01 1b_8 0.01 1b_12 0.06 1b_16 0.73 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.03
+T 1.0 qa-02                1b_4 0.01 1b_8 0.01 1b_12 0.07 1b_16 0.69 self_4 0.02 self_8 0.03 self_12 0.03 self_16 0.05
+T 1.0 qa-03                1b_4 0.00 1b_8 0.02 1b_12 0.06 1b_16 0.57 self_4 0.02 self_8 0.03 self_12 0.02 self_16 0.06
+T 1.0 qa-04                1b_4 0.01 1b_8 0.01 1b_12 0.06 1b_16 0.76 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.03
+T 1.0 qa-05                1b_4 0.00 1b_8 0.00 1b_12 0.06 1b_16 0.60 self_4 0.01 self_8 0.01 self_12 0.02 self_16 0.04
+T 1.0 math-00              1b_4 0.00 1b_8 0.00 1b_12 0.07 1b_16 0.77 self_4 0.00 self_8 0.01 self_12 0.01 self_16 0.01
+T 1.0 math-01              1b_4 0.00 1b_8 0.00 1b_12 0.03 1b_16 0.78 self_4 0.00 self_8 0.00 self_12 0.00 self_16 0.01
+T 1.0 math-02              1b_4 0.00 1b_8 0.00 1b_12 0.04 1b_16 0.70 self_4 0.00 self_8 0.01 self_12 0.01 self_16 0.01
+T 1.0 math-03              1b_4 0.00 1b_8 0.00 1b_12 0.03 1b_16 0.83 self_4 0.00 self_8 0.00 self_12 0.01 self_16 0.01
+T 1.0 math-04              1b_4 0.00 1b_8 0.00 1b_12 0.04 1b_16 0.76 self_4 0.00 self_8 0.00 self_12 0.01 self_16 0.01
+T 1.0 math-05              1b_4 0.00 1b_8 0.00 1b_12 0.09 1b_16 0.73 self_4 0.00 self_8 0.01 self_12 0.01 self_16 0.01
+T 1.0 rag-00               1b_4 0.00 1b_8 0.01 1b_12 0.11 1b_16 0.70 self_4 0.01 self_8 0.02 self_12 0.03 self_16 0.05
+T 1.0 rag-01               1b_4 0.01 1b_8 0.01 1b_12 0.06 1b_16 0.66 self_4 0.02 self_8 0.03 self_12 0.03 self_16 0.06
+T 1.0 rag-02               1b_4 0.01 1b_8 0.02 1b_12 0.10 1b_16 0.70 self_4 0.02 self_8 0.03 self_12 0.03 self_16 0.05
+T 1.0 rag-03               1b_4 0.01 1b_8 0.00 1b_12 0.06 1b_16 0.66 self_4 0.02 self_8 0.02 self_12 0.03 self_16 0.05
+T 1.0 rag-04               1b_4 0.01 1b_8 0.02 1b_12 0.10 1b_16 0.65 self_4 0.04 self_8 0.05 self_12 0.05 self_16 0.08
+T 1.0 rag-05               1b_4 0.01 1b_8 0.01 1b_12 0.07 1b_16 0.69 self_4 0.04 self_8 0.04 self_12 0.04 self_16 0.07
+T 1.0 code-00              1b_4 0.00 1b_8 0.00 1b_12 0.03 1b_16 0.68 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.06
+T 1.0 code-01              1b_4 0.00 1b_8 0.01 1b_12 0.05 1b_16 0.77 self_4 0.01 self_8 0.01 self_12 0.01 self_16 0.03
+T 1.0 code-02              1b_4 0.00 1b_8 0.00 1b_12 0.04 1b_16 0.74 self_4 0.01 self_8 0.01 self_12 0.01 self_16 0.03
+T 1.0 code-03              1b_4 0.01 1b_8 0.01 1b_12 0.04 1b_16 0.76 self_4 0.02 self_8 0.03 self_12 0.03 self_16 0.06
+T 1.0 code-04              1b_4 0.00 1b_8 0.00 1b_12 0.03 1b_16 0.75 self_4 0.01 self_8 0.01 self_12 0.01 self_16 0.04
+T 1.0 code-05              1b_4 0.00 1b_8 0.00 1b_12 0.06 1b_16 0.68 self_4 0.03 self_8 0.03 self_12 0.03 self_16 0.05
+T 1.0 fiction-00           1b_4 0.01 1b_8 0.01 1b_12 0.07 1b_16 0.47 self_4 0.03 self_8 0.02 self_12 0.02 self_16 0.03
+T 1.0 fiction-01           1b_4 0.01 1b_8 0.02 1b_12 0.09 1b_16 0.58 self_4 0.02 self_8 0.02 self_12 0.02 self_16 0.04
+T 1.0 fiction-02           1b_4 0.01 1b_8 0.02 1b_12 0.09 1b_16 0.62 self_4 0.02 self_8 0.03 self_12 0.02 self_16 0.04
+T 1.0 fiction-03           1b_4 0.03 1b_8 0.05 1b_12 0.09 1b_16 0.61 self_4 0.07 self_8 0.07 self_12 0.08 self_16 0.09
+T 1.0 fiction-04           1b_4 0.01 1b_8 0.03 1b_12 0.09 1b_16 0.59 self_4 0.03 self_8 0.04 self_12 0.04 self_16 0.05
+T 1.0 fiction-05           1b_4 0.00 1b_8 0.01 1b_12 0.05 1b_16 0.48 self_4 0.01 self_8 0.02 self_12 0.02 self_16 0.03
+wrote /u/neilas3/classes/598/598-HSA/hsa/results/spec_deep_sample_24845712.json (391 s total)
+done Tue Dec  1 14:08:39 CST 2026

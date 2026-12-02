@@ -73,6 +73,7 @@ If the other agent's newer `speculative.py` / `spec_bench.py` get copied at the 
   - The real run uses the existing `propose` hook (`AdaptiveProposer`), so `speculative.py` didn't need a change. The verify block stays γmax + 1 wide, and unused slots are padded with token 100277 (pad, which the target never predicts). Each guess needs a host sync to read the prob.
   - Threshold 0 runs the same hook path but always makes γmax guesses. Comparing it with the fixed-γ row of the same γ gives the overhead of the hook path itself.
 - **Bytes per step.** This is an estimate: every weight read once, plus K/V at the context (sliding layers capped at the window), plus the embedding row, final norm and logits write. The floor uses the A40 peak of 696 GB/s.
+  - `bytes_per_step` counts the merged qkv / gate_up weight and its q,k,v / gate,up views twice (they are separate Parameters on one storage), so the stored `bytes` of full-level drafts, self drafts and `target_bytes` in J11 are too high. `spec_deep_analyze.py` subtracts the merged weights; the table below is already right.
 
 Predicted bytes at 512 context (from the configs):
 
@@ -96,3 +97,66 @@ None. Everything runs through the existing hooks (`propose`, `stats`) and the ex
 - J11 has 1 prompt per domain, so the per-domain speedups are rough. Use the pooled median, and the cost model for the levels and γ that weren't run.
 - The teacher-forced α of a cut draft is the greedy α. Self drafts at small K may sit near 0, in which case spec decoding is just slower and the e2e rows show < 1x.
 - J12's T = 1.0 samples from base models can drift into odd text, which raises β (both models are uncertain, so p and q are flat and overlap). Read β alongside the target's sample quality, not as "sampling is easier".
+
+## What makes a draft accurate? (D7, D8: J14, J15)
+| exp | question |
+|---|---|
+| D7 | Training match: OLMo 2 1B **Instruct** (`allenai/OLMo-2-0425-1B-Instruct`) as the draft instead of the base 1B. Same size, cost and tokenizer (checked: identical vocab, merges and added tokens; vocab_size 100352, 16 layers). Raw text prompts, no chat template. |
+| D8 | Small distillation: train the 1B cut to its first 8 layers (`1b_8`, c ≈ 0.12, α ≈ 0 untrained) to imitate the 7B, and measure how much α it gets back at the same cost. |
+
+Code: `spec_align.py` (D7), `spec_distill.py` (D8), `spec_align_analyze.py` (CPU, tables + `figs/d7_alignment`, `figs/d8_distill`; skips whatever is missing), `tests/test_spec_align.py` (CPU only).
+
+| # | script | what it runs | expected min | `--time` |
+|---|---|---|---|---|
+| J14 | `spec_j14.sbatch` | `spec_align.py`: teacher forcing of base + instruct on J2's 120 continuations; step cost at full; target + verify k 3/5; end to end γ 2/4 × 8 prompts (1 per domain) for both drafts | ~6 | 12 |
+| J15 | `spec_j15.sbatch` | `spec_distill.py train`: 7B generates 192 tokens for 368 training prompts (46 batches of 8); 400 KL steps with α on the 120 eval prompts every 50 steps; checkpoint; cost at full + end to end γ 1-4 × 8 prompts | ~18-22 | 32 |
+
+J14 and J15 don't depend on each other or on J10-J13 (they only read J2 and J1's csv). `--time` assumes ~2 min of model loading (the Instruct weights are read for the first time).
+
+J15 time budget: load ~1.5 min; generation 46 × 192 steps at batch 8 (J3: 29.5 ms/step) ≈ 4.5 min; training at an estimated 0.7-1.5 s/step (7B forward + 8-layer forward/backward on 8 × ≤512 tokens) ≈ 5-10 min; 9 evals × ~10 s; cost + end to end ≈ 3.5 min. The training step time is the least certain number; the log prints s/step every 10 steps. If it runs long, lower `--steps`.
+
+```
+sbatch spec_j14.sbatch; sbatch spec_j15.sbatch
+# then on the Mac, after copying results/spec_align_<job>.json and spec_distill_<job>.json back:
+python spec_align_analyze.py
+```
+
+### Files to put on Delta
+New: `hsa/spec_align.py`, `hsa/spec_distill.py`, `hsa/spec_j14.sbatch`, `hsa/spec_j15.sbatch`, `hsa/data/distill_prompts.jsonl`. Optional: `tests/test_spec_align.py` (the jobs don't run it; it imports matplotlib, which the Delta venv doesn't have). `spec_align_analyze.py` only runs on the Mac.
+
+Already there and used as is: `hsa/{spec_deep,spec_accept,spec_cost,make_prompts}.py`, `olmo_bench/{draft_variants,speculative,benchmark,fast_decode,kernels,merge}.py`, `hsa/data/spec_prompts.jsonl`, `hsa/results/spec_accept_24795768.json`, `results/tunable/tunableop_a40_spec.csv`. `make_prompts.py` is only imported by `spec_distill.py prompts`, which runs on the Mac; the job itself needs no internet.
+
+Model cache: `allenai/OLMo-2-0425-1B-Instruct` (rev 48d788ec, one 2.97 GB bf16 safetensors) is downloaded in `$HF_HOME`; the base 1B cache was checked unchanged after the download.
+
+### Outputs (`results/`)
+- `spec_align_<job>.json`: `accept` has the same layout as `spec_deep_accept` with drafts `base` and `instruct` (per prompt: match + top-1 prob per position, target entropy / margin; per domain: α and simulated E(γ) for γ 1-8). `cost` has the same layout as `spec_deep_cost` (step ms and c of both drafts, target / verify ms, end-to-end rows).
+- `spec_distill_<job>.json`: `train` (what was trained on: prompt file, batches, sequence lengths, tokens, timing, lr), `loss` and `grad_norm` per step, `evals` (α and E(γ) per domain at every eval step), `matches` (per-prompt match vectors at step 0 and the end), `cost` (as `spec_deep_cost`, draft `1b_8_kd`), `checkpoint`.
+- Checkpoint: `/work/nvme/bikd/$USER/598/distill/<job>/kd_8layers.pt`, the 8 trained layers + final norm in bf16 (~1.1 GB; embeddings and lm_head are the stock 1B's).
+
+### Design choices (D7, D8)
+- **D7 reuses J2's continuations** like J10, so `base` should reproduce J2's α (0.796) exactly; that's the sanity check. Both drafts are patched to the full level before the cost runs (patches are per module, so each model gets its own).
+- **Training data (D8), strictly disjoint from the eval set.** `data/distill_prompts.jsonl` (built by `python spec_distill.py prompts` on the Mac from the make_prompts cache) has 48 prompts each of conversation (MT-bench), translation, summarization, qa, math, rag (Spec-Bench, same templates as `make_prompts.py`, in file order, skipping every prompt that is in `spec_prompts.jsonl` and any over 1,100 words), 48 HumanEval prompts (HumanEval/15 onwards; the eval set has 0-14), and 32 evenly spaced 250-word windows of `olmo_bench/data/long_prompt.txt` (a textbook chapter, "prose"). Nothing comes from the Sherlock story: the 15 eval fiction windows cover all of it, so **fiction is a domain the draft never trained on**. The job asserts there is no shared prompt; the test also checks no eval prompt's text appears inside a training prompt.
+  - The training text is prompt + the 7B's own greedy continuation (192 tokens, APE decoder at batch 8). Prompts are grouped by domain and length, and each batch of 8 is cut from the left to its shortest prompt (≤ 320 tokens, keeping the template's ending), so a batch is one rectangle with no padding. Sequences are ≤ 512 tokens. 46 batches, about 9 passes over the data in 400 steps.
+- **Loss:** KL(p_target ‖ q_draft) at T = 1, averaged over every position of the sequence (prompt and continuation), over the target's 100278-token vocab (the draft's padded rows are ignored, as in `DraftDecoder`). Target logits are computed on the fly (`no_grad`, APE-patched 7B).
+- **What trains:** the 8 kept layers and the final norm (~0.54 B params); embeddings and lm_head stay frozen. Because `first_layers` shares modules, these are the full 1B's own layers 0-7 and norm: after training, the whole 1B in that process is no longer the stock model, so J15 compares against J2/J11 for the untrained `1b_8` and `1b_16`, and measures the untrained cut's α itself at step 0.
+- **Precision:** the model weights stay bf16 (so evals and timing see exactly what's deployed); AdamW (lr 1e-4, no weight decay, 20 warmup steps, cosine to 1e-5, grad clip 1.0) updates an fp32 master copy that is copied back each step. Plain bf16 AdamW would round most updates away at this lr.
+- **Eval:** α is teacher-forced greedy agreement with J2's 7B continuations on all 120 prompts, the same as J10. The cost and end-to-end runs reuse `spec_deep.cost_main` unchanged, so the numbers line up with J11's `1b_8` and `1b_16`.
+
+### Things to keep in mind (D7, D8)
+- D7's end-to-end check is 8 prompts; use it to confirm the cost and the direction, not to rank domains.
+- D8 trains on a few hundred thousand tokens; the result is a lower bound on what distillation can do at this cost, not a tuned number. Watch the α curve for a plateau or a drop (overfitting the 368 sequences) and the fiction curve for transfer to an unseen domain.
+- The step-0 α of the cut should match J10's `1b_8` (once J10 has run).
+
+## J16 and J17
+
+| job | script | what it runs | took |
+|---|---|---|---|
+| J16 | `spec_j16.sbatch` (gpuA100x4-interactive) | A100: tunes the decode/verify/draft shapes into `results/tunable/tunableop_a100_spec.csv`, `spec_cost.py` at b1/b8 × ctx 512/2048, then the draft ladder × γ 2/4 on 8 prompts | 10 min |
+| J17 | `spec_j17.sbatch` (gpuA40x4-interactive) | J15 again with 1600 steps, eval every 200 | 27 min |
+
+## How J8-J17 were run
+The normal A40 queue was days deep, so J8-J15 and J13 were resubmitted to `gpuA40x4-interactive`. That partition allows one job per user at a time and caps jobs at 1 hour. `run_interactive.sh` submits a list of jobs one after another. The sbatch files still name their original partition; the runner overrides it with `--partition`. J16 names `gpuA100x4-interactive` itself, so it was submitted directly. Interactive and A100 partitions are billed at a higher rate than `gpuA40x4`.
+
+## Fixes after the runs
+- `spec_deep.py` printed the "median" speedup as the upper middle value (`sorted(x)[n // 2]`). It now uses `statistics.median`. This only affects the log lines: SPEC_STUDY.md takes every number from the json files.
+- `bytes_per_step` (`olmo_bench/draft_variants.py`) counts the merged qkv/gate_up weights twice at the `full` level, because the old q/k/v and gate/up Parameters are views of the merged weight. `spec_deep_analyze.py` removes the duplicate at load (`unmerge_bytes`), so the figures are right. Timings were never affected.
