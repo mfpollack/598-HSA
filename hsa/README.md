@@ -1,14 +1,41 @@
 # hsa
 
-`spec_accept.py` is an offline speculative decoding study. The 7B target greedy-generates 128 tokens for the b1/512 decode prompt, the 4 short correctness prompts and the last 2048 tokens of the long prompt. Then OLMo-2 1B scores the same text teacher-forced, and we simulate greedy acceptance for gamma 1-8 with both the 1B draft and a prompt-lookup (3/2-gram) drafter. It also times target forwards of 1-9 tokens and a 1-token draft forward (512 context) to estimate the speedup. Output goes to `results/spec_accept_<job>.json/.csv`.
+Speculative decoding characterization for OLMo 3 7B (target) with OLMo 2 1B drafts, on one A40 (and one A100 run). Results are in `SPEC_STUDY.md`. Figures are in `figs/`; the `*_analyze.py` scripts and `spec_batch_sim.py` rebuild them on CPU from `results/`.
 
-`energy.py` measures energy per token with the NVML energy counter for `baseline` and `fused,static,graph` on prefill b1/2048 and decode b1 and b8 (512 + 128). Each trial repeats the run for at least 5 s, with 3 trials per config. Idle power is taken from 2 s of idle before the runs. Decode J/token counts generated tokens and includes the 512-token prefill. Output goes to `results/energy_<job>.json`.
+## Scripts
+- `spec_tune.py`, `spec_accept.py`, `spec_cost.py`, `spec_bench.py`, `spec_prof.py`: tune the new GEMM shapes, measure acceptance per domain, time each step (with energy), run speculative decoding end to end, and profile (ncu/nsys).
+- `spec_deep.py` with `../olmo_bench/draft_variants.py`: cut-down and self drafts, sampling acceptance, confidence logging, adaptive gamma.
+- `spec_align.py`: base vs Instruct draft. `spec_distill.py` and `spec_distill2.py`: distillation on 7B outputs and on natural text. `distill_data.py` builds the natural-text shards (sources in `data/distill_data.json`).
+- `spec_recipe.py` with `../olmo_bench/spec_sampling.py`: real speculative sampling and the best-recipe runs. `../olmo_bench/student.py` loads distilled checkpoints.
+- `stats.py`: bootstrap CIs over prompts.
+- Earlier midpoint work: `chunked_bench.py` (chunked prefill), `xtrace_*.py` (Xtrace/gwatch tracing), `energy.py`, `draft_graph.py`.
 
-On Delta: `cd ~/classes/598/598-HSA/hsa && sbatch hsa.sbatch` (needs `nvidia-ml-py` and the OLMo-2 1B in the HF cache). Local CPU test: `python -m pytest -q test_hsa.py` (tiny random models, `--fake-energy`).
+## Jobs
+`spec_j<N>.sbatch` on Delta (account bikd-delta-gpu), submitted from `598-HSA/hsa`. J8-J22 ran on the interactive partitions one at a time through `run_interactive.sh`.
 
-## Speculative decoding characterization
-Claim: a draft model's speed on the GPU matters as much as how often it guesses right. Results and plain-language findings are in `SPEC_STUDY.md`; figures in `figs/` (`spec_analyze.py`, `spec_batch_sim.py`, `spec_deep_analyze.py` rebuild them on CPU from `results/`).
-- `spec_tune.py`, `spec_accept.py`, `spec_cost.py`, `spec_bench.py`, `spec_prof.py`: the GPU experiments (draft efficiency ladder, acceptance by domain, per-step cost and energy, end-to-end runs, ncu/nsys)
-- `spec_deep.py` with `olmo_bench/draft_variants.py`: cut-down and self drafts, sampling acceptance, confidence logging, adaptive gamma
-- `data/spec_prompts.jsonl`: 120 prompts over 8 domains (`make_prompts.py` rebuilds it)
-- Jobs and their order: `RUNS.md` (J1-J9) and `RUNS_DEEP.md` (J10-J13)
+| job | what |
+|---|---|
+| J1 | GPU tests, TunableOp for new shapes, smoke runs |
+| J2 | acceptance on 120 prompts, 8 domains |
+| J3 | step cost and energy over batch 1-8 × context 512-4096 |
+| J4, J7 | draft ladder (eager/fused/graph/full) × gamma 1-4 × 48 prompts |
+| J5 | prompt lookup, oracle draft, lockstep batch, 4096-token prompt |
+| J6, J8 | ncu and nsys per draft level |
+| J9 | logit margins at output divergences |
+| J10 | acceptance and confidence for cut and self drafts |
+| J11 | cost and end to end for cut and self drafts |
+| J12 | sampling acceptance at T 0.7 / 1.0 |
+| J13 | adaptive gamma |
+| J14, J22 | base vs Instruct draft |
+| J15, J17 | distill the 8-layer cut on 7B outputs (400 / 1600 steps) |
+| J16, J21 | A100 ladder (8 / 24 prompts) |
+| J18a-d | distill 4/8/12/16 layers on natural text (J18e written, not run) |
+| J19a-b | 8 layers, code-only / fiction-only |
+| J20 | recipe: adaptive gamma + real speculative sampling |
+
+Outputs go to `results/` named by job id. Distilled checkpoints are on Delta in `/work/nvme/bikd/$USER/598/distill/<job>/`.
+
+## Known issue
+`bytes_per_step` counts the merged qkv/gate_up weights twice at the `full` level. `spec_deep_analyze.py` corrects it at load, so the figures are right.
+
+Local CPU tests: `python -m pytest -q tests profiling` from the repo root.

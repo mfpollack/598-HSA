@@ -18,7 +18,7 @@ from olmo_bench.workload import make_input_ids
 from spec_accept import APE_OPTS, DRAFT_ID, draft_proposer, load_prompts, simulate
 from spec_cost import timing, verify_timing
 
-# Follow-up experiments for the speculative decoding study (D1-D5 in RUNS_DEEP.md):
+# Follow-up experiments for the speculative decoding study (D1-D5 in README.md):
 #   accept    teacher-forced acceptance of truncated 1B and self drafts on J2's continuations, plus per-position
 #             draft confidence, target entropy / margin and token type (D1, D2, D5)
 #   cost      draft step cost and bytes per step of every draft, then end-to-end spec decoding (D1, D2)

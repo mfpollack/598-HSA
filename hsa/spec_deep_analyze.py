@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from spec_deep import GAMMAS, expected_tokens
+from stats import boot_ci, fmt
 
 # Tables and figures for the follow-up experiments (spec_deep.py, jobs J10-J13). CPU only.
 # usage: python spec_deep_analyze.py   (reads the newest results/spec_deep_<what>_<job>.json of each kind,
@@ -418,12 +419,25 @@ def d5(acc, j3, adaptive, figs, name):
         by = defaultdict(list)
         for r in adaptive["rows"]:
             by[r["gamma"], r["threshold"]].append(r)
-        table("D5 adaptive, measured (J13)", ["gamma(max)", "threshold", "median speedup", "guesses/round",
-                                              "tok/round", "accept", "tokens_match"],
-              [[g, "fixed" if t is None else t, median([r["speedup"] for r in rs]),
+        table("D5 adaptive, measured (J13; median speedup with 95% bootstrap CI over prompts)",
+              ["gamma(max)", "threshold", "median speedup", "guesses/round", "tok/round", "accept", "tokens_match"],
+              [[g, "fixed" if t is None else t, fmt(median([r["speedup"] for r in rs]),
+                                                    boot_ci([r["speedup"] for r in rs])),
                 statistics.mean(r["guesses_per_round"] for r in rs), statistics.mean(r["tokens_per_round"] for r in rs),
                 statistics.mean(r["accept_rate"] for r in rs), statistics.mean(r["tokens_match"] for r in rs)]
                for (g, t), rs in by.items()])
+        # adaptive / fixed speedup on the same prompt
+        out = []
+        for (g, t), rs in by.items():
+            for (gf, tf), fs in by.items():
+                if t is None or tf is not None:
+                    continue
+                f = {r["id"]: r["speedup"] for r in fs}
+                x = [r["speedup"] / f[r["id"]] for r in rs if r["id"] in f]
+                out.append([f"{g}:{t:g}", f"fixed {gf}", len(x), fmt(statistics.mean(x), boot_ci(x, statistics.mean)),
+                            sum(v > 1 for v in x)])
+        table("D5 adaptive vs fixed, measured (per-prompt speedup ratio, mean [95% CI])",
+              ["adaptive", "vs", "prompts", "ratio", "adaptive wins"], out)
 
 
 def main(argv=None):

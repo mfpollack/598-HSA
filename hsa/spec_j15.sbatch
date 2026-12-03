@@ -10,7 +10,7 @@
 #SBATCH --time=00:32:00
 #SBATCH --output=results/slurm-spec_j15-%j.out
 
-# submit from 598-HSA/hsa:  sbatch spec_j15.sbatch  (RUNS_DEEP.md)
+# submit from 598-HSA/hsa:  sbatch spec_j15.sbatch  (README.md)
 source ~/classes/598/env.sh
 export HF_HUB_OFFLINE=1
 export PYTHONUNBUFFERED=1

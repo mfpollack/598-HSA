@@ -9,6 +9,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from stats import boot_ci, pooled, yerr
+
 # Tables and figures for the speculative decoding study (jobs J2-J6, plus J7-J9 when their files exist). CPU only.
 # usage: python spec_analyze.py   (reads results/, writes figs/)
 
@@ -135,10 +137,11 @@ def main():
             sp = [r["speedup"] for r in rs]
             tok = sum(r["rounds"] * r["tokens_per_round"] for r in rs) / sum(r["rounds"] for r in rs)
             lad_tab.append([lv, g, med(sp), q(sp, 25), q(sp, 75), min(sp), max(sp), tok,
-                            statistics.mean(r["accept_rate"] for r in rs)])
+                            statistics.mean(r["accept_rate"] for r in rs), *boot_ci(sp)])
         best[lv] = max((row for row in lad_tab if row[0] == lv), key=lambda row: row[2])
-    table(f"{ladder} speedup over plain APE decode ({n_prompts} prompts)",
-          ["level", "gamma", "median", "p25", "p75", "min", "max", "tok/round", "mean accept"], lad_tab)
+    table(f"{ladder} speedup over plain APE decode ({n_prompts} prompts; 95% bootstrap CI of the median)",
+          ["level", "gamma", "median", "p25", "p75", "min", "max", "tok/round", "mean accept", "CI lo", "CI hi"],
+          lad_tab)
     fit = {lv: fit_alpha(best[lv][7], best[lv][1]) for lv in LEVELS}
     print("iid-equivalent alpha at best gamma:", {lv: round(fit[lv], 3) for lv in LEVELS})
 
@@ -196,6 +199,16 @@ def main():
     look_sp = {d: med([r["speedup"] for r in look["rows"] if r["gamma"] == look_best and r["domain"] == d])
                for d in names}
     dom_fit = {d: fit_alpha(dom[d]["draft_tokens_per_round"][2], 3) for d in names}
+    # 95% CIs over prompts: alpha pooled over the domain's J2 prompts, median full-draft speedup
+    alpha_ci = {d: boot_ci([(sum(r["draft_matches"][1:]), len(r["draft_matches"]) - 1) for r in acc["prompts"]
+                            if d in ("all", r["domain"])], pooled) for d in names + ["all"]}
+    dom_sp_ci = {d: boot_ci([r["speedup"] for r in by[best["full"][0], best["full"][1]] if r["domain"] == d])
+                 for d in names}
+    table("alpha by domain with 95% bootstrap CI over prompts (J2), and the full-draft speedup CI",
+          ["domain", "prompts", "alpha", "alpha CI lo", "alpha CI hi", "speedup", "speedup CI lo", "speedup CI hi"],
+          [[d, sum(r["domain"] == d for r in acc["prompts"]), dom[d]["alpha"], *alpha_ci[d], dom_sp[d], *dom_sp_ci[d]]
+           for d in names] + [["all", len(acc["prompts"]), dom["all"]["alpha"], *alpha_ci["all"], best["full"][2],
+                                best["full"][9], best["full"][10]]])
     table(f"by domain: J2 {J2} acceptance, {short} full-draft speedup at gamma {best['full'][1]}, "
           f"J5 lookup at gamma {look_best}",
           ["domain", "alpha (teacher forced)", "iid alpha from E(3)", "1st-guess accept", "E(3)",
@@ -332,12 +345,16 @@ def main():
 
 
 def gpu_compare(tm, rows):
-    # J16: the same draft ladder on an A100 (timing and NVML energy only), against J3/J4 on the A40
+    # J16: the same draft ladder on an A100 (timing and NVML energy only), against J3/J4 on the A40.
+    # J21 reran the A100 ladder on 24 prompts; its end-to-end rows replace J16's when present (step costs stay J16's)
     bench = latest("spec_bench_*_a100_ladder.json")
     if not bench:
         return
     job = job_of(bench)
-    b100, cost100 = load(bench.name), load(f"spec_cost_{job}.json")
+    cost100 = load(f"spec_cost_{job}.json")
+    rerun = latest("spec_bench_*_a100_ladder24.json")
+    b100 = load((rerun or bench).name)
+    e2e_job = f"J21 {job_of(rerun)}" if rerun else f"J16 {job}"
     tm100 = {(r["phase"], r.get("level", r.get("k")), r["batch"], r["context"]): r["median_ms"]
              for r in cost100["timing"]}
     gpus = {"A40": tm, "A100": tm100}
@@ -360,22 +377,30 @@ def gpu_compare(tm, rows):
     ids = {r["id"] for r in b100["rows"]}
     gammas = sorted({r["gamma"] for r in b100["rows"]})
     runs = {"A40": [r for r in rows if r["id"] in ids and r["gamma"] in gammas], "A100": b100["rows"]}
-    e2e, best = [], {}
+    e2e, best, ratio = [], {}, []
     for lv in LEVELS:
         for g in gammas:
             line = [lv, g]
+            sp_by = {}
             for name, rs in runs.items():
                 rs = [r for r in rs if r["level"] == lv and r["gamma"] == g]
                 sp = med([r["speedup"] for r in rs])
-                line += [sp, statistics.mean(r["tokens_per_round"] for r in rs),
+                ci = boot_ci([r["speedup"] for r in rs])
+                sp_by[name] = {r["id"]: r["speedup"] for r in rs}
+                line += [sp, f"[{ci[0]:.2f}, {ci[1]:.2f}]", statistics.mean(r["tokens_per_round"] for r in rs),
                          statistics.mean((r["model_catchup_tpot_ms"] - r["tpot_ms"]) / r["tpot_ms"] * 100 for r in rs),
                          med([r["decode_j_per_token"] / r["base_decode_j_per_token"] for r in rs])]
                 if sp > best.get((name, lv), (0,))[0]:
-                    best[name, lv] = (sp, g)
+                    best[name, lv] = (sp, g, ci)
             e2e.append(line)
-    table(f"end to end, same {len(ids)} prompts (median speedup; model err %; J/token vs plain)",
-          ["level", "gamma"] + [f"{n} {k}" for n in runs for k in ("speedup", "tok/round", "model err %", "J ratio")],
-          e2e)
+            x = [sp_by["A100"][i] / sp_by["A40"][i] for i in sp_by["A100"] if i in sp_by["A40"]]
+            ratio.append([lv, g, len(x), med(x), *boot_ci(x)])
+    table(f"end to end, same {len(ids)} prompts, A100 from {e2e_job} (median speedup [95% CI]; model err %; "
+          "J/token vs plain)",
+          ["level", "gamma"] + [f"{n} {k}" for n in runs for k in ("speedup", "CI", "tok/round", "model err %",
+                                                                   "J ratio")], e2e)
+    table("A100 / A40 speedup, paired by prompt (median, 95% bootstrap CI)",
+          ["level", "gamma", "prompts", "median ratio", "CI lo", "CI hi"], ratio)
 
     fig, axs = plt.subplots(1, 3, figsize=(10.4, 2.7), gridspec_kw={"width_ratios": [1.3, 1, 1]})
     gcol = {"A40": "#8fb3d9", "A100": "#1f4e79"}
@@ -404,15 +429,17 @@ def gpu_compare(tm, rows):
     y2 = np.arange(4)[::-1]
     for i, name in enumerate(gpus):
         yy = y2 + (0.2 if i == 0 else -0.2)
-        axs[2].barh(yy, [best[name, lv][0] for lv in LEVELS], height=0.38, color=gcol[name])
+        sp = [best[name, lv][0] for lv in LEVELS]
+        axs[2].barh(yy, sp, height=0.38, color=gcol[name], xerr=yerr(sp, [best[name, lv][2] for lv in LEVELS]),
+                    error_kw={"ecolor": "#333333", "elinewidth": 0.8, "capsize": 2})
         for yi, lv in zip(yy, LEVELS):
-            axs[2].text(best[name, lv][0] + 0.03, yi, f"{best[name, lv][0]:.2f}x (γ={best[name, lv][1]})",
+            axs[2].text(best[name, lv][2][1] + 0.03, yi, f"{best[name, lv][0]:.2f}x (γ={best[name, lv][1]})",
                         va="center", fontsize=7)
     axs[2].axvline(1, color="#333333", lw=0.8)
     axs[2].set_yticks(y2, LEVELS)
     axs[2].set_xlim(0, 2.1)
-    axs[2].set_xlabel(f"median speedup, same {len(ids)} prompts, γ {'/'.join(map(str, gammas))}")
-    axs[2].set_title("Best speedup (J4, J16)", loc="left", fontsize=9)
+    axs[2].set_xlabel(f"median speedup [95% CI], same {len(ids)} prompts, γ {'/'.join(map(str, gammas))}")
+    axs[2].set_title(f"Best speedup (J4, {e2e_job.split()[0]})", loc="left", fontsize=9)
     for ax in axs:
         ax.grid(axis="y", visible=False)
     fig.tight_layout()
@@ -590,12 +617,15 @@ def figures(d):
         g = [r[1] for r in rs]
         a1.fill_between(g, [r[3] for r in rs], [r[4] for r in rs], color=COLOR[lv], alpha=0.18, lw=0)
         a1.plot(g, [r[2] for r in rs], marker=MARK[lv], color=COLOR[lv], lw=2, ms=6, label=lv)
+        a1.errorbar([x + (LEVELS.index(lv) - 1.5) * 0.06 for x in g], [r[2] for r in rs],
+                    yerr=yerr([r[2] for r in rs], [(r[9], r[10]) for r in rs]), fmt="none", ecolor=COLOR[lv],
+                    elinewidth=1, capsize=2)
         a1.text(4.12, rs[-1][2], lv, color="#333333", fontsize=8, va="center")
     a1.axhline(1, color="#333333", lw=0.8)
     a1.set_xticks([1, 2, 3, 4])
     a1.set_xlim(0.8, 4.7)
     a1.set_xlabel("γ (guesses per round)")
-    a1.set_ylabel("speedup (median, band p25-p75)")
+    a1.set_ylabel("speedup\n(median, 95% CI; band p25-p75)")
     a1.set_title(f"Speedup vs γ, {d['n_prompts']} prompts ({d['short']})", loc="left", fontsize=9)
     a1.legend(fontsize=7, loc="upper left")
     names = sorted(d["dom_sp"], key=d["dom_sp"].get)

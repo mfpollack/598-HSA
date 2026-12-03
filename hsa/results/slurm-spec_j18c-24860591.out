@@ -1,0 +1,104 @@
+host gpub002.delta.ncsa.illinois.edu  job 24860591  Wed Dec  2 03:12:28 CST 2026
+name, driver_version, clocks.current.sm [MHz], temperature.gpu
+NVIDIA A40, 595.71.05, 1080 MHz, 30
+=== distill the 12-layer cut on the general mix, 500 steps of 8 x 512 (2.05M tokens), lm_head trains; cost + end to end gamma 1-4 x 24 prompts Wed Dec  2 03:12:28 CST 2026
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<04:15,  1.38it/s]Loading weights:   1%|          | 2/355 [00:01<04:23,  1.34it/s]Loading weights:   1%|          | 3/355 [00:01<02:41,  2.18it/s]Loading weights:   1%|          | 4/355 [00:01<01:52,  3.12it/s]Loading weights:   1%|▏         | 5/355 [00:01<01:25,  4.08it/s]Loading weights:   3%|▎         | 12/355 [00:01<00:22, 15.43it/s]Loading weights:   4%|▍         | 15/355 [00:02<00:26, 12.97it/s]Loading weights:   5%|▌         | 18/355 [00:02<00:21, 15.53it/s]Loading weights:   6%|▌         | 21/355 [00:02<00:18, 18.16it/s]Loading weights:   7%|▋         | 25/355 [00:02<00:18, 17.51it/s]Loading weights:   8%|▊         | 28/355 [00:02<00:20, 16.17it/s]Loading weights:   9%|▉         | 32/355 [00:03<00:15, 20.35it/s]Loading weights:  10%|█         | 36/355 [00:03<00:15, 20.21it/s]Loading weights:  11%|█         | 39/355 [00:03<00:17, 17.89it/s]Loading weights:  12%|█▏        | 43/355 [00:03<00:14, 21.80it/s]Loading weights:  13%|█▎        | 46/355 [00:03<00:15, 19.46it/s]Loading weights:  14%|█▍        | 49/355 [00:03<00:17, 17.43it/s]Loading weights:  16%|█▌        | 56/355 [00:04<00:11, 26.98it/s]Loading weights:  17%|█▋        | 60/355 [00:04<00:16, 17.84it/s]Loading weights:  19%|█▉        | 67/355 [00:04<00:11, 25.61it/s]Loading weights:  20%|██        | 71/355 [00:05<00:15, 17.96it/s]Loading weights:  22%|██▏       | 78/355 [00:05<00:11, 25.05it/s]Loading weights:  23%|██▎       | 83/355 [00:05<00:14, 19.08it/s]Loading weights:  25%|██▌       | 89/355 [00:05<00:10, 24.37it/s]Loading weights:  26%|██▌       | 93/355 [00:06<00:14, 17.69it/s]Loading weights:  28%|██▊       | 100/355 [00:06<00:10, 24.37it/s]Loading weights:  30%|██▉       | 105/355 [00:06<00:13, 18.48it/s]Loading weights:  31%|███       | 110/355 [00:06<00:11, 20.65it/s]Loading weights:  32%|███▏      | 114/355 [00:07<00:15, 15.87it/s]Loading weights:  33%|███▎      | 117/355 [00:07<00:13, 17.37it/s]Loading weights:  34%|███▍      | 120/355 [00:07<00:12, 19.17it/s]Loading weights:  35%|███▍      | 124/355 [00:07<00:11, 20.79it/s]Loading weights:  36%|███▌      | 127/355 [00:07<00:12, 18.17it/s]Loading weights:  37%|███▋      | 133/355 [00:07<00:08, 25.45it/s]Loading weights:  39%|███▊      | 137/355 [00:08<00:12, 17.10it/s]Loading weights:  41%|████      | 144/355 [00:08<00:08, 24.78it/s]Loading weights:  42%|████▏     | 148/355 [00:08<00:11, 17.72it/s]Loading weights:  44%|████▎     | 155/355 [00:08<00:08, 23.71it/s]Loading weights:  45%|████▍     | 159/355 [00:09<00:10, 18.16it/s]Loading weights:  46%|████▌     | 164/355 [00:09<00:08, 21.39it/s]Loading weights:  47%|████▋     | 168/355 [00:09<00:08, 22.12it/s]Loading weights:  48%|████▊     | 171/355 [00:09<00:09, 19.53it/s]Loading weights:  49%|████▉     | 175/355 [00:09<00:07, 22.86it/s]Loading weights:  50%|█████     | 179/355 [00:10<00:08, 21.91it/s]Loading weights:  51%|█████▏    | 182/355 [00:10<00:09, 19.12it/s]Loading weights:  53%|█████▎    | 188/355 [00:10<00:06, 26.21it/s]Loading weights:  54%|█████▍    | 192/355 [00:10<00:09, 17.63it/s]Loading weights:  55%|█████▌    | 197/355 [00:11<00:07, 22.31it/s]Loading weights:  57%|█████▋    | 201/355 [00:11<00:07, 21.62it/s]Loading weights:  57%|█████▋    | 204/355 [00:11<00:07, 19.08it/s]Loading weights:  59%|█████▉    | 210/355 [00:11<00:05, 25.96it/s]Loading weights:  60%|██████    | 214/355 [00:11<00:07, 17.66it/s]Loading weights:  62%|██████▏   | 221/355 [00:12<00:05, 25.21it/s]Loading weights:  63%|██████▎   | 225/355 [00:12<00:07, 17.79it/s]Loading weights:  65%|██████▌   | 231/355 [00:12<00:05, 23.24it/s]Loading weights:  66%|██████▌   | 235/355 [00:12<00:06, 19.05it/s]Loading weights:  67%|██████▋   | 238/355 [00:13<00:05, 20.31it/s]Loading weights:  68%|██████▊   | 242/355 [00:13<00:05, 21.97it/s]Loading weights:  69%|██████▉   | 245/355 [00:13<00:05, 21.50it/s]Loading weights:  70%|██████▉   | 248/355 [00:13<00:05, 18.96it/s]Loading weights:  71%|███████▏  | 253/355 [00:13<00:04, 20.55it/s]Loading weights:  72%|███████▏  | 256/355 [00:13<00:05, 18.85it/s]Loading weights:  73%|███████▎  | 259/355 [00:14<00:05, 16.81it/s]Loading weights:  74%|███████▍  | 262/355 [00:14<00:04, 19.00it/s]Loading weights:  75%|███████▌  | 267/355 [00:14<00:04, 21.11it/s]Loading weights:  76%|███████▌  | 270/355 [00:14<00:04, 18.56it/s]Loading weights:  78%|███████▊  | 276/355 [00:14<00:03, 25.96it/s]Loading weights:  79%|███████▉  | 280/355 [00:15<00:04, 17.42it/s]Loading weights:  81%|████████  | 287/355 [00:15<00:02, 25.13it/s]Loading weights:  82%|████████▏ | 291/355 [00:15<00:03, 17.79it/s]Loading weights:  84%|████████▍ | 298/355 [00:15<00:02, 24.84it/s]Loading weights:  85%|████████▌ | 303/355 [00:16<00:02, 18.93it/s]Loading weights:  87%|████████▋ | 309/355 [00:16<00:01, 24.27it/s]Loading weights:  88%|████████▊ | 313/355 [00:16<00:02, 17.79it/s]Loading weights:  90%|█████████ | 320/355 [00:16<00:01, 24.54it/s]Loading weights:  92%|█████████▏| 325/355 [00:17<00:01, 18.90it/s]Loading weights:  93%|█████████▎| 331/355 [00:17<00:00, 24.15it/s]Loading weights:  95%|█████████▍| 336/355 [00:17<00:01, 18.82it/s]Loading weights:  96%|█████████▌| 340/355 [00:17<00:00, 21.52it/s]Loading weights:  97%|█████████▋| 344/355 [00:18<00:00, 20.97it/s]Loading weights:  98%|█████████▊| 347/355 [00:18<00:00, 18.31it/s]Loading weights:  99%|█████████▉| 353/355 [00:18<00:00, 22.68it/s]Loading weights: 100%|██████████| 355/355 [00:18<00:00, 18.98it/s]
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:08<25:19,  8.54s/it]Loading weights:   1%|          | 2/179 [00:10<14:38,  4.96s/it]Loading weights:  39%|███▊      | 69/179 [00:11<00:09, 11.03it/s]Loading weights:  45%|████▌     | 81/179 [00:12<00:08, 11.24it/s]Loading weights:  51%|█████     | 91/179 [00:12<00:07, 12.06it/s]Loading weights:  54%|█████▍    | 97/179 [00:12<00:06, 13.37it/s]Loading weights:  57%|█████▋    | 102/179 [00:13<00:06, 12.65it/s]Loading weights:  59%|█████▉    | 106/179 [00:13<00:05, 13.52it/s]Loading weights:  63%|██████▎   | 113/179 [00:14<00:05, 12.63it/s]Loading weights:  65%|██████▍   | 116/179 [00:14<00:04, 12.95it/s]Loading weights:  69%|██████▉   | 124/179 [00:15<00:04, 12.46it/s]Loading weights:  70%|███████   | 126/179 [00:15<00:04, 12.38it/s]Loading weights:  75%|███████▌  | 135/179 [00:16<00:03, 13.26it/s]Loading weights:  77%|███████▋  | 137/179 [00:16<00:03, 12.25it/s]Loading weights:  82%|████████▏ | 146/179 [00:16<00:02, 13.28it/s]Loading weights:  83%|████████▎ | 148/179 [00:17<00:02, 12.01it/s]Loading weights:  88%|████████▊ | 157/179 [00:17<00:01, 13.11it/s]Loading weights:  89%|████████▉ | 159/179 [00:17<00:01, 12.65it/s]Loading weights:  94%|█████████▍| 168/179 [00:18<00:00, 13.68it/s]Loading weights:  95%|█████████▍| 170/179 [00:18<00:00, 12.78it/s]Loading weights: 100%|██████████| 179/179 [00:18<00:00,  9.54it/s]
+tunableop: reading /u/neilas3/classes/598/598-HSA/results/tunable/tunableop_a40_spec.csv
+loaded in 41 s
+500 steps of 8 x 512 tokens: web 2800 windows (0.14 passes), code 600 windows (0.08 passes), fiction 600 windows (0.09 passes)
+step    0 eval alpha conversation 0.109 translation 0.068 summarization 0.081 qa 0.067 math 0.096 rag 0.113 code 0.090 fiction 0.119 all 0.093
+step    1 loss 6.8217 grad 39.59 1.46 s/step  peak 33.8 GB
+step   10 loss 6.1181 grad 10.93 1.24 s/step  peak 35.7 GB
+step   20 loss 3.9481 grad 3.22 1.22 s/step  peak 35.7 GB
+step   30 loss 3.0348 grad 3.03 1.22 s/step  peak 35.7 GB
+step   40 loss 2.8917 grad 3.49 1.22 s/step  peak 35.7 GB
+step   50 loss 2.8871 grad 4.38 1.22 s/step  peak 35.7 GB
+step   50 eval alpha conversation 0.396 translation 0.292 summarization 0.381 qa 0.407 math 0.385 rag 0.445 code 0.417 fiction 0.445 all 0.396
+step   60 loss 2.5546 grad 2.50 1.26 s/step  peak 35.7 GB
+step   70 loss 2.3408 grad 2.83 1.26 s/step  peak 35.7 GB
+step   80 loss 2.2147 grad 5.93 1.25 s/step  peak 35.7 GB
+step   90 loss 1.9455 grad 2.34 1.25 s/step  peak 35.7 GB
+step  100 loss 2.0750 grad 2.44 1.25 s/step  peak 35.7 GB
+step  100 eval alpha conversation 0.452 translation 0.327 summarization 0.435 qa 0.443 math 0.390 rag 0.499 code 0.532 fiction 0.488 all 0.446
+step  110 loss 1.9328 grad 1.98 1.27 s/step  peak 35.7 GB
+step  120 loss 1.9988 grad 3.09 1.26 s/step  peak 35.7 GB
+step  130 loss 1.9040 grad 2.58 1.26 s/step  peak 35.7 GB
+step  140 loss 2.0136 grad 1.95 1.26 s/step  peak 35.7 GB
+step  150 loss 1.7359 grad 2.50 1.26 s/step  peak 35.7 GB
+step  150 eval alpha conversation 0.474 translation 0.342 summarization 0.458 qa 0.449 math 0.437 rag 0.508 code 0.561 fiction 0.486 all 0.464
+step  160 loss 1.8118 grad 1.74 1.27 s/step  peak 35.7 GB
+step  170 loss 1.7575 grad 2.81 1.27 s/step  peak 35.7 GB
+step  180 loss 1.7729 grad 2.34 1.27 s/step  peak 35.7 GB
+step  190 loss 1.6310 grad 2.10 1.27 s/step  peak 35.7 GB
+step  200 loss 1.6225 grad 1.89 1.27 s/step  peak 35.7 GB
+step  200 eval alpha conversation 0.506 translation 0.377 summarization 0.483 qa 0.463 math 0.434 rag 0.556 code 0.615 fiction 0.520 all 0.494
+step  210 loss 1.5657 grad 1.65 1.28 s/step  peak 35.7 GB
+step  220 loss 1.7124 grad 2.06 1.28 s/step  peak 35.7 GB
+step  230 loss 1.5598 grad 3.06 1.27 s/step  peak 35.7 GB
+step  240 loss 1.6307 grad 2.84 1.27 s/step  peak 35.7 GB
+step  250 loss 1.5379 grad 2.42 1.27 s/step  peak 35.7 GB
+step  250 eval alpha conversation 0.497 translation 0.390 summarization 0.503 qa 0.458 math 0.459 rag 0.567 code 0.634 fiction 0.541 all 0.506
+step  260 loss 1.4473 grad 1.88 1.28 s/step  peak 35.7 GB
+step  270 loss 1.5543 grad 2.23 1.28 s/step  peak 35.7 GB
+step  280 loss 1.5157 grad 1.63 1.28 s/step  peak 35.7 GB
+step  290 loss 1.4674 grad 1.66 1.28 s/step  peak 35.7 GB
+step  300 loss 1.4530 grad 1.99 1.28 s/step  peak 35.7 GB
+step  300 eval alpha conversation 0.521 translation 0.404 summarization 0.517 qa 0.474 math 0.484 rag 0.575 code 0.638 fiction 0.543 all 0.519
+step  310 loss 1.4975 grad 2.15 1.29 s/step  peak 35.7 GB
+step  320 loss 1.4387 grad 1.78 1.29 s/step  peak 35.7 GB
+step  330 loss 1.3805 grad 1.54 1.28 s/step  peak 35.7 GB
+step  340 loss 1.4149 grad 2.32 1.28 s/step  peak 35.7 GB
+step  350 loss 1.4196 grad 1.83 1.28 s/step  peak 35.7 GB
+step  350 eval alpha conversation 0.530 translation 0.415 summarization 0.546 qa 0.479 math 0.480 rag 0.584 code 0.663 fiction 0.551 all 0.531
+step  360 loss 1.3550 grad 1.82 1.29 s/step  peak 35.7 GB
+step  370 loss 1.4048 grad 1.78 1.29 s/step  peak 35.7 GB
+step  380 loss 1.3455 grad 1.48 1.29 s/step  peak 35.7 GB
+step  390 loss 1.3516 grad 1.58 1.29 s/step  peak 35.7 GB
+step  400 loss 1.3891 grad 1.85 1.29 s/step  peak 35.7 GB
+step  400 eval alpha conversation 0.530 translation 0.417 summarization 0.552 qa 0.494 math 0.482 rag 0.587 code 0.676 fiction 0.549 all 0.536
+step  410 loss 1.3397 grad 2.07 1.29 s/step  peak 35.7 GB
+step  420 loss 1.3421 grad 1.41 1.29 s/step  peak 35.7 GB
+step  430 loss 1.3294 grad 2.39 1.29 s/step  peak 35.7 GB
+step  440 loss 1.3264 grad 6.60 1.29 s/step  peak 35.7 GB
+step  450 loss 1.3926 grad 1.82 1.29 s/step  peak 35.7 GB
+step  450 eval alpha conversation 0.538 translation 0.428 summarization 0.557 qa 0.496 math 0.488 rag 0.596 code 0.692 fiction 0.544 all 0.542
+step  460 loss 1.3291 grad 1.93 1.30 s/step  peak 35.7 GB
+step  470 loss 1.3435 grad 1.87 1.30 s/step  peak 35.7 GB
+step  480 loss 1.2579 grad 1.87 1.29 s/step  peak 35.7 GB
+step  490 loss 1.3828 grad 2.10 1.29 s/step  peak 35.7 GB
+step  500 loss 1.2608 grad 1.28 1.29 s/step  peak 35.7 GB
+step  500 eval alpha conversation 0.533 translation 0.424 summarization 0.559 qa 0.509 math 0.491 rag 0.602 code 0.697 fiction 0.550 all 0.545
+saved /work/nvme/bikd/neilas3/598/distill/24860591/kd_12layers.pt (2.02 GB)
+target 25.69 ms  verify k2 26.32 k3 26.36 k4 26.39 k5 26.42
+draft 1b_12_kd full  4.21 ms  c 0.164  3.18 GB
+baseline conversation-00          tpot 25.91 ms
+baseline conversation-01          tpot 25.91 ms
+baseline conversation-02          tpot 25.92 ms
+baseline translation-00           tpot 25.92 ms
+baseline translation-01           tpot 25.92 ms
+baseline translation-02           tpot 25.92 ms
+baseline summarization-00         tpot 25.92 ms
+baseline summarization-01         tpot 25.92 ms
+baseline summarization-02         tpot 25.92 ms
+baseline qa-00                    tpot 25.92 ms
+baseline qa-01                    tpot 25.92 ms
+baseline qa-02                    tpot 25.91 ms
+baseline math-00                  tpot 25.92 ms
+baseline math-01                  tpot 25.92 ms
+baseline math-02                  tpot 25.92 ms
+baseline rag-00                   tpot 25.92 ms
+baseline rag-01                   tpot 25.92 ms
+baseline rag-02                   tpot 25.92 ms
+baseline code-00                  tpot 25.92 ms
+baseline code-01                  tpot 25.92 ms
+baseline code-02                  tpot 25.92 ms
+baseline fiction-00               tpot 25.92 ms
+baseline fiction-01               tpot 25.92 ms
+baseline fiction-02               tpot 25.92 ms
+1b_12_kd gamma 1: median speedup 1.182  tok/round 1.53
+1b_12_kd gamma 2: median speedup 1.271  tok/round 1.82
+1b_12_kd gamma 3: median speedup 1.206  tok/round 1.98
+1b_12_kd gamma 4: median speedup 1.153  tok/round 2.07
+wrote /u/neilas3/classes/598/598-HSA/hsa/results/spec_distill2_24860591.json (1076 s total)
+done Wed Dec  2 03:30:37 CST 2026

@@ -38,6 +38,7 @@ def main(argv=None):
     p.add_argument("--trials", type=int, default=3)
     p.add_argument("--device", default="cuda")
     p.add_argument("--dtype", default="bfloat16")
+    p.add_argument("--tag", help="added to the output name")
     p.add_argument("--out-dir", default=str(Path(__file__).parent / "results"))
     args = p.parse_args(argv)
 
@@ -73,7 +74,7 @@ def main(argv=None):
         "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu"}
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    path = out / f"spec_align_{job}.json"
+    path = out / f"spec_align_{job}{'_' + args.tag if args.tag else ''}.json"
     path.write_text(json.dumps(res))
     print(f"wrote {path} ({res['meta']['total_s']:.0f} s total)")
 

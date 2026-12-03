@@ -9,16 +9,20 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from spec_deep_analyze import COLOR, DOMAIN_COLORS, GRAY, LIGHT, latest, median, model_speedup, save, table
+from stats import boot_ci, fmt, pooled, yerr
 
 # Tables and figures for experiments A (spec_align.py, J14) and B (spec_distill.py, J15 and the longer J17). CPU only.
 # usage: python spec_align_analyze.py   (newest results/spec_align_<job>.json, every spec_distill_<job>.json; J2 and
-# the newest spec_deep_cost json (J11) for comparison; writes figs/d7_alignment and figs/d8_distill)
+# the newest spec_deep_cost json (J11) for comparison; writes figs/d7_alignment and figs/d8_distill).
+# The 24-prompt rerun (J22, spec_align_<job>_e2e24.json) replaces J14's end-to-end rows when present.
 
 HERE = Path(__file__).parent
 
 
-def newest(res, prefix):
-    found = sorted(res.glob(f"{prefix}_*.json"))
+def newest(res, prefix, tag=None):
+    # untagged files are <prefix>_<job>.json; tagged ones <prefix>_<job>_<tag>.json
+    found = [f for f in sorted(res.glob(f"{prefix}_*.json"))
+             if (f.stem.endswith(f"_{tag}") if tag else f.stem.count("_") == prefix.count("_") + 1)]
     return json.loads(found[-1].read_text()) if found else None
 
 
@@ -33,33 +37,81 @@ def e2e_medians(rows):
     return {k: (median([r["speedup"] for r in v]), median([r["tokens_per_round"] for r in v])) for k, v in by.items()}
 
 
-def d7(align, figs):
+def e2e_cis(rows):
+    # 95% bootstrap CI of the median speedup over prompts, per draft and gamma
+    by = defaultdict(list)
+    for r in rows:
+        by[r["draft"], r["gamma"]].append(r["speedup"])
+    return {k: boot_ci(v) for k, v in by.items()}
+
+
+def alpha_cis(prompts, name):
+    # alpha pooled over prompts, per domain and all, with its 95% bootstrap CI
+    out = {}
+    for d in list(dict.fromkeys(r["domain"] for r in prompts)) + ["all"]:
+        pairs = [(sum(r["drafts"][name]["match"][1:]), len(r["drafts"][name]["match"]) - 1) for r in prompts
+                 if d in ("all", r["domain"])]
+        out[d] = (pooled(pairs), boot_ci(pairs, pooled))
+    return out
+
+
+def d7(align, figs, rerun=None):
     acc, cost = align["accept"]["domains"], align["cost"]
     names = list(acc["all"])
-    table("D7 teacher-forced alpha, base vs instruct 1B draft", ["domain"] + names + ["instruct - base"],
-          [[d] + [x[n]["alpha"] for n in names] + [x["instruct"]["alpha"] - x["base"]["alpha"]]
+    prompts = align["accept"].get("prompts")
+    ci = {n: alpha_cis(prompts, n) for n in names} if prompts else {}
+    diff = {}
+    if prompts:
+        # instruct - base on the same prompts
+        for d in acc:
+            rs = [r for r in prompts if d in ("all", r["domain"])]
+            pairs = [[(sum(r["drafts"][n]["match"][1:]), len(r["drafts"][n]["match"]) - 1) for n in ("base", "instruct")]
+                     for r in rs]
+            diff[d] = boot_ci(pairs, lambda s: pooled([b for _, b in s]) - pooled([a for a, _ in s]))
+    table("D7 teacher-forced alpha, base vs instruct 1B draft (95% bootstrap CI over prompts)",
+          ["domain"] + names + ["instruct - base", "CI"],
+          [[d] + [fmt(x[n]["alpha"], ci[n][d][1]) if ci else x[n]["alpha"] for n in names]
+           + [x["instruct"]["alpha"] - x["base"]["alpha"], f"[{diff[d][0]:.3f}, {diff[d][1]:.3f}]" if diff else "-"]
            for d, x in acc.items()])
-    e2e = e2e_medians(cost["rows"])
     c = {r["draft"]: r["c"] for r in cost["cost"]}
-    table("D7 end to end (median over prompts)", ["draft", "c", "gamma", "speedup", "tok/round"],
-          [[n, c.get(n, float("nan")), g, s, t] for (n, g), (s, t) in sorted(e2e.items())])
+    runs = ([] if align is rerun else [("J14", cost["rows"])]) + ([("J22", rerun["cost"]["rows"])] if rerun else [])
+    for label, rows in runs:
+        e2e, cis = e2e_medians(rows), e2e_cis(rows)
+        n_prompts = len({r["id"] for r in rows})
+        table(f"D7 end to end, {label} ({n_prompts} prompts; median speedup [95% CI])",
+              ["draft", "c", "gamma", "speedup", "tok/round"],
+              [[n, c.get(n, float("nan")), g, fmt(s, cis[n, g]), t] for (n, g), (s, t) in sorted(e2e.items())])
+        out = []
+        for g in sorted({r["gamma"] for r in rows}):
+            sp = {n: {r["id"]: r["speedup"] for r in rows if r["draft"] == n and r["gamma"] == g} for n in names}
+            x = [sp["instruct"][i] / sp["base"][i] for i in sp["base"] if i in sp["instruct"]]
+            out.append([g, len(x), fmt(median(x), boot_ci(x)), sum(v < 1 for v in x)])
+        table(f"D7 instruct / base speedup, paired by prompt ({label})", ["gamma", "prompts", "median [95% CI]",
+                                                                         "instruct slower"], out)
+    rows = runs[-1][1]
+    e2e, cis = e2e_medians(rows), e2e_cis(rows)
 
     fig, ax = plt.subplots(1, 2, figsize=(9.5, 3), gridspec_kw={"width_ratios": [2.2, 1]})
     domains = list(acc)
     x = np.arange(len(domains))
     w = 0.38
     for i, (n, col) in enumerate(zip(names, ["#257de0", "#ec4647"])):
-        ax[0].bar(x + (i - 0.5) * w, [acc[d][n]["alpha"] for d in domains], w, color=col, label=f"1B {n}")
+        vals = [acc[d][n]["alpha"] for d in domains]
+        err = yerr(vals, [ci[n][d][1] for d in domains]) if ci else None
+        ax[0].bar(x + (i - 0.5) * w, vals, w, color=col, label=f"1B {n}", yerr=err,
+                  error_kw={"elinewidth": 0.8, "capsize": 1.5})
     ax[0].set_xticks(x, domains, rotation=30, ha="right")
-    ax[0].set(ylabel="alpha (greedy, teacher forced)", title="(a) acceptance by domain", ylim=(0, 1))
+    ax[0].set(ylabel="alpha (greedy, teacher forced)", title="(a) acceptance by domain [95% CI]", ylim=(0, 1))
     ax[0].legend(fontsize=7)
     gammas = sorted({g for _, g in e2e})
     for i, (n, col) in enumerate(zip(names, ["#257de0", "#ec4647"])):
-        ax[1].bar(np.arange(len(gammas)) + (i - 0.5) * w, [e2e.get((n, g), (np.nan,))[0] for g in gammas], w,
-                  color=col, label=f"1B {n}")
+        vals = [e2e.get((n, g), (np.nan,))[0] for g in gammas]
+        ax[1].bar(np.arange(len(gammas)) + (i - 0.5) * w, vals, w, color=col, label=f"1B {n}",
+                  yerr=yerr(vals, [cis[n, g] for g in gammas]), error_kw={"elinewidth": 0.8, "capsize": 2})
     ax[1].axhline(1, color=LIGHT, lw=0.8)
     ax[1].set_xticks(np.arange(len(gammas)), [f"γ={g}" for g in gammas])
-    ax[1].set(ylabel="median speedup (measured)", title="(b) end to end, full level")
+    ax[1].set(ylabel="median speedup [95% CI]",
+              title=f"(b) end to end, {len({r['id'] for r in rows})} prompts ({runs[-1][0]})")
     fig.tight_layout()
     save(fig, figs, "d7_alignment")
 
@@ -72,10 +124,11 @@ def compare_runs(dists):
             rs = [r for r in d["cost"]["rows"] if r["gamma"] == g]
             sp = [r["speedup"] for r in rs]
             out.append([job, d["evals"][-1]["step"], d["evals"][-1]["domains"]["all"]["alpha"], g, median(sp),
-                        float(np.mean(sp)), sum(r["base_tpot_ms"] for r in rs) / sum(r["tpot_ms"] for r in rs),
+                        f"[{boot_ci(sp)[0]:.2f}, {boot_ci(sp)[1]:.2f}]", float(np.mean(sp)),
+                        sum(r["base_tpot_ms"] for r in rs) / sum(r["tpot_ms"] for r in rs),
                         sum(r["rounds"] * r["tokens_per_round"] for r in rs) / sum(r["rounds"] for r in rs)])
-    table("D8 runs end to end (pooled = sum of plain tpot / sum of spec tpot)",
-          ["job", "steps", "alpha", "gamma", "median", "mean", "pooled", "tok/round"], out)
+    table("D8 runs end to end (median with 95% bootstrap CI; pooled = sum of plain tpot / sum of spec tpot)",
+          ["job", "steps", "alpha", "gamma", "median", "CI", "mean", "pooled", "tok/round"], out)
     ids = [r["id"] for r in dists[-1][1]["cost"]["rows"] if r["gamma"] == 3]
     head, rows = ["id"], {i: [i] for i in ids}
     for job, d in dists:
@@ -115,12 +168,14 @@ def d8(dists, j2, j11, figs):
         points[f"{name} (step 0)"] = (ref.get(cut), a0)
         if "1b_16" in ref and j2:
             points["1b_16 (whole 1B)"] = (ref["1b_16"], full["all"]["alpha"])
-    e2e = e2e_medians(cost["rows"])
+    e2e, cis = e2e_medians(cost["rows"]), e2e_cis(cost["rows"])
     old = e2e_medians(j11["rows"]) if j11 else {}
+    old_cis = e2e_cis(j11["rows"]) if j11 else {}
     gammas = sorted({g for _, g in e2e})
     head = [name] + [n for n in ("1b_8", "1b_16") if any(k[0] == n for k in old)]
-    table("D8 end to end median speedup (distilled vs J11)", ["gamma"] + head,
-          [[g, e2e[name, g][0]] + [old.get((n, g), (float("nan"),))[0] for n in head[1:]] for g in gammas])
+    table("D8 end to end median speedup [95% CI] (distilled vs J11, same prompts)", ["gamma"] + head,
+          [[g, fmt(e2e[name, g][0], cis[name, g])] + [fmt(old[n, g][0], old_cis[n, g]) if (n, g) in old else "-"
+                                                      for n in head[1:]] for g in gammas])
     table("D8 cost", ["draft", "c", "alpha (all)"], [[k, v[0] if v[0] is not None else float("nan"), v[1]]
                                                     for k, v in points.items()])
 
@@ -175,9 +230,10 @@ def main(argv=None):
     args = p.parse_args(argv)
     res, figs = Path(args.results), Path(args.figs)
     align, dists = newest(res, "spec_align"), runs(res, "spec_distill")
+    rerun = newest(res, "spec_align", "e2e24")
     j2 = json.loads(Path(args.j2).read_text()) if Path(args.j2).exists() else None
-    if align:
-        d7(align, figs)
+    if align or rerun:
+        d7(align or rerun, figs, rerun)
     else:
         print("no spec_align results, skipping d7")
     if dists:
